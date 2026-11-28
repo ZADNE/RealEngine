@@ -1,3 +1,5 @@
+# author    Dubsky Tomas
+
 cmake_minimum_required(VERSION 4.5)
 project(RealEngine)
 
