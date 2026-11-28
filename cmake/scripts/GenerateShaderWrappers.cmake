@@ -163,6 +163,11 @@ function(_re_generate_shaders_wrappers target)
         target_include_directories(${target}
             PUBLIC "${engine_base_dir_abs}"
         )
+
+        # Suppress duplicate symbol warnings because header wrappers create them easily
+        set_target_properties(${target} PROPERTIES
+            STATIC_LIBRARY_OPTIONS "$<$<CXX_COMPILER_LINKER_ID:MSVC>:/IGNORE:4006>"
+        )
     endif()
 
     # Set include path so that the generated code can be included
