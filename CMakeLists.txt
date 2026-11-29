@@ -146,10 +146,10 @@ block(PROPAGATE RealEngine_sublibs)
         re_add_library(${target_name} STATIC)
         re_target_init_file_sets(${target_name}
             BASE_DIR "src"
-            GENERATE_CXX_MODULE_INTERFACE "realengine"
         )
         set_target_properties(${target_name} PROPERTIES
             RE_SHADER_NAMESPACE "re::glsl"
+            RE_MODULE_DIR "realengine"
         )
         target_include_directories(${target_name}
             PUBLIC

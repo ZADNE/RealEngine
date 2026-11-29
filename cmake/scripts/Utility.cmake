@@ -57,6 +57,12 @@ function(_re_generate_configured_file in_file out_file)
     )
 endfunction()
 
+function(_re_dir_to_module_name dir out_var)
+    string(REPLACE "." "_" dir ${dir})
+    string(REPLACE "/" "." dir ${dir})
+    set(${out_var} ${dir} PARENT_SCOPE)
+endfunction()
+
 function(_re_parse_string_constant_from_cpp cpp_code var_name)
     string(REGEX MATCH "${var_name} = \"([^\"]*)\"" _ ${cpp_code})
     set("${var_name}_VAL" "${CMAKE_MATCH_1}" PARENT_SCOPE)

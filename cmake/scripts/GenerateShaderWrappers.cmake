@@ -10,16 +10,14 @@ function(_re_shader_filename_to_identifier filename out_shader_identifier)
     set(${out_shader_identifier} "${first_char}${remainder}" PARENT_SCOPE)
 endfunction()
 
-function(_re_shader_path_to_module_partition path_rel  out_module_partition)
-    string(FIND ${path_rel} "/" first_sep)
-    math(INCREMENT first_sep)
-    string(SUBSTRING ${path_rel} ${first_sep} -1 module_partition)
+function(_re_shader_path_to_module_partition path_rel module_dir out_module_partition)
+    string(REGEX REPLACE "^${module_dir}/" "" module_partition ${path_rel})
     string(REPLACE "." "_" module_partition ${module_partition})
     string(REPLACE "/" "." module_partition ${module_partition})
     set(${out_module_partition} ":${module_partition}_gen" PARENT_SCOPE)
 endfunction()
 
-function(_re_generate_cpp_wrapper_for_stage target shader_rel)
+function(_re_generate_cpp_wrapper_for_stage target shader_rel module_dir)
     # Compose variables
     get_filename_component(shader ${shader_rel} NAME)
     get_filename_component(shader_rel_dir ${shader_rel} DIRECTORY)
@@ -32,7 +30,7 @@ function(_re_generate_cpp_wrapper_for_stage target shader_rel)
     string(REPLACE "\\" "\\\\" debug_shader_rel "${debug_shader_rel}")
     set(debug_shader_rel "$<$<CONFIG:Debug>:${debug_shader_rel}>")
     _re_shader_filename_to_identifier(${shader} shader_identifier)
-    _re_shader_path_to_module_partition(${shader_rel} module_partition)
+    _re_shader_path_to_module_partition(${shader_rel} ${module_dir} module_partition)
 
     # Generate the files
     _re_generate_configured_file("${template_dir}/Shader.cppm.in" ${cppm_abs})
@@ -49,7 +47,7 @@ function(_re_generate_cpp_wrapper_for_stage target shader_rel)
     )
 endfunction()
 
-function(_re_generate_cpp_wrapper_to_expose_header target header_rel)
+function(_re_generate_cpp_wrapper_to_expose_header target header_rel module_dir)
     # Check if this header should be exposed
     set(header_abs "${CMAKE_CURRENT_SOURCE_DIR}/${base_dir}/${header_rel}")
     file(READ ${header_abs} header_content LIMIT 2047)
@@ -67,7 +65,7 @@ function(_re_generate_cpp_wrapper_to_expose_header target header_rel)
     get_filename_component(header_rel_dir ${header_rel} DIRECTORY)
     set(cppm_rel "${header_rel_dir}/${header}.gen.cppm")
     set(cppm_abs "${CMAKE_CURRENT_BINARY_DIR}/${base_dir}/${cppm_rel}")
-    _re_shader_path_to_module_partition(${header_rel} module_partition)
+    _re_shader_path_to_module_partition(${header_rel} ${module_dir} module_partition)
 
     # Generate the file
     configure_file("${template_dir}/ShaderHeader.cppm.in" ${cppm_abs} @ONLY)
@@ -97,7 +95,8 @@ function(_re_generate_shaders_wrappers target)
     get_target_property(shader_headers_rel ${target} RE_GLSL_HEADERS_REL)
     get_target_property(glsl_stage_extensions ${target} RE_GLSL_STAGE_EXTENSIONS)
     get_target_property(cpp_namespace ${target} RE_SHADER_NAMESPACE)
-    get_target_property(module_name ${target} RE_CXX_INTERFACE_MODULE)
+    get_target_property(module_dir ${target} RE_MODULE_DIR)
+    _re_dir_to_module_name(${module_dir} module_name)
     _re_load_shader_naming_constants()
 
     # Prepare reused variables
@@ -119,7 +118,7 @@ function(_re_generate_shaders_wrappers target)
     foreach(shader_rel IN LISTS shader_sources_rel)
         get_filename_component(shader_ext ${shader_rel} LAST_EXT)
         if (${shader_ext} IN_LIST glsl_stage_extensions)
-            _re_generate_cpp_wrapper_for_stage(${target} ${shader_rel})
+            _re_generate_cpp_wrapper_for_stage(${target} ${shader_rel} ${module_dir})
             get_filename_component(shader_dir ${shader_rel} DIRECTORY)
             list(APPEND shader_dirs ${shader_dir}) # Collect directories
         endif()
@@ -128,13 +127,15 @@ function(_re_generate_shaders_wrappers target)
     # Generate directory stage wrappers
     list(REMOVE_DUPLICATES shader_dirs)
     foreach(dir IN LISTS shader_dirs) # For each dir
-        _re_shader_path_to_module_partition("${dir}/AllShaders" module_partition)
+        _re_shader_path_to_module_partition("${dir}/AllShaders" ${module_dir} module_partition)
         # Find all shaders in it
         set(exports_imports)
         foreach(shader_rel IN LISTS shader_sources_rel)
             get_filename_component(shader_dir ${shader_rel} DIRECTORY)
             if(${shader_dir} STREQUAL ${dir})
-                _re_shader_path_to_module_partition(${shader_rel} shader_module_partition)
+                _re_shader_path_to_module_partition(
+                    ${shader_rel} ${module_dir} shader_module_partition
+                )
                 list(APPEND exports_imports ${shader_module_partition})
             endif()
         endforeach()
@@ -154,7 +155,7 @@ function(_re_generate_shaders_wrappers target)
 
     # Expose shader headers
     foreach(header_rel IN LISTS shader_headers_rel)
-        _re_generate_cpp_wrapper_to_expose_header(${target} ${header_rel})
+        _re_generate_cpp_wrapper_to_expose_header(${target} ${header_rel} ${module_dir})
     endforeach()
     list(LENGTH shader_headers_rel exposed_header_count)
     if(${exposed_header_count} GREATER 0)

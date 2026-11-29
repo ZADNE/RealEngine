@@ -54,6 +54,13 @@ _re_define_target_property_and_cache_var(
 
 # Other custom properties with cache initialization
 _re_define_target_property_and_cache_var(
+    RE_MODULE_DIR
+    TYPE  STRING
+    HELP  "Path to directory that is root of the module that the project implements. "
+          "The module's name is derived from this. Do not include leading or trailing comma."
+    VALUE ""
+)
+_re_define_target_property_and_cache_var(
     RE_SOURCES_AS_CXX_IMPL_UNITS
     TYPE  BOOL
     HELP  "Tells whether all source files are interpreted as module implementation units"
@@ -74,7 +81,7 @@ _re_define_target_property_and_cache_var(
 
 set(CACHE{RE_REAL_TARGET_DEFAULT_PROPERTY_OVERRIDES}
     TYPE STRING
-    HELP "Property name-value pairs that are set for all real targets."
+    HELP "Property name-value pairs that are set for real targets when they're created."
     VALUE 
         CXX_STANDARD 23
         CXX_MODULE_STD ON

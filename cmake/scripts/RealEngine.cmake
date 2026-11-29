@@ -9,14 +9,13 @@ include("${CMAKE_CURRENT_LIST_DIR}/ResourcePackaging.cmake")
 macro(_re_add_real_target target)
     get_target_property(source_dir ${target} SOURCE_DIR)
     set_target_properties(${target} PROPERTIES
-        RE_CXX_INTERFACE_MODULE     ""
         RE_BASE_DIR_REL             "."
         RE_BASE_DIR_ABS             "${source_dir}"
         RE_SETUP_FILEPATH_REL       ""
         RE_SETUP_MODULE             ""
         RE_GLSL_HEADERS_REL         ""
         RE_GLSL_SOURCES_REL         ""
-        RE_IS_REAL_TARGET           ON
+        RE_IS_REAL_TARGET           YES
         ${RE_REAL_TARGET_DEFAULT_PROPERTY_OVERRIDES}
     )
     cmake_language(DEFER CALL _re_finalize_real_target ${target})

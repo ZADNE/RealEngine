@@ -5,18 +5,12 @@
 #     re_target_init_file_sets(
 #        <target>
 #        BASE_DIR <directory_name>
-#        [ GENERATE_CXX_MODULE_INTERFACE <module_name> ]
 #     )
 # BASE_DIR <directory_name>
 #     Header includes will be relative to this directory.
-# GENERATE_CXX_MODULE_INTERFACE <module_name>
-#     A C++ module interface will be generated.
-#     All target's module partition interfaces must declare partition as:
-#         export module <module_name>:folder.subfolder.FileName;
-#     The module interface will not be valid if this condition is not satisfied.
 function(re_target_init_file_sets target)
     set(option_keywords "")
-    set(one_value_keywords BASE_DIR GENERATE_CXX_MODULE_INTERFACE)
+    set(one_value_keywords BASE_DIR)
     cmake_parse_arguments(ARG "${option_keywords}" "${one_value_keywords}" "" ${ARGN})
 
     get_target_property(source_dir ${target} SOURCE_DIR)
@@ -27,12 +21,6 @@ function(re_target_init_file_sets target)
     target_sources(${target} PUBLIC FILE_SET re_public_headers
         TYPE HEADERS BASE_DIRS "${CMAKE_CURRENT_SOURCE_DIR}/${ARG_BASE_DIR}"
     )
-
-    if(DEFINED ARG_GENERATE_CXX_MODULE_INTERFACE)
-        set_target_properties(${target} PROPERTIES
-            RE_CXX_INTERFACE_MODULE "${ARG_GENERATE_CXX_MODULE_INTERFACE}"
-        )
-    endif()
 
     # Module file sets
     get_target_property(target_type ${target} TYPE)
