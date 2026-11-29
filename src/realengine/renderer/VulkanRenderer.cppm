@@ -84,9 +84,7 @@ public:
 
     void prepareForDestructionOfRendererObjects();
 
-    /**
-     * @brief Lists devices (~GPUs) that can be used for rendering
-     */
+    /// Lists devices (~GPUs) that can be used for rendering
     std::vector<std::string> availableDevices() const;
 
     /**
@@ -96,6 +94,9 @@ public:
     std::string usedDevice() const;
 
     DeletionQueue& deletionQueue() { return m_deletionQueue; }
+
+    /// Used only during shutdown
+    void waitForDeviceIdle() { m_device.waitIdle(); }
 
 private:
     // Vulkan objects

@@ -15,6 +15,11 @@ import :rooms.Room;
 
 namespace re {
 
+MainProgram::~MainProgram() {
+    // Wait to make sure user application's commands have finished too
+    m_renderer.waitForDeviceIdle();
+}
+
 void MainProgram::initialize(const MainProgramInitInfo& initInfo) {
     // Force initialization of the singleton instance
     instance(initInfo);

@@ -62,7 +62,7 @@ public:
     MainProgram(MainProgram&&)            = delete;      ///< Nonmovable
     MainProgram& operator=(MainProgram&&) = delete;      ///< Nonmovable
 
-    ~MainProgram() = default;
+    ~MainProgram();
 
     /**
      * @brief Must be called before any Room is added
