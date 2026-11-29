@@ -57,7 +57,7 @@ _re_define_target_property_and_cache_var(
     RE_MODULE_DIR
     TYPE  STRING
     HELP  "Path to directory that is root of the module that the project implements. "
-          "The module's name is derived from this. Do not include leading or trailing comma."
+          "The module's name is derived from this. Do not include leading or trailing slash."
     VALUE ""
 )
 _re_define_target_property_and_cache_var(
