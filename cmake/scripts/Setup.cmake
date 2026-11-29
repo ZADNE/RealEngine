@@ -61,7 +61,7 @@ _re_define_target_property_and_cache_var(
     VALUE ""
 )
 _re_define_target_property_and_cache_var(
-    RE_SOURCES_AS_CXX_IMPL_UNITS
+    RE_SOURCES_AS_IMPL_UNITS
     TYPE  BOOL
     HELP  "Tells whether all source files are interpreted as module implementation units"
     VALUE ON

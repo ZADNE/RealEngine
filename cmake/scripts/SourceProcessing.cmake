@@ -55,7 +55,7 @@ function(_re_incorporate_scoped_sources target path_rel file_scope)
     get_target_property(source_extensions           ${target} RE_SOURCE_EXTENSIONS)
     get_target_property(glsl_header_extensions      ${target} RE_GLSL_HEADER_EXTENSIONS)
     get_target_property(glsl_stage_extensions       ${target} RE_GLSL_STAGE_EXTENSIONS)
-    get_target_property(sources_as_cxx_impl_units   ${target} RE_SOURCES_AS_CXX_IMPL_UNITS)
+    get_target_property(sources_as_impl_units       ${target} RE_SOURCES_AS_IMPL_UNITS)
     foreach(source IN LISTS ARGN)
         get_filename_component(source_ext ${source} LAST_EXT)
         if(${source_ext} IN_LIST module_interface_extensions)
@@ -83,7 +83,7 @@ function(_re_incorporate_scoped_sources target path_rel file_scope)
                 target_sources(${target} PRIVATE ${source})
             endif()
         elseif(${source_ext} IN_LIST source_extensions)
-            if(${sources_as_cxx_impl_units})
+            if(${sources_as_impl_units})
                 target_sources(${target}
                     PRIVATE
                         FILE_SET re_module_impl_units
