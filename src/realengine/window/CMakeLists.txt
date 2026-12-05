@@ -1,4 +1,4 @@
-﻿re_target_sources(RealEngine_utility
+﻿re_target_sources(RealEngine
     PUBLIC
         Window.cppm                 Window.cpp
         WindowSettings.cppm         WindowSettings.cpp

@@ -2,8 +2,8 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:graphics.pipelines.PipelineCreateInfos;
+import realengine.utility;
 import :graphics.output_control.RenderPassSubpass;
-import :utility.DebugString;
 
 export namespace re {
 

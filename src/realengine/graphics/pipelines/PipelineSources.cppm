@@ -4,8 +4,7 @@
 export module realengine:graphics.pipelines.PipelineSources;
 import std;
 import vulkan;
-import :utility.DebugString;
-import :utility.Error;
+import realengine.utility;
 
 export namespace re {
 

@@ -5,6 +5,7 @@
 export module realengine:program.MainProgram;
 import std;
 import glm;
+import realengine.utility;
 import :program.Synchronizer;
 import :renderer.VulkanRenderer;
 import :resources.hot_reload.HotReloadInitInfo;
@@ -13,7 +14,6 @@ import :rooms.RoomManager;
 import :rooms.RoomToEngineAccess;
 import :rooms.RoomTransitionArguments;
 import :user_input.InputManager;
-import :utility.Error;
 import :window.Window;
 
 union SDL_Event;

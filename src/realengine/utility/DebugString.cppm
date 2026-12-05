@@ -2,8 +2,8 @@
  *  @author    Dubsky Tomas
  *  @file
  */
-export module realengine:utility.DebugString;
-import :utility.BuildType;
+export module realengine.utility:DebugString;
+import :BuildType;
 
 export namespace re {
 

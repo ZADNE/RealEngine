@@ -2,9 +2,9 @@
  *  @author    Dubsky Tomas
  */
 module realengine:renderer.DeletionQueue_impl;
+import realengine.utility;
 import :renderer.DeletionQueue;
 import :graphics.synchronization.DoubleBuffered;
-import :utility.Error;
 
 namespace re {
 

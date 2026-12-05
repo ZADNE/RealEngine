@@ -1,5 +1,3 @@
-add_subdirectory(details)
-
 re_target_sources(RealEngine_utility
     PUBLIC
         BuildType.cppm              
@@ -13,4 +11,5 @@ re_target_sources(RealEngine_utility
         Unicode.cppm                
         UniqueCPtr.cppm             
         Version.cppm                
+        VertexTypes.cppm            
 )

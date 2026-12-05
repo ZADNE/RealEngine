@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realengine:utility.Endianness;
+export module realengine.utility:Endianness;
 import std;
 
 export namespace re {

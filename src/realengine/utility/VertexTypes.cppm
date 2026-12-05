@@ -1,8 +1,7 @@
-﻿/**
+/**
  *  @author    Dubsky Tomas
  */
-export module realengine:graphics.pipelines.Vertex;
-import std;
+export module realengine.utility:VertexTypes;
 import glm;
 
 export namespace re {
@@ -10,7 +9,7 @@ export namespace re {
 /**
  * @brief Is RGBA 8-bits-per-channel color
  */
-using Color = glm::vec<4, std::uint8_t, glm::qualifier::defaultp>;
+using Color = glm::u8vec4;
 
 #pragma warning(push)
 #pragma warning(disable : 26495)

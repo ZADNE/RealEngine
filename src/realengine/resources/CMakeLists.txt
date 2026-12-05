@@ -1,6 +1,6 @@
 add_subdirectory(hot_reload)
 
-re_target_sources(RealEngine_utility
+re_target_sources(RealEngine
     PUBLIC
         FileIO.cppm                 FileIO.cpp
         PackageConstants.cppm       

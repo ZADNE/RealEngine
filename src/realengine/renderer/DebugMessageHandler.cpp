@@ -5,8 +5,8 @@ module;
 #include <vulkan/vulkan.h>
 
 module realengine:renderer.DebugMessageHandler_impl;
+import realengine.utility;
 import :renderer.DebugMessageHandler;
-import :utility.Error;
 
 using enum vk::DebugUtilsMessageSeverityFlagBitsEXT;
 using enum vk::DebugUtilsMessageTypeFlagBitsEXT;

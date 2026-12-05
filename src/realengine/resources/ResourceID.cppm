@@ -3,7 +3,7 @@
  */
 export module realengine:resources.ResourceID;
 import std;
-import :utility.DebugString;
+import realengine.utility;
 
 export namespace re {
 

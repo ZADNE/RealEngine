@@ -3,9 +3,9 @@
  */
 export module realengine:graphics.fonts.RasterizedFont;
 import std;
+import realengine.utility;
 import :graphics.batches.SpriteBatch;
 import :graphics.textures.Texture;
-import :utility.Unicode;
 
 export namespace re {
 

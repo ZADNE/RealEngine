@@ -5,10 +5,10 @@ module;
 #include <cassert>
 
 module realengine:renderer.PhysDeviceSuitability_impl;
-import :renderer.PhysDeviceSuitability;
 import std;
+import realengine.utility;
+import :renderer.PhysDeviceSuitability;
 import :rooms.RoomDisplaySettings;
-import :utility.Error;
 
 namespace re {
 

@@ -2,7 +2,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:resources.PackageConstants;
-import :utility.BuildType;
+import realengine.utility;
 
 export namespace re {
 

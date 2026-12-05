@@ -8,11 +8,8 @@ module;
 
 module realengine:graphics.fonts.RasterizedFont_impl;
 import std;
+import realengine.utility;
 import :graphics.fonts.RasterizedFont;
-import :utility.Math;
-import :utility.SDLProperties;
-import :utility.Unicode;
-import :utility.UniqueCPtr;
 
 namespace re {
 

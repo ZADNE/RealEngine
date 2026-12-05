@@ -1,6 +1,6 @@
 ﻿add_subdirectory(shaders)
 
-re_target_sources(RealEngine_utility
+re_target_sources(RealEngine
     PUBLIC
         GeometryBatch.cppm          GeometryBatch.cpp
         Sprite.cppm                 Sprite.cpp

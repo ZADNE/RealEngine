@@ -1,4 +1,4 @@
-﻿re_target_sources(RealEngine_utility
+﻿re_target_sources(RealEngine
     PRIVATE
         Geometry.frag               
         Geometry.vert               

@@ -5,9 +5,8 @@ module;
 #include <lodepng/lodepng.hpp>
 
 module realengine:resources.PNGLoader_impl;
+import realengine.utility;
 import :resources.PNGLoader;
-import :utility.Endianness;
-import :utility.Error;
 
 namespace re {
 

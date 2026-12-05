@@ -1,9 +1,9 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-module realengine:utility.Error_impl;
+module realengine.utility:Error_impl;
 import std;
-import :utility.Error;
+import :Error;
 
 namespace re {
 

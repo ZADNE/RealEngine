@@ -5,9 +5,9 @@ module;
 #include <cassert>
 
 module realengine:graphics.textures.Texture_impl;
+import realengine.utility;
 import :graphics.textures.Texture;
 import :graphics.buffers.BufferMapped;
-import :utility.Error;
 
 using enum vk::ImageLayout;
 using enum vk::PipelineStageFlagBits;

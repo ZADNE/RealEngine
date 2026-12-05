@@ -8,7 +8,7 @@ module;
 
 module realengine:window.WindowSubsystems_impl;
 import :window.WindowSubsystems;
-import :utility.Error;
+import realengine.utility;
 
 namespace re {
 

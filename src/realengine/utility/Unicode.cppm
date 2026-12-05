@@ -6,7 +6,7 @@
 module;
 #include <cassert>
 
-export module realengine:utility.Unicode;
+export module realengine.utility:Unicode;
 import std;
 
 export namespace re {

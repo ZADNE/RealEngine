@@ -3,7 +3,7 @@
  */
 export module realengine:window.WindowSubsystems;
 import std;
-import :utility.Version;
+import realengine.utility;
 
 export namespace re {
 

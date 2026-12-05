@@ -3,7 +3,7 @@
  */
 export module realengine:graphics.batches.Sprite;
 import glm;
-import :graphics.pipelines.Vertex;
+import realengine.utility;
 import :graphics.textures.TextureShaped;
 
 export namespace re {

@@ -1,4 +1,4 @@
-﻿re_target_sources(RealEngine_utility
+﻿re_target_sources(RealEngine
     PUBLIC
         ImageView.cppm              ImageView.cpp
         Texture.cppm                Texture.cpp

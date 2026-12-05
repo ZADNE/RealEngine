@@ -8,9 +8,9 @@ module;
 #include <nlohmann/json.hpp>
 
 export module realengine:user_input.KeyBinder;
+import realengine.utility;
 import :program.MainProgram;
 import :user_input.Key;
-import :utility.Error;
 
 export namespace re {
 

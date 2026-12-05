@@ -2,8 +2,8 @@
  *  @author    Dubsky Tomas
  */
 module realengine:resources.ResourceLoader_impl;
+import realengine.utility;
 import :resources.ResourceLoader;
-import :utility.BuildType;
 
 namespace re {
 

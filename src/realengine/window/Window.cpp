@@ -7,9 +7,8 @@ module;
 
 module realengine:window.Window_impl;
 import std;
+import realengine.utility;
 import :window.Window;
-import :utility.Error;
-import :utility.SDLProperties;
 
 namespace re {
 

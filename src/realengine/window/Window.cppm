@@ -8,7 +8,7 @@ module;
 export module realengine:window.Window;
 import std;
 import glm;
-import :utility.UniqueCPtr;
+import realengine.utility;
 import :window.WindowSettings;
 import :window.WindowSubsystems;
 

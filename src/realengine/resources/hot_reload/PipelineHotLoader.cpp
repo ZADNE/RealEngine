@@ -5,10 +5,10 @@ module realengine:resources.hot_reload.PipelineHotLoader_impl;
 import std;
 import filewatch;
 import :resources.hot_reload.PipelineHotLoader;
+import :resources.hot_reload.details.CMakeConstants;
 import :graphics.pipelines.Pipeline;
 import :graphics.synchronization.DoubleBuffered;
 import :resources.FileIO;
-import :utility.details.CMakeConstants;
 
 namespace re {
 

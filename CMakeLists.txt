@@ -142,14 +142,14 @@ endblock()
 block(PROPAGATE RealEngine_sublibs)
     # RealEngine is composed of a number of static sub-libraries
     # This function sets common properties
-    function(_re_add_realengine_sublib target_name)
+    function(_re_add_realengine_sublib target_name module_dir)
         re_add_library(${target_name} STATIC)
         re_target_init_file_sets(${target_name}
             BASE_DIR "src"
         )
         set_target_properties(${target_name} PROPERTIES
             RE_SHADER_NAMESPACE "re::glsl"
-            RE_MODULE_DIR "realengine"
+            RE_MODULE_DIR ${module_dir}
         )
         target_include_directories(${target_name}
             PUBLIC
@@ -158,7 +158,6 @@ block(PROPAGATE RealEngine_sublibs)
         )
         target_link_libraries(${target_name}
             PUBLIC
-                ${CMAKE_DL_LIBS}
                 Vulkan::HppModule
                 vma
                 SDL3::SDL3
@@ -168,6 +167,7 @@ block(PROPAGATE RealEngine_sublibs)
                 ImGui
                 lodepng
             PRIVATE
+                ${CMAKE_DL_LIBS}
                 SDL3_ttf::SDL3_ttf
                 spirv-cross-core
                 spirv-cross-reflect
@@ -185,18 +185,10 @@ block(PROPAGATE RealEngine_sublibs)
         set(RealEngine_sublibs "${RealEngine_sublibs}" PARENT_SCOPE)
     endfunction()
 
-    # RealEngine sublibs in order of dependecy
-    _re_add_realengine_sublib(RealEngine_utility)
-    # _re_add_realengine_sublib(RealEngine_visual)
-    # _re_add_realengine_sublib(RealEngine_systems)
-
-    # RealEngine main target
-    re_add_library(RealEngine INTERFACE)
-    re_target_init_file_sets(RealEngine BASE_DIR "src")
-    target_link_libraries(RealEngine
-        INTERFACE
-            ${RealEngine_sublibs}
-    )
+    # RealEngine sublibs
+    _re_add_realengine_sublib(RealEngine_utility "realengine/utility")
+    _re_add_realengine_sublib(RealEngine         "realengine")
+    target_link_libraries(RealEngine PUBLIC RealEngine_utility)
     add_subdirectory("src")
 endblock()
 
@@ -255,7 +247,7 @@ block()
         TARGETS
             Vulkan-HppModule vma glm::glm-cpp-module ${bit7z_aliased_target}
             nlohmann_json ImGui lodepng argparse filewatch
-            ${RealEngine_sublibs} RealEngine
+            ${RealEngine_sublibs}
             ResourcePackager ${RTICreator}
         EXPORT                  RealEngineTargets
         RUNTIME # Tool executables are part of RealEngine development

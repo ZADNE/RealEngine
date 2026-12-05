@@ -71,7 +71,7 @@ endfunction()
 function(_re_load_shader_naming_constants)
     re_get_engine_base_dir_abs(engine_base_dir_abs)
     file(READ
-        "${engine_base_dir_abs}/RealEngine/utility/details/CMakeConstants.cppm"
+        "${engine_base_dir_abs}/RealEngine/resources/hot_reload/details/CMakeConstants.cppm"
         constants_file
     )
     _re_parse_string_constant_from_cpp("${constants_file}" k_shaderTargetSuffix)

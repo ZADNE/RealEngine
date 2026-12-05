@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realengine:utility.Version;
+export module realengine.utility:Version;
 import std;
 
 /** @mainpage RealEngine

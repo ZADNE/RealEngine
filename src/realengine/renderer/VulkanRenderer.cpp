@@ -11,10 +11,10 @@ module realengine:renderer.VulkanRenderer_impl;
 import std;
 import glm;
 import vk_mem_alloc;
+import realengine.utility;
 import :renderer.DebugMessageHandler;
 import :renderer.PhysDeviceSuitability;
 import :renderer.VulkanRenderer;
-import :utility.Version;
 
 using enum vk::DebugUtilsMessageSeverityFlagBitsEXT;
 using enum vk::DebugUtilsMessageTypeFlagBitsEXT;

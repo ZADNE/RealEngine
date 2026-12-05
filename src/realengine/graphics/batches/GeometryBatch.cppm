@@ -4,10 +4,10 @@
 export module realengine:graphics.batches.GeometryBatch;
 import std;
 import glm;
+import realengine.utility;
 import :graphics.buffers.BufferMapped;
 import :graphics.pipelines.Pipeline;
 import :graphics.pipelines.PipelineLayout;
-import :graphics.pipelines.Vertex;
 
 export namespace re {
 

@@ -5,9 +5,9 @@ export module realengine:renderer.ObjectUsingVulkan;
 import std;
 import vk_mem_alloc;
 import vulkan;
+import realengine.utility;
 import :renderer.DeletionQueue;
 import :resources.hot_reload.PipelineHotLoader;
-import :utility.DebugString;
 
 export namespace re {
 
