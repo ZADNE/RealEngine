@@ -1,9 +1,9 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realengine:resources.PNGLoader;
+export module realengine.utility:PNGLoader;
 import std;
-import :graphics.textures.TextureShape;
+import :TextureShape;
 
 export namespace re {
 

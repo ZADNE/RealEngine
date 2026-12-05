@@ -4,9 +4,8 @@
 export module realengine:graphics.textures.TextureShaped;
 import std;
 import glm;
+import realengine.utility;
 import :graphics.textures.Texture;
-import :graphics.textures.TextureShape;
-import :resources.PNGLoader;
 
 export namespace re {
 

@@ -4,14 +4,15 @@
 module;
 #include <lodepng/lodepng.hpp>
 
-module realengine:resources.PNGLoader_impl;
-import realengine.utility;
-import :resources.PNGLoader;
+module realengine.utility:PNGLoader_impl;
+import :Endianness;
+import :Error;
+import :PNGLoader;
 
 namespace re {
 
 /**
- * @brief Represents erialized version of texture shape
+ * @brief Represents serialized version of texture shape
  */
 using RealTextureInformation =
     std::array<unsigned char, sizeof(uint32_t) + sizeof(glm::vec2) * 3>;

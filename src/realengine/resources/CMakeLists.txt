@@ -4,7 +4,6 @@ re_target_sources(RealEngine
     PUBLIC
         FileIO.cppm                 FileIO.cpp
         ResourceLoader.cppm         ResourceLoader.cpp
-        PNGLoader.cppm              PNGLoader.cpp
         ResourceCache.cppm          ResourceCache.cpp
         ResourceID.cppm             
         ResourceManager.cppm        ResourceManager.cpp

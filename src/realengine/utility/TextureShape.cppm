@@ -1,7 +1,7 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realengine:graphics.textures.TextureShape;
+export module realengine.utility:TextureShape;
 import glm;
 
 export namespace re {
