@@ -222,7 +222,7 @@ block(PROPAGATE RTICreator)
         PRIVATE
             argparse
             bit7z
-            RealEngine
+            RealEngine_utility
     )
     re_copy_7z_dll_to_target(ResourcePackager)
 

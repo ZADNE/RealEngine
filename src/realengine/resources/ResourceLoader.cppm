@@ -10,9 +10,9 @@ module;
 
 export module realengine:resources.ResourceLoader;
 import std;
+import realengine.utility;
 import :graphics.textures.TextureShaped;
 import :resources.FileIO;
-import :resources.PackageConstants;
 import :resources.ResourceID;
 
 export namespace re {

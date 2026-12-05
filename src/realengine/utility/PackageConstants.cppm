@@ -1,8 +1,8 @@
 ﻿/**
  *  @author    Dubsky Tomas
  */
-export module realengine:resources.PackageConstants;
-import realengine.utility;
+export module realengine.utility:PackageConstants;
+import :BuildType;
 
 export namespace re {
 

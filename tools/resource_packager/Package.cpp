@@ -5,7 +5,7 @@ module;
 #include <bit7z/bitfilecompressor.hpp>
 
 module realengine.tools.resource_packager:Package_impl;
-import realengine;
+import realengine.utility;
 import :Package;
 
 namespace fs = std::filesystem;

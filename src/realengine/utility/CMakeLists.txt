@@ -7,6 +7,7 @@ re_target_sources(RealEngine_utility
         Error.cppm                  Error.cpp
         Math.cppm                   
         OffsetOfArr.hpp             
+        PackageConstants.cppm       
         SDLProperties.cppm          
         Unicode.cppm                
         UniqueCPtr.cppm             
