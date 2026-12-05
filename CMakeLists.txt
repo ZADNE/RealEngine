@@ -14,7 +14,7 @@ set(REALENGINE_BUILDING_FROM_SOURCE TRUE
 include("cmake/scripts/RealEngine.cmake")
 include("cmake/scripts/GetRealEngineVersion.cmake")
 
-function(_real_FetchContent_MakeAvailable)
+function(_re_FetchContent_MakeAvailable)
     set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
     set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
     set(CMAKE_CXX_CLANG_TIDY "")
@@ -80,7 +80,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
     set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME RealEngine_Development)
 
     # Download remote libs
-    _real_FetchContent_MakeAvailable(SPIRV-Cross glm bit7z json)
+    _re_FetchContent_MakeAvailable(SPIRV-Cross glm bit7z json)
 
     # GLM as C++20 module
     if(NOT TARGET glm::glm-cpp-module)
@@ -112,7 +112,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
 
     # Create imported targets for dlls
     if(WIN32)
-        function(_real_declare_dll target path)
+        function(_re_declare_dll target path)
             add_library(${target} SHARED IMPORTED GLOBAL)
             set_target_properties(${target} PROPERTIES
                 IMPORTED_LOCATION ${path}
@@ -121,7 +121,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
             set(runtime_bundled_artifacts "${runtime_bundled_artifacts}" PARENT_SCOPE)
         endfunction()
 
-        _real_declare_dll(7z_dll "${CMAKE_CURRENT_SOURCE_DIR}/external/bin/win_x64/7z.dll")
+        _re_declare_dll(7z_dll "${CMAKE_CURRENT_SOURCE_DIR}/external/bin/win_x64/7z.dll")
     endif()
 
     # Remove interface headers with absolute paths from bit7z target
@@ -142,7 +142,7 @@ endblock()
 block(PROPAGATE RealEngine_sublibs)
     # RealEngine is composed of a number of static sub-libraries
     # This function sets common properties
-    function(_real_add_realengine_sublib target_name)
+    function(_re_add_realengine_sublib target_name)
         re_add_library(${target_name} STATIC)
         re_target_init_file_sets(${target_name}
             BASE_DIR "src"
@@ -186,9 +186,9 @@ block(PROPAGATE RealEngine_sublibs)
     endfunction()
 
     # RealEngine sublibs in order of dependecy
-    _real_add_realengine_sublib(RealEngine_utility)
-    # _real_add_realengine_sublib(RealEngine_visual)
-    # _real_add_realengine_sublib(RealEngine_systems)
+    _re_add_realengine_sublib(RealEngine_utility)
+    # _re_add_realengine_sublib(RealEngine_visual)
+    # _re_add_realengine_sublib(RealEngine_systems)
 
     # RealEngine main target
     re_add_library(RealEngine INTERFACE)
