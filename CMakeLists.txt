@@ -344,6 +344,7 @@ block()
     install( # RealEngine CMake scripts and condegen template files
         DIRECTORY
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/cpp_templates"
+            "${CMAKE_CURRENT_SOURCE_DIR}/cmake/other_templates"
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/scripts"
         DESTINATION
             "${CMAKE_INSTALL_DATAROOTDIR}/RealEngine/cmake"

@@ -4,6 +4,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/Setup.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/SourceProcessing.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/FinalizeTarget.cmake")
 include("${CMAKE_CURRENT_LIST_DIR}/ResourcePackaging.cmake")
+include("${CMAKE_CURRENT_LIST_DIR}/GenerateClangToolConfigFiles.cmake")
 
 # Do not use directly, use re_add_library or re_add_executable
 macro(_re_add_real_target target)
