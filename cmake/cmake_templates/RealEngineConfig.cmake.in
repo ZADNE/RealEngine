@@ -30,8 +30,10 @@ set(REALENGINE_RUNTIME_ARTIFACTS # A bit hacky...
 )
 
 # Not building from source
-set(REALENGINE_BUILDING_FROM_SOURCE FALSE
-    CACHE INTERNAL "Whether building RealEngine from source (as opposed to using installed)"
+set(CACHE{RE_BUILDING_ENGINE_FROM_SOURCE}
+    TYPE INTERNAL
+    HELP "Whether building RealEngine from source (as opposed to using installed)"
+    VALUE FALSE
 )
 
 # RealEngine targets

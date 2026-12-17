@@ -7,8 +7,10 @@ include(GNUInstallDirs)
 include(CMakePackageConfigHelpers)
 include(FetchContent)
 
-set(REALENGINE_BUILDING_FROM_SOURCE TRUE
-    CACHE INTERNAL "Whether building RealEngine from source (as opposed to using installed)"
+set(CACHE{RE_BUILDING_ENGINE_FROM_SOURCE}
+    TYPE INTERNAL
+    HELP "Whether building RealEngine from source (as opposed to using installed)"
+    VALUE TRUE
 )
 
 include("cmake/scripts/RealEngine.cmake")
