@@ -15,7 +15,6 @@ include("cmake/scripts/RealEngine.cmake")
 include("cmake/scripts/GetRealEngineVersion.cmake")
 
 function(_re_FetchContent_MakeAvailable)
-    set(CMAKE_COMPILE_WARNING_AS_ERROR OFF)
     set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
     set(CMAKE_CXX_CLANG_TIDY "")
     FetchContent_MakeAvailable(${ARGV})
@@ -96,7 +95,6 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
         set_target_properties(glm-glm-cpp-module
             PROPERTIES
                 CXX_STANDARD                23
-                COMPILE_WARNING_AS_ERROR    OFF
         )
         target_include_directories(glm-glm-cpp-module PUBLIC ${glm_include_dir})
         target_compile_definitions(glm-glm-cpp-module

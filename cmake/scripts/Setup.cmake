@@ -1,6 +1,13 @@
 # author     Dubsky Tomas
 include_guard()
 
+
+if (GENERATOR_IS_MULTI_CONFIG)
+    message(FATAL_ERROR "Real: using ${CMAKE_GENERATOR} which is multi-config generator. "
+                        "Multi-config generators are not supported by RealEngine. "
+                        "Use -G CMake CLI option to select a different generator.")
+endif()
+
 function(_re_define_target_property_and_cache_var NAME)
     set(options "")
     set(one_value_keywords "TYPE")
@@ -83,7 +90,9 @@ set(CACHE{RE_REAL_TARGET_DEFAULT_PROPERTY_OVERRIDES}
     TYPE STRING
     HELP "Property name-value pairs that are set for real targets when they're created."
     VALUE 
-        CXX_STANDARD 23
-        CXX_MODULE_STD ON
-        INTERPROCEDURAL_OPTIMIZATION $<NOT:$<CONFIG:Debug>>
+        CXX_STANDARD                    23
+        CXX_MODULE_STD                  ON
+        INTERPROCEDURAL_OPTIMIZATION    $<NOT:$<CONFIG:Debug>>
+        COMPILE_WARNING_AS_ERROR        ON
+        VS_JUST_MY_CODE_DEBUGGING       $<CONFIG:Debug>
 )
