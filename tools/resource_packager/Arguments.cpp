@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realengine.tools.resource_packager:Arguments_impl;

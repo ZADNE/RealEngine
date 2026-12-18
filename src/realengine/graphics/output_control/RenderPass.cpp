@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realengine:graphics.output_control.RenderPass_impl;

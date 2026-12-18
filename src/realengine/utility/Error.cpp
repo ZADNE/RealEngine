@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realengine.utility:Error_impl;

@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realengine:graphics.cameras.FlyingCamera3D_impl;

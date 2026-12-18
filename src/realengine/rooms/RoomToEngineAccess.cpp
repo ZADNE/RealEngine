@@ -1,4 +1,5 @@
 /**
+ *  @file
  *  @author    Dubsky Tomas
  */
 module realengine:rooms.RoomToEngineAccess_impl;

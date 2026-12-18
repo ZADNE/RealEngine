@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Andreas Fertig (C++ Insights: Lambdas in unevaluated contexts)
  */
 export module realengine.utility:UniqueCPtr;

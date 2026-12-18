@@ -1,4 +1,5 @@
 /**
+ *  @file
  *  @author    Dubsky Tomas
  */
 export module realengine:resources.hot_reload.PipelineHotLoader;

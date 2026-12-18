@@ -1,6 +1,6 @@
 /**
- *  @author    Dubsky Tomas
  *  @file
+ *  @author    Dubsky Tomas
  */
 export module realengine:program.MainProgram;
 import std;

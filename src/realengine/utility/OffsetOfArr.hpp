@@ -1,4 +1,5 @@
 /**
+ *  @file
  *  @author    Dubsky Tomas
  */
 #pragma once
