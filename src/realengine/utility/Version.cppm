@@ -1,4 +1,5 @@
 ﻿/**
+ *  @file
  *  @author    Dubsky Tomas
  */
 export module realengine.utility:Version;
@@ -10,12 +11,17 @@ import std;
  *
  * To get a minimal working RealEngine application, you need to create your own
  * room class that inherits from Room. The typical main function then looks like
- * this: @code {cpp} int main(int argc, char* argv[]) {
- *      MainProgram::initialize();
- *      auto* myRoom = MainProgram::addRoom<MyDerivedRoom>(constructorArgs);
- *      return MainProgram::run(myRoom->name(), transitionparameters);
+ * this: @code {cpp} extern "C++" int main(int argc, char* argv[]) {
+ *      re::MainProgram::initialize(re::MainProgramInitInfo{});
+ *      auto* myRoom = re::MainProgram::addRoom<MyDerivedRoom>(constructorArgs);
+ *      return re::MainProgram::run(myRoom->name(), transitionParameters);
  *  }
  * @endcode
+ *
+ * @section modules Modules
+ *
+ * Whole RealEngine can be imported via `import realengine;` and all contents
+ * of the module are placed inside `re` namespace.
  */
 
 /**

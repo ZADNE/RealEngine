@@ -1,4 +1,4 @@
-## Real Naming Convention and Style Guide
+## RealEngine Naming Convention and Style Guide
 
 This document explains code style rules of the [RealEngine](https://github.com/ZADNE/RealEngine) and some projects made with it (most notably [RealWorld](https://github.com/ZADNE/RealWorld)). The document mentions the most important rules.
 
@@ -11,7 +11,7 @@ Real naming convention follows [C++ Canonical Project Structure](https://www.ope
 * `.cppm` for C++ module (partition) interface units (e.g. `TileDrawer.cppm`)
 * `.glsl` for GLSL headers (e.g. `WorldDrawingPC.glsl`)
 * `.vert`, `.tesc`, `.tese`, `.geom`, `.frag`, `.comp` for GLSL vertex, tessellation control, tessellation evaluation, geometry, fragment and compute shaders respectively (e.g. `drawFullscreen.vert`, `drawTiles.frag`)
-* All generated files have `.gen` infixed before the final extension (e.g. `WorldDrawingPC.glsl.gen.hpp` for C++ header generated from above GLSL header).
+* All generated files have `.gen` infixed before the final extension (e.g. `WorldDrawingPC.glsl.gen.cppm` for C++ module generated from above GLSL header).
 
 Related C++ and GLSL source codes may be mixed inside a folder or the shaders may be placed inside a directly nested folder.
 
@@ -41,7 +41,21 @@ Getters and setters (where necessary) use implicit get and explicit set. So, e.g
 
 ### Modules
 
-Module names are expected to be named the same as the folders and files they are implemented in. That is underscore_case for top level module, underscore_case for module partitions that denote subfolders and PascalCase for the last partition identifier that denotes the name of the file it is implemented in.
+Module are expected to be implemented via module partition units that are named the same as the folders that they are placed in. That is underscore_case for top level module, underscore_case for module partitions that denote subfolders and PascalCase for the last partition identifier that denotes the name of the file it is implemented in. Partition implementation units are expected to have `_impl` suffix.
+
+For example, in the following folder structure:
+
+```
+MyProject/
+├─ src/
+│  ├─ my_project/
+│  │  ├─ Foo.cppm
+│  │  ├─ Foo.cpp
+```
+
+`Foo.cppm` is expected to contain `export module my_project:Foo` and `Foo.cpp` is expected to contain `module my_project:Foo_impl`.
+
+See [how to generate C++ module interface unit](HowToSetUpProject.md#generated-c-module-interface-unit) for such a target.
 
 ### Example
 
