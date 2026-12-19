@@ -5,7 +5,7 @@ include("${CMAKE_CURRENT_LIST_DIR}/Utility.cmake")
 function(re_get_engine_version out_var)
     re_get_engine_base_dir_abs(engine_base_dir_abs)
     file(READ
-        "${engine_base_dir_abs}/RealEngine/utility/Version.cppm"
+        "${engine_base_dir_abs}/realengine/utility/Version.cppm"
         version_file
     )
     string(REGEX MATCH "constexpr int k_versionMajor = ([0-9]+)" _ ${version_file})
