@@ -19,8 +19,8 @@ jobs:
             cpp_compiler: cl.exe
             cmake_generator: Ninja
           - os: ubuntu-26.04
-            c_compiler: gcc-14
-            cpp_compiler: g++-14
+            c_compiler: gcc-15
+            cpp_compiler: g++-15
             cmake_generator: Ninja
 
     steps:
