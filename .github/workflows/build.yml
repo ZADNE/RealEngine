@@ -21,7 +21,7 @@ jobs:
           - os: ubuntu-26.04
             c_compiler: gcc-14
             cpp_compiler: g++-14
-            cmake_generator: Unix Makefiles
+            cmake_generator: Ninja
 
     steps:
     - name: Set reusable strings
