@@ -26,8 +26,6 @@ jobs:
 
     - name: Clone RealEngine
       uses: actions/checkout@v4
-      with:
-        path: '${{ env.repo-name }}'
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
@@ -51,7 +49,7 @@ jobs:
 
     - name: Compile shaders
       run: >
-        cmake --build ${{ env.build-dir }} --target RealEngine_visual_Shaders --parallel 4
+        cmake --build ${{ env.build-dir }} --target RealEngine_Shaders --parallel 4
 
     - name: Real linting check
       uses: ZADNE/RealLinting@v0.2

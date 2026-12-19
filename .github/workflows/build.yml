@@ -37,8 +37,6 @@ jobs:
 
     - name: Clone RealEngine
       uses: actions/checkout@v4
-      with:
-        path: ${{ env.repo-name }}
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
