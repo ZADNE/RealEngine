@@ -212,6 +212,7 @@ block(PROPAGATE RTICreator)
         )
 
         add_custom_target(RealEngine_Documentation
+            ALL
             COMMAND "${DOXYGEN_EXECUTABLE}" "${doxyfile}"
             WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
             VERBATIM
@@ -281,7 +282,9 @@ block()
             DESTINATION         "${CMAKE_INSTALL_INCLUDEDIR}"
             COMPONENT           RealEngine_Development
     )
-    install( # Manually install RealShaders because it contains GLSL that normally is not installed
+
+    # Manually install RealShaders because it contains GLSL that normally is not installed
+    install(
         DIRECTORY   "${CMAKE_CURRENT_SOURCE_DIR}/src/realshaders"
         DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}"
         COMPONENT   RealEngine_Development
