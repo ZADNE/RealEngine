@@ -3,7 +3,7 @@
  *  @author    Dubsky Tomas
  */
 module;
-#include <fileWatch/FileWatch.hpp>
+#include <filewatch/FileWatch.hpp>
 
 export module filewatch;
 
