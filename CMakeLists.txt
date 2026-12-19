@@ -308,14 +308,16 @@ block()
 
     # Install bundled precompiled dlls of external projects
     install(
-        IMPORTED_RUNTIME_ARTIFACTS ${runtime_bundled_artifacts} # SDLs are not bundled
+        IMPORTED_RUNTIME_ARTIFACTS ${runtime_bundled_artifacts} # SDL DLLs are not bundled
         RUNTIME
             DESTINATION "${CMAKE_INSTALL_BINDIR}"
             COMPONENT   RealEngine_Development
     )
-
-    # Downstream projects should install these runtime artifacts from these targets
-    set(REALENGINE_RUNTIME_ARTIFACTS ${runtime_bundled_artifacts} CACHE INTERNAL "")
+    set(CACHE{RE_RUNTIME_ARTIFACTS}
+        TYPE INTERNAL
+        HELP "Downstream projects should install these runtime artifacts from these targets"
+        VALUE ${runtime_bundled_artifacts}
+    )
 
     # Install documentation
     install(

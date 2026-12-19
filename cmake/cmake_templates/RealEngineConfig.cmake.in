@@ -24,9 +24,10 @@ if(WIN32)
     )
     list(APPEND runtime_bundled_artifacts 7z_dll)
 endif()
-set(REALENGINE_RUNTIME_ARTIFACTS # A bit hacky...
-    SDL3::SDL3-shared SDL3_ttf::SDL3_ttf-shared ${runtime_bundled_artifacts}
-    CACHE INTERNAL ""
+set(CACHE{RE_RUNTIME_ARTIFACTS}
+    TYPE INTERNAL
+    HELP "Downstream projects should install these runtime artifacts from these targets"
+    VALUE SDL3::SDL3-shared SDL3_ttf::SDL3_ttf-shared ${runtime_bundled_artifacts}
 )
 
 # Not building from source
