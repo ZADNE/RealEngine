@@ -3,8 +3,8 @@
  *  @author    Dubsky Tomas
  */
 module;
-#include <imgui/imgui_impl_sdl3.h>
 #include <SDL3/SDL_events.h>
+#include <imgui/imgui_impl_sdl3.h>
 
 module realengine:window.Window_impl;
 import std;

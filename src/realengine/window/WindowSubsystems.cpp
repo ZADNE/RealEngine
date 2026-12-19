@@ -3,9 +3,9 @@
  *  @author    Dubsky Tomas
  */
 module;
-#include <imgui/imgui.h>
 #include <SDL3/SDL_init.h>
 #include <SDL3_ttf/SDL_ttf.h>
+#include <imgui/imgui.h>
 
 module realengine:window.WindowSubsystems_impl;
 import :window.WindowSubsystems;
