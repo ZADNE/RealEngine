@@ -184,7 +184,7 @@ block(PROPAGATE RealEngine_sublibs)
                 "RE_BUILDING_FOR_RELEASE=$<CONFIG:Release>"
 
                 "RE_BUILDING_FOR_WINDOWS=$<PLATFORM_ID:Windows>"
-                "RE_BUILDING_FOR_LINUX=$<CONFIG:Linux>"
+                "RE_BUILDING_FOR_LINUX=$<PLATFORM_ID:Linux>"
         )
         list(APPEND RealEngine_sublibs ${target_name})
         set(RealEngine_sublibs "${RealEngine_sublibs}" PARENT_SCOPE)
