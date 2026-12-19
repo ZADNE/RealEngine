@@ -1,4 +1,4 @@
-## Real Naming Convention and Style Guide
+## RealEngine Naming Convention and Style Guide
 
 This document explains code style rules of the [RealEngine](https://github.com/ZADNE/RealEngine) and some projects made with it (most notably [RealWorld](https://github.com/ZADNE/RealWorld)). The document mentions the most important rules.
 
@@ -8,9 +8,10 @@ Real naming convention follows [C++ Canonical Project Structure](https://www.ope
 
 * `.hpp` for C++ headers (e.g. `TileDrawer.hpp`)
 * `.cpp` for C++ source files (e.g. `TileDrawer.cpp`)
+* `.cppm` for C++ module (partition) interface units (e.g. `TileDrawer.cppm`)
 * `.glsl` for GLSL headers (e.g. `WorldDrawingPC.glsl`)
 * `.vert`, `.tesc`, `.tese`, `.geom`, `.frag`, `.comp` for GLSL vertex, tessellation control, tessellation evaluation, geometry, fragment and compute shaders respectively (e.g. `drawFullscreen.vert`, `drawTiles.frag`)
-* All generated files have `.gen` infixed before the final extension (e.g. `WorldDrawingPC.glsl.gen.hpp` for C++ header generated from above GLSL header).
+* All generated files have `.gen` infixed before the final extension (e.g. `WorldDrawingPC.glsl.gen.cppm` for C++ module generated from above GLSL header).
 
 Related C++ and GLSL source codes may be mixed inside a folder or the shaders may be placed inside a directly nested folder.
 
@@ -19,7 +20,7 @@ Related C++ and GLSL source codes may be mixed inside a folder or the shaders ma
 Indentation and alignment should be enforced by the **usage of ClangFormat** so this section describes only identifier naming conventions:
 
 ### Types
-Types (structs, classes, unions) and concepts use **PascalCase**. A class is expected to be placed in a file of the same name so, e.g., `TileDrawer` in `TileDrawer.hpp`.
+Types (structs, classes, unions) and concepts use **PascalCase**. A class is expected to be placed in a file of the same name so, e.g., `TileDrawer` in `TileDrawer.hpp` or `TileDrawer.cppm`.
 
 A notable exception from this rule are namespaces which use (usually very short) underscore_case identifiers.
 
@@ -38,11 +39,31 @@ Both free-standing and member functions use **camelCase**.
 
 Getters and setters (where necessary) use implicit get and explicit set. So, e.g., property `m_color` is gotten via `color()` and set via `setColor(...)`.
 
+### Modules
+
+Module are expected to be implemented via module partition units that are named the same as the folders that they are placed in. That is underscore_case for top level module, underscore_case for module partitions that denote subfolders and PascalCase for the last partition identifier that denotes the name of the file it is implemented in. Partition implementation units are expected to have `_impl` suffix.
+
+For example, in the following folder structure:
+
+```
+MyProject/
+├─ src/
+│  ├─ my_project/
+│  │  ├─ Foo.cppm
+│  │  ├─ Foo.cpp
+```
+
+`Foo.cppm` is expected to contain `export module my_project:Foo` and `Foo.cpp` is expected to contain `module my_project:Foo_impl`.
+
+See [how to generate C++ module interface unit](HowToSetUpProject.md#generated-c-module-interface-unit) for such a target.
+
 ### Example
 
 A code sample demonstrating some of the rules follows:
 ```
-class TileDrawer {
+export module my_super_game:tiles.TileDrawer;
+
+export class TileDrawer {
 public:
     void drawTiles(float deltaTime);
     int tileCount() const { return m_tileCount; }
@@ -77,7 +98,7 @@ Scope identifiers include:
 * `u_` for uniform buffers
 * `b_` for storage buffers
 * `s_` for shared variables
-* Other variables (such as locals) do not use any prefix.
+* Other variables (such as function local variables) do not use any prefix.
 
 ### Example
 

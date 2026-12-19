@@ -11,41 +11,32 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-26.04, windows-2022]
+        os: [ubuntu-26.04, windows-2025]
         build_type: [Debug, Release]
         include:
-          - os: windows-2022
+          - os: windows-2025
             c_compiler: cl.exe
             cpp_compiler: cl.exe
             cmake_generator: Ninja
           - os: ubuntu-26.04
-            c_compiler: gcc-14
-            cpp_compiler: g++-14
-            cmake_generator: Unix Makefiles
+            c_compiler: gcc-15
+            cpp_compiler: g++-15
+            cmake_generator: Ninja
 
     steps:
     - name: Set reusable strings
       shell: bash
       run: |
         echo "repo-name=$(basename -- "${{ github.repository }}")" >> $GITHUB_ENV
-        echo "build-dir=${{ github.workspace }}/Real/build" >> "$GITHUB_ENV"
-        echo "source-dir=${{ github.workspace }}/Real" >> "$GITHUB_ENV"
-        echo "install-dir=${{ github.workspace }}/Real/install" >> "$GITHUB_ENV"
+        echo "build-dir=${{ github.workspace }}/build" >> "$GITHUB_ENV"
+        echo "source-dir=${{ github.workspace }}" >> "$GITHUB_ENV"
+        echo "install-dir=${{ github.workspace }}/install" >> "$GITHUB_ENV"
 
     - name: Set up Visual Studio environment variables (Windows)
       uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Clone Real
-      uses: actions/checkout@v4
-      with:
-        repository: ZADNE/Real
-        ref: main
-        path: 'Real'
-
     - name: Clone RealEngine
       uses: actions/checkout@v4
-      with:
-        path: 'Real/${{ env.repo-name }}'
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
@@ -90,7 +81,7 @@ jobs:
     - name: Compose archive name
       shell: bash
       run: >
-        echo "archive-name=RealEngine-v$(cmake -P Real/RealEngine/cmake/scripts/GetRealEngineVersion.cmake)-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
+        echo "archive-name=RealEngine-v$(cmake -P RealEngine/cmake/scripts/GetRealEngineVersion.cmake)-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
 
     - name: Create release
       run: >
