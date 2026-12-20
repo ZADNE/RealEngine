@@ -15,6 +15,6 @@ CheckOptions:
     value:          "0;0.125;0.25;0.375;0.5;0.625;0.75;0.875;1;1.5;\
                      2;3;4;8;10;16;32;64;100;128;256;512;1000;1024;\
                      2048;4096;8192;16384;32768;65536"
-HeaderFilterRegex:  "@ARG_CLANG-TIDY_HEADER_FILTER_REGEX@"
+HeaderFilterRegex:  '@ARG_CLANG-TIDY_HEADER_FILTER_REGEX@'
 ...
 

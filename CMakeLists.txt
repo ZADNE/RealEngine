@@ -18,7 +18,7 @@ include("cmake/scripts/GetRealEngineVersion.cmake")
 include("cmake/scripts/GenerateClangToolConfigFiles.cmake")
 
 re_generate_clang_tool_config_files(
-    CLANG-TIDY_HEADER_FILTER_REGEX "RealEngine/(src|tools)/*\\.hpp$"
+    CLANG-TIDY_HEADER_FILTER_REGEX "RealEngine/(src|tools)/*.hpp$"
 )
 
 function(_re_FetchContent_MakeAvailable)
