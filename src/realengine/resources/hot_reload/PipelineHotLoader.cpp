@@ -190,7 +190,7 @@ void PipelineHotLoader::setPipelineIdentifier(vk::Pipeline pipeline, int identif
     }
 }
 
-size_t PipelineHotLoader::reloadChangedPipelines(
+std::size_t PipelineHotLoader::reloadChangedPipelines(
     const std::function<void(vk::Pipeline, int)>& reloadedCallback
 ) {
     if (!m_impl)
@@ -287,7 +287,7 @@ bool PipelineHotLoader::PipelineReloadInfo::recreatePipelineFromSources(
 }
 
 std::span<ShaderSource> PipelineHotLoader::PipelineReloadInfo::sources() {
-    size_t count = 0;
+    std::size_t count = 0;
     switch (m_type) {
     case PipelineType::Graphics:
         count = PipelineGraphicsSources::k_numStages;

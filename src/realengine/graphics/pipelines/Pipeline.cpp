@@ -12,7 +12,7 @@ using enum vk::ColorComponentFlagBits;
 namespace re {
 
 namespace {
-vk::ShaderStageFlagBits convert(size_t st) {
+vk::ShaderStageFlagBits convert(std::size_t st) {
     switch (st) {
     case 0:  return vk::ShaderStageFlagBits::eVertex;
     case 1:  return vk::ShaderStageFlagBits::eTessellationControl;
@@ -80,7 +80,7 @@ vk::Pipeline Pipeline::create(
     std::array<vk::ShaderModule, k_numStages> modules;
     std::array<vk::PipelineShaderStageCreateInfo, k_numStages> stages;
     std::uint32_t shaderCount = 0;
-    for (size_t st = 0; st < k_numStages; ++st) {
+    for (std::size_t st = 0; st < k_numStages; ++st) {
         if (!srcs[st].vk13.empty()) {
             modules[shaderCount] = device().createShaderModule(
                 {{}, srcs[st].vk13.size() * 4, srcs[st].vk13.data()}

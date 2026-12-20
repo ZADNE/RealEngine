@@ -31,7 +31,7 @@ public:
      * @param initialSettings Can be later changed via setDisplaySettings()
      * @note Create new rooms using MainProgram::addRoom
      */
-    Room(size_t name, RoomDisplaySettings initialSettings = RoomDisplaySettings{});
+    Room(std::size_t name, RoomDisplaySettings initialSettings = RoomDisplaySettings{});
 
     Room(const Room&)            = delete; ///< Noncopyable
     Room& operator=(const Room&) = delete; ///< Noncopyable
@@ -113,7 +113,7 @@ public:
     /**
      * @brief Gets unique identifier of the room
      */
-    size_t name() const { return m_name; }
+    std::size_t name() const { return m_name; }
 
     /**
      * @brief This is set by the MainProgram at startup
@@ -143,7 +143,7 @@ protected:
     void setDisplaySettings(const RoomDisplaySettings& displaySettings);
 
 private:
-    size_t m_name; ///< Unique identifier of the room
+    std::size_t m_name; ///< Unique identifier of the room
     RoomDisplaySettings m_displaySettings;
     RenderPass m_mainRenderPass;
 

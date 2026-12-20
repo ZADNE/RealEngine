@@ -18,7 +18,7 @@ namespace {
 bool areExtensionsSupported(vk::PhysicalDevice physicalDevice) {
     std::bitset<k_deviceExtensions.size()> supported{};
     for (const auto& ext : physicalDevice.enumerateDeviceExtensionProperties()) {
-        for (size_t i = 0; i < k_deviceExtensions.size(); ++i) {
+        for (std::size_t i = 0; i < k_deviceExtensions.size(); ++i) {
             if (std::strcmp(ext.extensionName.data(), k_deviceExtensions[i]) == 0) {
                 supported[i] = true;
             }
@@ -69,7 +69,7 @@ bool findQueueFamilyIndices(
     return false;
 }
 
-size_t structSizeBytes(vk::StructureType type) {
+std::size_t structSizeBytes(vk::StructureType type) {
     switch (type) {
     case vk::StructureType::ePhysicalDeviceFeatures2:
         return sizeof(vk::PhysicalDeviceFeatures2);
@@ -85,7 +85,7 @@ size_t structSizeBytes(vk::StructureType type) {
     }
 }
 
-size_t structBoolFeatureCount(vk::StructureType type) {
+std::size_t structBoolFeatureCount(vk::StructureType type) {
     // NOLINTBEGIN(*-magic-numbers): I wish I did not have to hardcode this...
     switch (type) { // Reflection for the poor :-(
     case vk::StructureType::ePhysicalDeviceFeatures2:        return 55;
@@ -114,7 +114,7 @@ std::unique_ptr<std::byte[]> copyPhysDeviceCreateInfoChain(const void* chain) {
     assert(toInStruct(chain)->sType == vk::StructureType::ePhysicalDeviceFeatures2);
 
     // Count number of bytes required
-    size_t totalSizeBytes = 0;
+    std::size_t totalSizeBytes = 0;
     for (InStruct* s = toInStruct(chain); s; s = s->pNext) {
         totalSizeBytes += structSizeBytes(s->sType);
     }
@@ -124,11 +124,11 @@ std::unique_ptr<std::byte[]> copyPhysDeviceCreateInfoChain(const void* chain) {
     auto buf = std::make_unique_for_overwrite<std::byte[]>(totalSizeBytes);
 
     // Initialize the chain
-    size_t offsetBytes = 0;
+    std::size_t offsetBytes = 0;
     for (InStruct* s = toInStruct(chain); s; s = s->pNext) {
-        OutStruct* out = toOutStruct(&buf[offsetBytes]);
-        out->sType     = s->sType;
-        size_t mySize  = structSizeBytes(s->sType);
+        OutStruct* out     = toOutStruct(&buf[offsetBytes]);
+        out->sType         = s->sType;
+        std::size_t mySize = structSizeBytes(s->sType);
         out->pNext = s->pNext ? toOutStruct(&buf[offsetBytes + mySize]) : nullptr;
         offsetBytes += mySize;
     }
@@ -185,13 +185,13 @@ SelectedPhysDevice isSuitable(
     InStruct* desired = toInStruct(req.deviceCreateInfoChain);
     for (InStruct* avail = toInStruct(testChain); avail;
          avail = avail->pNext, desired = desired->pNext) {
-        size_t sizeBytes    = structSizeBytes(avail->sType);
-        size_t featureCount = structBoolFeatureCount(avail->sType);
+        std::size_t sizeBytes    = structSizeBytes(avail->sType);
+        std::size_t featureCount = structBoolFeatureCount(avail->sType);
         const vk::Bool32* desBool = reinterpret_cast<const vk::Bool32*>(&desired[1]);
         const vk::Bool32* avaBool = reinterpret_cast<const vk::Bool32*>(&avail[1]);
 
         // All desired features must be available
-        for (size_t i = 0; i < featureCount; ++i) {
+        for (std::size_t i = 0; i < featureCount; ++i) {
             if (desBool[i] > avaBool[i]) {
                 return SelectedPhysDevice{};
             }
@@ -224,7 +224,7 @@ SelectedPhysDevice selectSuitablePhysDevice(
     }
 
     // Prefererred was not suitable - try other ones
-    for (size_t i = 0; i < physDevices.size(); ++i) {
+    for (std::size_t i = 0; i < physDevices.size(); ++i) {
         if (i != prefI) {
             if (auto res = isSuitable(physDevices[i], req, testChain.get()); res) {
                 return res; // Found a suitable device

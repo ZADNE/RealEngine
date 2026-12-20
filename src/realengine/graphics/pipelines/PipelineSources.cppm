@@ -56,9 +56,9 @@ constexpr ShaderSourceRef::ShaderSourceRef(const ShaderSource& source)
  * @brief POD representing source codes for all shaders within a graphics pipeline
  */
 struct PipelineGraphicsSources {
-    static constexpr size_t k_numStages = 5;
+    static constexpr std::size_t k_numStages = 5;
 
-    ShaderSourceRef operator[](size_t type) const {
+    ShaderSourceRef operator[](std::size_t type) const {
         switch (type) {
         case 0:  return vert;
         case 1:  return tesc;
@@ -69,7 +69,7 @@ struct PipelineGraphicsSources {
         }
     }
 
-    static vk::ShaderStageFlagBits stageFlags(size_t type) {
+    static vk::ShaderStageFlagBits stageFlags(std::size_t type) {
         using enum vk::ShaderStageFlagBits;
         switch (type) {
         case 0:  return eVertex;
@@ -104,16 +104,16 @@ struct PipelineGraphicsSources {
  * @brief POD representing source codes for all shaders within a compute pipeline
  */
 struct PipelineComputeSources {
-    static constexpr size_t k_numStages = 1;
+    static constexpr std::size_t k_numStages = 1;
 
-    ShaderSourceRef operator[](size_t type) const {
+    ShaderSourceRef operator[](std::size_t type) const {
         switch (type) {
         case 0:  return comp;
         default: throw Exception{"Tried to access invalid shader type"};
         }
     }
 
-    static vk::ShaderStageFlagBits stageFlags(size_t type) {
+    static vk::ShaderStageFlagBits stageFlags(std::size_t type) {
         using enum vk::ShaderStageFlagBits;
         switch (type) {
         case 0:  return eCompute;

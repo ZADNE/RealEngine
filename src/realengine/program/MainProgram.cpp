@@ -26,7 +26,7 @@ void MainProgram::initialize(const MainProgramInitInfo& initInfo) {
     instance(initInfo);
 }
 
-int MainProgram::run(size_t roomName, const RoomTransitionArguments& args) {
+int MainProgram::run(std::size_t roomName, const RoomTransitionArguments& args) {
     try {
         return instance({}).doRun(roomName, args);
     } catch (const Exception& e) {
@@ -98,7 +98,7 @@ void MainProgram::adoptRoomDisplaySettings(const RoomDisplaySettings& s) {
     m_synchronizer.setFramesPerSecondLimit(s.framesPerSecondLimit);
 }
 
-int MainProgram::doRun(size_t roomName, const RoomTransitionArguments& args) {
+int MainProgram::doRun(std::size_t roomName, const RoomTransitionArguments& args) {
     scheduleRoomTransition(roomName, args);
     doRoomTransitionIfScheduled();
     if (!m_roomManager.currentRoom()) {
@@ -247,7 +247,7 @@ void MainProgram::doRoomTransitionIfScheduled() {
 }
 
 void MainProgram::scheduleRoomTransition(
-    size_t name, const RoomTransitionArguments& args
+    std::size_t name, const RoomTransitionArguments& args
 ) {
     m_nextRoomName       = name;
     m_roomTransitionArgs = args;

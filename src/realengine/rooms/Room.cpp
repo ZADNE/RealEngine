@@ -11,7 +11,7 @@ import :program.MainProgram;
 
 namespace re {
 
-Room::Room(size_t name, RoomDisplaySettings initialSettings /* = RoomDisplaySettings{}*/)
+Room::Room(std::size_t name, RoomDisplaySettings initialSettings /* = RoomDisplaySettings{}*/)
     : m_displaySettings{initialSettings}
     , m_name{name}
     , m_mainRenderPass{*initialSettings.mainRenderPass} {

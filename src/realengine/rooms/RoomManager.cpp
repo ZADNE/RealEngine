@@ -15,7 +15,7 @@ Room* RoomManager::currentRoom() const {
     return m_currentRoom;
 }
 
-Room* RoomManager::goToRoom(size_t name, const RoomTransitionArguments& args) {
+Room* RoomManager::goToRoom(std::size_t name, const RoomTransitionArguments& args) {
     for (auto& room : m_rooms) { // If name is valid
         if (room->name() == name) {
             if (m_currentRoom) {

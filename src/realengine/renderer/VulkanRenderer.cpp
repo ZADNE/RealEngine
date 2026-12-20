@@ -100,7 +100,7 @@ VulkanRenderer::VulkanRenderer(
     , m_renderingFinishedSems([&]() {
         std::vector<Semaphore> sems;
         sems.reserve(m_swapchainImageViews.size());
-        for (size_t i = 0; i < m_swapchainImageViews.size(); ++i) {
+        for (std::size_t i = 0; i < m_swapchainImageViews.size(); ++i) {
             std::string debugName =
                 std::format("re::VulkanRenderer::renderingFinished[{}]", i);
             sems.emplace_back(SemaphoreCreateInfo{.debugName = debugName.c_str()});
@@ -340,7 +340,7 @@ vk::raii::Instance VulkanRenderer::createInstance() {
             "Failed to query Vulkan extensions required by SDL!"
         );
     }
-    size_t defaultExtensionsCount = extensions.size();
+    std::size_t defaultExtensionsCount = extensions.size();
     extensions.reserve(defaultExtensionsCount + sdlExtensionCount);
     std::copy(
         sdlExtensions, sdlExtensions + sdlExtensionCount,
@@ -579,14 +579,14 @@ std::vector<vk::raii::Framebuffer> VulkanRenderer::createSwapchainFramebuffers()
     };
 
     // Additional buffer are shared among the framebuffers
-    for (size_t addtBuf = 0; addtBuf < m_additionalBuffers.size(); ++addtBuf) {
+    for (std::size_t addtBuf = 0; addtBuf < m_additionalBuffers.size(); ++addtBuf) {
         views[addtBuf + 1] = m_additionalBuffers[addtBuf].imageView();
     }
 
     // Swapchain images are different
     std::vector<vk::raii::Framebuffer> framebuffers;
     framebuffers.reserve(m_swapchainImageViews.size());
-    for (size_t i = 0; i < m_swapchainImageViews.size(); i++) {
+    for (std::size_t i = 0; i < m_swapchainImageViews.size(); i++) {
         views[0] = *m_swapchainImageViews[i];
         framebuffers.emplace_back(m_device, createInfo);
     }

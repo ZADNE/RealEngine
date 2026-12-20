@@ -38,7 +38,7 @@ public:
      * @return  Pointer to active room, this can be same as previous room
      *          if the name is invalid.
      */
-    Room* goToRoom(size_t name, const RoomTransitionArguments& args);
+    Room* goToRoom(std::size_t name, const RoomTransitionArguments& args);
 
     /**
      * @brief Adds new room to the manager.

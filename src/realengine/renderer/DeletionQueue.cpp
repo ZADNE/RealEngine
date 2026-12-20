@@ -14,7 +14,7 @@ DeletionQueue::DeletionQueue(const vk::Device& device, const vma::Allocator& all
     , m_allocator(allocator) {
     // Insert initial separators to delay deletion
     for (auto& queue : m_queues) {
-        for (size_t i = 0; i < k_maxFramesInFlight; i++) {
+        for (std::size_t i = 0; i < k_maxFramesInFlight; i++) {
             queue.emplace(QueueRecord::separator());
         }
     }

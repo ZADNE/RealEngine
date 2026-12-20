@@ -69,7 +69,7 @@ public:
      * @details Must be called every frame.
      * @return  The number of hot-reloaded pipelines
      */
-    size_t reloadChangedPipelines(
+    std::size_t reloadChangedPipelines(
         const std::function<void(vk::Pipeline, int)>& reloadedCallback
     );
 
@@ -78,7 +78,7 @@ private:
         Graphics,
         Compute
     };
-    static constexpr size_t k_maxStagesPerPipeline = std::max(
+    static constexpr std::size_t k_maxStagesPerPipeline = std::max(
         PipelineGraphicsSources::k_numStages, PipelineComputeSources::k_numStages
     );
     using PipelineSources = std::array<ShaderSource, k_maxStagesPerPipeline>;

@@ -28,7 +28,7 @@ PipelineLayout::PipelineLayout(
 ) {
     // Create descriptor sets
     m_descriptorSetLayouts.reserve(description.bindings.size());
-    for (size_t i = 0; i < description.bindings.size(); i++) {
+    for (std::size_t i = 0; i < description.bindings.size(); i++) {
         // Gets flags for this descriptor set
         std::uint32_t flagsCount                = 0u;
         const vk::DescriptorBindingFlags* flags = nullptr;

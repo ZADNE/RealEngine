@@ -98,7 +98,7 @@ public:
      * @param args Arguments that the room will be entered with
      * @return The exit code that should be returned to the enviroment.
      */
-    static int run(size_t roomName, const RoomTransitionArguments& args);
+    static int run(std::size_t roomName, const RoomTransitionArguments& args);
 
     /**
      * @brief Schedules the program to exit.
@@ -121,7 +121,7 @@ public:
      * - start session of next room via sessionStart(params)
      * - ensures that at least one step() happens in the next room before render()
      */
-    void scheduleRoomTransition(size_t name, const RoomTransitionArguments& args);
+    void scheduleRoomTransition(std::size_t name, const RoomTransitionArguments& args);
 
     static void pollEventsInMainThread(bool poll);
 
@@ -148,7 +148,7 @@ private:
     /**
      * @brief Does the actual game loop on the singleton instance
      */
-    int doRun(size_t roomName, const RoomTransitionArguments& args);
+    int doRun(std::size_t roomName, const RoomTransitionArguments& args);
 
     void step();
     void render(const CommandBuffer& cb, double interpolationFactor);
@@ -176,8 +176,9 @@ private:
 
     void doRoomTransitionIfScheduled();
 
-    static constexpr size_t k_noNextRoom = std::numeric_limits<size_t>::max();
-    size_t m_nextRoomName                = k_noNextRoom;
+    static constexpr std::size_t k_noNextRoom =
+        std::numeric_limits<std::size_t>::max();
+    std::size_t m_nextRoomName = k_noNextRoom;
     RoomTransitionArguments m_roomTransitionArgs;
 };
 

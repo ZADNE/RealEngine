@@ -62,7 +62,7 @@ private:
      * @brief Key (= index) => the number of steps that it has been pressed
      * continuously
      */
-    using StateMap = std::array<int, static_cast<size_t>(Key::NumberOfKeys)>;
+    using StateMap = std::array<int, static_cast<std::size_t>(Key::NumberOfKeys)>;
     mutable StateMap m_stateMap{};
     mutable StateMap m_stateMapPrev{};
 

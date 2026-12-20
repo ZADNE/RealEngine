@@ -16,7 +16,7 @@ void RoomToEngineAccess::scheduleExit(int exitcode /* = 0*/) {
 }
 
 void RoomToEngineAccess::scheduleRoomTransition(
-    size_t name, const RoomTransitionArguments& args
+    std::size_t name, const RoomTransitionArguments& args
 ) {
     m_mainProgram.scheduleRoomTransition(name, args);
 }

@@ -84,10 +84,10 @@ PNGLoader::PNGData PNGLoader::load(const std::vector<unsigned char>& encoded) {
     }
 
     // Load parameters
-    constexpr static size_t k_maxUnknownChunks =
+    constexpr static std::size_t k_maxUnknownChunks =
         sizeof(LodePNGInfo::unknown_chunks_size) /
         sizeof(LodePNGInfo::unknown_chunks_size[0]);
-    for (size_t i = 0; i < k_maxUnknownChunks; i++) {
+    for (std::size_t i = 0; i < k_maxUnknownChunks; i++) {
         const auto& unknownData = state.info_png.unknown_chunks_data[i];
         const auto& unknownDataEnd =
             &unknownData[state.info_png.unknown_chunks_size[i]];

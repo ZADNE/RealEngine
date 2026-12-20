@@ -47,7 +47,7 @@ public:
     /**
      * @copydoc MainProgram::scheduleRoomTransition
      */
-    void scheduleRoomTransition(size_t name, const RoomTransitionArguments& args);
+    void scheduleRoomTransition(std::size_t name, const RoomTransitionArguments& args);
 
     /**
      * @copydoc MainProgram::setRelativeCursorMode

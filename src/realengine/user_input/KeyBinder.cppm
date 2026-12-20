@@ -112,7 +112,7 @@ public:
         }
 
         bool everythingLoaded = true;
-        for (size_t i = 0; i < m_bindingInfos.size(); i++) {
+        for (std::size_t i = 0; i < m_bindingInfos.size(); i++) {
             if (m_bindings[i] == Key::NoKey) {
                 m_bindings[i]    = m_bindingInfos[i].defaultValue;
                 everythingLoaded = false;
@@ -126,7 +126,7 @@ public:
      * @param permanently If true, the reset bindings are saved
      */
     void resetBindings(bool permanently) {
-        for (size_t i = 0; i < std::to_underlying(KeyBinding::Count); i++) {
+        for (std::size_t i = 0; i < std::to_underlying(KeyBinding::Count); i++) {
             m_bindings[i] = m_bindingInfos[i].defaultValue;
         }
         if (permanently) {
@@ -140,7 +140,7 @@ public:
     void saveCurrentBindings() {
         nlohmann::ordered_json j;
 
-        for (size_t i = 0; i < std::to_underlying(KeyBinding::Count); i++) {
+        for (std::size_t i = 0; i < std::to_underlying(KeyBinding::Count); i++) {
             j[m_bindingInfos[i].name] = toString(m_bindings[i]);
         }
 
@@ -177,7 +177,7 @@ public:
 
 private:
     std::optional<KeyBinding> searchBindingEnum(std::string_view name) {
-        for (size_t i = 0; i < m_bindingInfos.size(); i++) {
+        for (std::size_t i = 0; i < m_bindingInfos.size(); i++) {
             if (m_bindingInfos[i].name == name) {
                 return static_cast<KeyBinding>(i); // Found the enum
             }

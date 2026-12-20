@@ -57,7 +57,7 @@ concept ResourceAccess = std::is_same_v<BufferAccess<BufferName>, T> ||
  *          accessed from within one queue
  * @details All harards are resolved by vkCmdPipelineBarrier2.
  */
-template<typename BufferName, size_t k_trackedBufferCount, typename ImageName, size_t k_trackedImageCount>
+template<typename BufferName, std::size_t k_trackedBufferCount, typename ImageName, std::size_t k_trackedImageCount>
     requires std::is_enum_v<BufferName> && std::is_enum_v<ImageName>
 class ActionCommandBuffer {
 public:

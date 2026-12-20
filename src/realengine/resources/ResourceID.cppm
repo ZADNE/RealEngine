@@ -48,7 +48,7 @@ private:
 
 template<>
 struct std::hash<re::ResourceID> {
-    size_t operator()(const re::ResourceID& id) const {
+    std::size_t operator()(const re::ResourceID& id) const {
 #if RE_BUILDING_FOR_DEBUG
         return std::hash<const char*>{}(id.m_path);
 #else // ^^^ RE_BUILDING_FOR_DEBUG
