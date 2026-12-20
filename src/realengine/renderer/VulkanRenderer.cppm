@@ -101,9 +101,9 @@ public:
 
 private:
     // Vulkan objects
-    std::uint32_t m_imageIndex   = 0u;
-    int m_frame             = 0;
-    SDL_Window* m_sdlWindow = nullptr;
+    std::uint32_t m_imageIndex = 0u;
+    int m_frame                = 0;
+    SDL_Window* m_sdlWindow    = nullptr;
     vk::raii::Context m_context{};
     vk::raii::Instance m_instance;
 #if RE_BUILDING_FOR_DEBUG

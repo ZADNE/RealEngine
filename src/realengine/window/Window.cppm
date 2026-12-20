@@ -3,8 +3,8 @@
  *  @author    Dubsky Tomas
  */
 module;
-#include <imgui/imgui.h>
 #include <SDL3/SDL_video.h>
+#include <imgui/imgui.h>
 
 export module realengine:window.Window;
 import std;

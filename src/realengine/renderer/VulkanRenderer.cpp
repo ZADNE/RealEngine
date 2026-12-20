@@ -133,13 +133,13 @@ VulkanRenderer::VulkanRenderer(
         .DescriptorPool     = nullptr,
         .DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_IMAGE_SAMPLER_POOL_SIZE,
         .MinImageCount      = m_minImageCount,
-        .ImageCount       = static_cast<std::uint32_t>(m_swapchainImageViews.size()),
-        .PipelineCache    = *m_pipelineCache,
-        .PipelineInfoMain = ImGui_ImplVulkan_PipelineInfo{nullptr, 0, {}},
-        .UseDynamicRendering        = false,
-        .Allocator                  = nullptr,
-        .CheckVkResultFn            = &checkSuccessImGui,
-        .MinAllocationSize          = 1024 * 1024,
+        .ImageCount = static_cast<std::uint32_t>(m_swapchainImageViews.size()),
+        .PipelineCache       = *m_pipelineCache,
+        .PipelineInfoMain    = ImGui_ImplVulkan_PipelineInfo{nullptr, 0, {}},
+        .UseDynamicRendering = false,
+        .Allocator           = nullptr,
+        .CheckVkResultFn     = &checkSuccessImGui,
+        .MinAllocationSize   = 1024 * 1024,
         .CustomShaderVertCreateInfo = {},
         .CustomShaderFragCreateInfo = {}
     };
@@ -156,7 +156,9 @@ VulkanRenderer::~VulkanRenderer() {
     ImGui_ImplSDL3_Shutdown();
 }
 
-void VulkanRenderer::setMainRenderPass(const RenderPass& rp, std::uint32_t imGuiSubpassIndex) {
+void VulkanRenderer::setMainRenderPass(
+    const RenderPass& rp, std::uint32_t imGuiSubpassIndex
+) {
     if (m_mainRenderPass) {
         m_swapChainFramebuffers.~vector();
     }

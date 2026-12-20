@@ -43,17 +43,17 @@ public:
     ~DescriptorSet();
 
     void write(
-        vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
-        const Buffer& buf, vk::DeviceSize offset = 0ull,
-        vk::DeviceSize range = vk::WholeSize
+        vk::DescriptorType type, std::uint32_t binding,
+        std::uint32_t arrayIndex, const Buffer& buf,
+        vk::DeviceSize offset = 0ull, vk::DeviceSize range = vk::WholeSize
     );
     void write(
-        vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
-        const Texture& tex, vk::ImageLayout layout
+        vk::DescriptorType type, std::uint32_t binding,
+        std::uint32_t arrayIndex, const Texture& tex, vk::ImageLayout layout
     );
     void write(
-        vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
-        const vk::DescriptorImageInfo& imageInfo
+        vk::DescriptorType type, std::uint32_t binding,
+        std::uint32_t arrayIndex, const vk::DescriptorImageInfo& imageInfo
     );
 
     const vk::DescriptorSet& operator*() const { return m_descriptorSet; }

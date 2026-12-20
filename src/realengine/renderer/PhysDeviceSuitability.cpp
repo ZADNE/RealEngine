@@ -51,7 +51,8 @@ bool findQueueFamilyIndices(
         physicalDevice.getQueueFamilyProperties();
 
     // Iterate over all queue families
-    for (std::uint32_t i = 0; i < static_cast<std::uint32_t>(queueFamProperties.size()); i++) {
+    for (std::uint32_t i = 0;
+         i < static_cast<std::uint32_t>(queueFamProperties.size()); i++) {
         if ((queueFamProperties[i].queueFlags & k_graphicsTransfer) ==
             k_graphicsTransfer) {
             graphicsCompQueueFamIndex = i;
