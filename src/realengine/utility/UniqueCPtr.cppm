@@ -5,6 +5,16 @@
 export module realengine.utility:UniqueCPtr;
 import std;
 
+namespace re::details {
+template<auto DeleteFn>
+struct UniquePtrDeleter {
+    template<class T>
+    void operator()(T* ptr) const {
+        DeleteFn(ptr);
+    }
+};
+} // namespace re::details
+
 export namespace re {
 
 /**
@@ -13,7 +23,7 @@ export namespace re {
  * @tparam DeleteFn A function that is used to delete T.
  */
 template<typename T, auto DeleteFn>
-using UniqueCPtr = std::unique_ptr<T, decltype([](T* obj) { DeleteFn(obj); })>;
+using UniqueCPtr = std::unique_ptr<T, re::details::UniquePtrDeleter<DeleteFn>>;
 
 /**
  * @brief           Implements RAII principle for an opaque handle that is not a pointer
