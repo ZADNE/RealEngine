@@ -46,7 +46,7 @@ jobs:
       run: |
         echo "repo-name=$(basename -- "${{ github.repository }}")" >> $GITHUB_ENV
         echo "build-dir=${{ github.workspace }}/build" >> "$GITHUB_ENV"
-        echo "source-dir=${{ github.workspace }}" >> "$GITHUB_ENV"
+        echo "source-dir=${{ github.workspace }}/source" >> "$GITHUB_ENV"
         echo "report-file=${{ github.workspace }}/clang-tidy-report.txt" >> "$GITHUB_ENV"
 
     - name: Clone RealEngine
