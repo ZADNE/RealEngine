@@ -206,7 +206,7 @@ size_t PipelineHotLoader::reloadChangedPipelines(
             // Load the SPIRV
             loadedFile = readBinaryFile(m_impl->binaryDir + '/' + binPath);
             if (loadedFile.size() == 0 ||
-                (loadedFile.size() % sizeof(uint32_t)) != 0) {
+                (loadedFile.size() % sizeof(std::uint32_t)) != 0) {
                 continue;
             }
 
@@ -223,7 +223,7 @@ size_t PipelineHotLoader::reloadChangedPipelines(
                     if (sourcePath && sourcePath == path) {
                         // Matching path - replace SPIRV
                         source.vk13.assign(
-                            reinterpret_cast<const uint32_t*>(loadedFile.data()),
+                            reinterpret_cast<const std::uint32_t*>(loadedFile.data()),
                             loadedFile.size() / 4
                         );
                         pipelinesToRecompile.emplace(&info);

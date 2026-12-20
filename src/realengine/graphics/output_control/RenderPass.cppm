@@ -45,7 +45,7 @@ public:
 
     ~RenderPass();
 
-    RenderPassSubpass subpass(uint32_t index) const {
+    RenderPassSubpass subpass(std::uint32_t index) const {
         return RenderPassSubpass{m_renderPass, index};
     }
 

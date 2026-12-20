@@ -25,12 +25,12 @@ public:
      */
     using IDType = std::uint32_t;
 
-    constexpr ResourceID(uint32_t id, const char* path)
+    constexpr ResourceID(std::uint32_t id, const char* path)
         : m_id{id}
         , m_path{path} {}
 
     IDType id() const { return m_id; }
-    operator uint32_t() const { return id(); }
+    operator std::uint32_t() const { return id(); }
 
     /**
      * @return Path in debug builds, an empty string otherwise.

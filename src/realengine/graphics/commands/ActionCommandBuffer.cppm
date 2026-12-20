@@ -80,7 +80,7 @@ public:
      */
     void track(
         ImageName name, const Texture& tex, vk::ImageLayout layout,
-        uint32_t layerCount = 1
+        std::uint32_t layerCount = 1
     ) {
         state(name) = ImageState{tex.image(), {}, {}, layout, layerCount};
     }
@@ -143,7 +143,7 @@ private:
         vk::PipelineStageFlags2 lastStage{};
         vk::AccessFlags2 lastAccess{};
         vk::ImageLayout layout{};
-        uint32_t layerCount{};
+        std::uint32_t layerCount{};
     };
     mutable std::array<ImageState, k_trackedImageCount> m_imageStates;
 

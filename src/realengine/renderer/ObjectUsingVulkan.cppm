@@ -62,7 +62,7 @@ protected:
         device().setDebugUtilsObjectNameEXT(
             vk::DebugUtilsObjectNameInfoEXT{
                 T::objectType,
-                reinterpret_cast<uint64_t>(static_cast<T::NativeType>(object)),
+                reinterpret_cast<std::uint64_t>(static_cast<T::NativeType>(object)),
                 static_cast<const char*>(debugName)
             },
             dispatchLoaderDynamic()

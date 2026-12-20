@@ -29,7 +29,7 @@ using enum vk::CommandBufferLevel;
 
 namespace {
 
-constexpr auto k_maxTimeout = std::numeric_limits<uint64_t>::max();
+constexpr auto k_maxTimeout = std::numeric_limits<std::uint64_t>::max();
 
 void checkSuccess(vk::Result res) {
     assert(res == vk::Result::eSuccess);
@@ -133,7 +133,7 @@ VulkanRenderer::VulkanRenderer(
         .DescriptorPool     = nullptr,
         .DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_IMAGE_SAMPLER_POOL_SIZE,
         .MinImageCount      = m_minImageCount,
-        .ImageCount       = static_cast<uint32_t>(m_swapchainImageViews.size()),
+        .ImageCount       = static_cast<std::uint32_t>(m_swapchainImageViews.size()),
         .PipelineCache    = *m_pipelineCache,
         .PipelineInfoMain = ImGui_ImplVulkan_PipelineInfo{nullptr, 0, {}},
         .UseDynamicRendering        = false,
@@ -156,7 +156,7 @@ VulkanRenderer::~VulkanRenderer() {
     ImGui_ImplSDL3_Shutdown();
 }
 
-void VulkanRenderer::setMainRenderPass(const RenderPass& rp, uint32_t imGuiSubpassIndex) {
+void VulkanRenderer::setMainRenderPass(const RenderPass& rp, std::uint32_t imGuiSubpassIndex) {
     if (m_mainRenderPass) {
         m_swapChainFramebuffers.~vector();
     }
@@ -467,7 +467,7 @@ vma::Allocator VulkanRenderer::createAllocator() {
     );
 }
 
-vk::raii::Queue VulkanRenderer::getQueue(uint32_t familyIndex) {
+vk::raii::Queue VulkanRenderer::getQueue(std::uint32_t familyIndex) {
     return vk::raii::Queue{m_device, familyIndex, 0u};
 }
 
@@ -486,11 +486,11 @@ vk::raii::SwapchainKHR VulkanRenderer::createSwapchain() {
         glm::ivec2 windowPx;
         SDL_GetWindowSizeInPixels(m_sdlWindow, &windowPx.x, &windowPx.y);
         m_swapchainExtent.width = std::clamp(
-            static_cast<uint32_t>(windowPx.x), caps.minImageExtent.width,
+            static_cast<std::uint32_t>(windowPx.x), caps.minImageExtent.width,
             caps.maxImageExtent.width
         );
         m_swapchainExtent.height = std::clamp(
-            static_cast<uint32_t>(windowPx.y), caps.minImageExtent.height,
+            static_cast<std::uint32_t>(windowPx.y), caps.minImageExtent.height,
             caps.maxImageExtent.height
         );
     }
@@ -511,7 +511,7 @@ vk::raii::SwapchainKHR VulkanRenderer::createSwapchain() {
         1u,
         eColorAttachment,
         sharingMode,
-        oneQueueFamily ? vk::ArrayProxyNoTemporaries<const uint32_t>{}
+        oneQueueFamily ? vk::ArrayProxyNoTemporaries<const std::uint32_t>{}
                        : queueFamilyIndices,
         caps.currentTransform,
         eOpaque,
@@ -625,7 +625,7 @@ vk::raii::DescriptorPool VulkanRenderer::createDescriptorPool() {
     vk::DescriptorPoolCreateInfo createInfo{
         {},
         // 8 is 'just enough' - deserves a better solution
-        static_cast<uint32_t>(m_swapchainImageViews.size()) * 8u,
+        static_cast<std::uint32_t>(m_swapchainImageViews.size()) * 8u,
         poolSizes
     };
     return vk::raii::DescriptorPool{m_device, createInfo};

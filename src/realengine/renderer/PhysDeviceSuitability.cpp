@@ -40,7 +40,7 @@ bool isSwapchainSupported(vk::PhysicalDevice physicalDevice, vk::SurfaceKHR surf
 
 bool findQueueFamilyIndices(
     const vk::PhysicalDevice& physicalDevice, vk::SurfaceKHR surface,
-    uint32_t& graphicsCompQueueFamIndex, uint32_t& presentationQueueFamIndex
+    std::uint32_t& graphicsCompQueueFamIndex, std::uint32_t& presentationQueueFamIndex
 ) {
     constexpr static vk::QueueFlags k_graphicsTransfer =
         vk::QueueFlagBits::eGraphics | vk::QueueFlagBits::eTransfer;
@@ -51,7 +51,7 @@ bool findQueueFamilyIndices(
         physicalDevice.getQueueFamilyProperties();
 
     // Iterate over all queue families
-    for (uint32_t i = 0; i < static_cast<uint32_t>(queueFamProperties.size()); i++) {
+    for (std::uint32_t i = 0; i < static_cast<std::uint32_t>(queueFamProperties.size()); i++) {
         if ((queueFamProperties[i].queueFlags & k_graphicsTransfer) ==
             k_graphicsTransfer) {
             graphicsCompQueueFamIndex = i;
@@ -156,8 +156,8 @@ SelectedPhysDevice isSuitable(
     vk::PhysicalDevice physDevice, const PhysDeviceRequirements& req, std::byte* testChain
 ) {
     // Check basic necessities
-    uint32_t graphicsCompQueueFamIndex{};
-    uint32_t presentationQueueFamIndex{};
+    std::uint32_t graphicsCompQueueFamIndex{};
+    std::uint32_t presentationQueueFamIndex{};
     if (!areExtensionsSupported(physDevice) ||
         !isSwapchainSupported(physDevice, req.surface) ||
         !findQueueFamilyIndices(

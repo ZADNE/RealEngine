@@ -72,13 +72,13 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     m_lineSkipPx = static_cast<float>(TTF_GetFontLineSkip(font.get()));
 
     // Calculate size of the texture and prepare stage
-    const uint32_t minArea = totalWidth * height;
-    const uint32_t squareRoot =
-        static_cast<uint32_t>(std::sqrt(static_cast<float>(minArea)));
-    const uint32_t texWidth = std::bit_ceil(squareRoot);
-    const uint32_t texHeight =
+    const std::uint32_t minArea = totalWidth * height;
+    const std::uint32_t squareRoot =
+        static_cast<std::uint32_t>(std::sqrt(static_cast<float>(minArea)));
+    const std::uint32_t texWidth = std::bit_ceil(squareRoot);
+    const std::uint32_t texHeight =
         roundToMultiple(ceilDiv(minArea, texWidth) + height, height);
-    const uint32_t area = texWidth * texHeight;
+    const std::uint32_t area = texWidth * texHeight;
     std::vector<unsigned char> stage;
     stage.resize(area);
 

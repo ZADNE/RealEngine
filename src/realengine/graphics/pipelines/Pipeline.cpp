@@ -79,7 +79,7 @@ vk::Pipeline Pipeline::create(
     constexpr auto k_numStages = PipelineGraphicsSources::k_numStages;
     std::array<vk::ShaderModule, k_numStages> modules;
     std::array<vk::PipelineShaderStageCreateInfo, k_numStages> stages;
-    uint32_t shaderCount = 0;
+    std::uint32_t shaderCount = 0;
     for (size_t st = 0; st < k_numStages; ++st) {
         if (!srcs[st].vk13.empty()) {
             modules[shaderCount] = device().createShaderModule(
@@ -170,7 +170,7 @@ vk::Pipeline Pipeline::create(
             .value;
 
     // Destroy shader modules
-    for (uint32_t i = 0; i < shaderCount; i++) {
+    for (std::uint32_t i = 0; i < shaderCount; i++) {
         device().destroyShaderModule(modules[i]);
     }
 

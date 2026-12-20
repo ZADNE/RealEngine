@@ -19,7 +19,7 @@ namespace re {
 
 static constexpr auto k_hostAccess = eHostAccessRandom | eHostAccessSequentialWrite;
 
-vk::ImageViewType imageViewType(vk::ImageType imageType, uint32_t layers) {
+vk::ImageViewType imageViewType(vk::ImageType imageType, std::uint32_t layers) {
     if (layers > 1) {
         switch (imageType) {
         case vk::ImageType::e1D: return vk::ImageViewType::e1DArray;

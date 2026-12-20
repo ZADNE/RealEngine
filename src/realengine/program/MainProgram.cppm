@@ -28,7 +28,7 @@ struct DisplayInfo {
     glm::ivec4 boundsUsable{}; ///< Bounds with system-reserved parts removed; XYWH
     glm::ivec2 dims{};         ///< Dimensions
     float refreshRate{};       ///< Refresh rate
-    uint32_t pixelFormat{};    ///< Pixel format @see SDL_PixelFormat enum
+    std::uint32_t pixelFormat{};    ///< Pixel format @see SDL_PixelFormat enum
 };
 
 struct MainProgramInitInfo {

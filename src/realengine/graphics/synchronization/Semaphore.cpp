@@ -30,7 +30,7 @@ Semaphore::~Semaphore() {
     deletionQueue().enqueueDeletion(m_semaphore);
 }
 
-vk::Result Semaphore::wait(uint64_t waitForValue, uint64_t timeout /* = k_maxTimeout*/) {
+vk::Result Semaphore::wait(std::uint64_t waitForValue, std::uint64_t timeout /* = k_maxTimeout*/) {
     return device().waitSemaphores(
         vk::SemaphoreWaitInfo{{}, m_semaphore, waitForValue}, timeout
     );

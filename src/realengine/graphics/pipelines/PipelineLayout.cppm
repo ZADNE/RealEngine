@@ -63,7 +63,7 @@ public:
     const vk::PipelineLayout& operator*() const { return m_pipelineLayout; }
     const vk::PipelineLayout* operator->() const { return &m_pipelineLayout; }
 
-    const vk::DescriptorSetLayout& descriptorSetLayout(uint32_t setIndex) const {
+    const vk::DescriptorSetLayout& descriptorSetLayout(std::uint32_t setIndex) const {
         return m_descriptorSetLayouts[setIndex];
     }
     const vk::PipelineLayout& pipelineLayout() const {

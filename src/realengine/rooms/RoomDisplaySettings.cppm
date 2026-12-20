@@ -78,13 +78,13 @@ struct RoomDisplaySettings {
      */
     const RenderPassCreateInfo* mainRenderPass = &default_renderpass::k_createInfo;
 
-    constexpr static uint32_t k_notUsingImGui = std::numeric_limits<uint32_t>::max();
+    constexpr static std::uint32_t k_notUsingImGui = std::numeric_limits<std::uint32_t>::max();
     /**
      * @brief Index of the subpass within main RenderPass which ImGui will be
      * rendered in or k_notUsingImGui to denote that ImGui will not be used
      * within this room
      */
-    uint32_t imGuiSubpassIndex = k_notUsingImGui;
+    std::uint32_t imGuiSubpassIndex = k_notUsingImGui;
 };
 
 } // namespace re

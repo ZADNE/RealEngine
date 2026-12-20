@@ -24,7 +24,7 @@ Fence::~Fence() {
     deletionQueue().enqueueDeletion(m_fence);
 }
 
-vk::Result Fence::wait(uint64_t timeout /* = k_maxTimeout*/) {
+vk::Result Fence::wait(std::uint64_t timeout /* = k_maxTimeout*/) {
     return device().waitForFences(m_fence, true, timeout);
 }
 

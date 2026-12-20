@@ -16,13 +16,13 @@ namespace re {
  * @brief Represents serialized version of texture shape
  */
 using RealTextureInformation =
-    std::array<unsigned char, sizeof(uint32_t) + sizeof(glm::vec2) * 3>;
+    std::array<unsigned char, sizeof(std::uint32_t) + sizeof(glm::vec2) * 3>;
 
 static TextureShape decodeTextureShape(const unsigned char* data, unsigned length) {
     TextureShape shape{};
-    if (length >= sizeof(uint32_t)) {
-        uint32_t version = ntoh(*reinterpret_cast<const uint32_t*>(data));
-        length -= sizeof(uint32_t);
+    if (length >= sizeof(std::uint32_t)) {
+        std::uint32_t version = ntoh(*reinterpret_cast<const std::uint32_t*>(data));
+        length -= sizeof(std::uint32_t);
         switch (version) {
         case 0:
             if (length == sizeof(glm::vec2) * 3) {
@@ -44,7 +44,7 @@ static TextureShape decodeTextureShape(const unsigned char* data, unsigned lengt
 
 static RealTextureInformation encodeTextureShape(const TextureShape& shape) {
     RealTextureInformation rti{};
-    *reinterpret_cast<uint32_t*>(rti.data()) = hton<uint32_t>(0);
+    *reinterpret_cast<std::uint32_t*>(rti.data()) = hton<std::uint32_t>(0);
     float* v = reinterpret_cast<float*>(&rti[4]);
     int i    = 0;
     v[i++]   = hton(shape.subimageDims.x);

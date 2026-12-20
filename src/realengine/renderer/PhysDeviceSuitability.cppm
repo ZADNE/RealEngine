@@ -18,8 +18,8 @@ constexpr std::array k_deviceExtensions = {vk::KHRSwapchainExtensionName};
  */
 struct SelectedPhysDevice {
     vk::PhysicalDevice selected{};
-    uint32_t graphicsCompQueueFamIndex{};
-    uint32_t presentationQueueFamIndex{};
+    std::uint32_t graphicsCompQueueFamIndex{};
+    std::uint32_t presentationQueueFamIndex{};
 
     operator bool() const { return selected != nullptr; }
 };

@@ -70,7 +70,7 @@ public:
 
     ~VulkanRenderer();
 
-    void setMainRenderPass(const RenderPass& rp, uint32_t imGuiSubpassIndex);
+    void setMainRenderPass(const RenderPass& rp, std::uint32_t imGuiSubpassIndex);
 
     const CommandBuffer& prepareFrame();
 
@@ -101,7 +101,7 @@ public:
 
 private:
     // Vulkan objects
-    uint32_t m_imageIndex   = 0u;
+    std::uint32_t m_imageIndex   = 0u;
     int m_frame             = 0;
     SDL_Window* m_sdlWindow = nullptr;
     vk::raii::Context m_context{};
@@ -110,8 +110,8 @@ private:
     vk::raii::DebugUtilsMessengerEXT m_debugUtilsMessenger;
 #endif // RE_BUILDING_FOR_DEBUG
     vk::raii::SurfaceKHR m_surface;
-    uint32_t m_graphicsCompQueueFamIndex{};
-    uint32_t m_presentationQueueFamIndex{};
+    std::uint32_t m_graphicsCompQueueFamIndex{};
+    std::uint32_t m_presentationQueueFamIndex{};
     vk::raii::PhysicalDevice m_physicalDevice;
     vk::PresentModeKHR m_presentMode{};
     vk::raii::Device m_device;
@@ -120,7 +120,7 @@ private:
     DeletionQueue m_deletionQueue{*m_device, m_allocator};
     vk::raii::Queue m_graphicsCompQueue;
     vk::raii::Queue m_presentationQueue;
-    uint32_t m_minImageCount{};
+    std::uint32_t m_minImageCount{};
     vk::Extent2D m_swapchainExtent{};
     vk::raii::SwapchainKHR m_swapchain;
     std::vector<vk::raii::ImageView> m_swapchainImageViews;
@@ -139,7 +139,7 @@ private:
 
     // Active room dependent
     const RenderPass* m_mainRenderPass{};
-    uint32_t m_imGuiSubpassIndex{};
+    std::uint32_t m_imGuiSubpassIndex{};
 
     // Implementations
     void assignImplementationReferences();
@@ -154,7 +154,7 @@ private:
     vk::PresentModeKHR selectClosestPresentMode(bool vSync);
     vk::raii::Device createDevice(const void* deviceCreateInfoChain);
     vma::Allocator createAllocator();
-    vk::raii::Queue getQueue(uint32_t familyIndex);
+    vk::raii::Queue getQueue(std::uint32_t familyIndex);
     vk::raii::SwapchainKHR createSwapchain();
     std::vector<vk::raii::ImageView> createSwapchainImageViews();
     std::vector<Texture> createAdditionalBuffers();

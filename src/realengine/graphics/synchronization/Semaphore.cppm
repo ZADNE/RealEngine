@@ -31,13 +31,13 @@ public:
 
     ~Semaphore();
 
-    static constexpr auto k_maxTimeout = std::numeric_limits<uint64_t>::max();
+    static constexpr auto k_maxTimeout = std::numeric_limits<std::uint64_t>::max();
 
     /**
      * @brief Blocks the calling thread until the semaphore reaches the value
      * @warning Supported only by timeline semaphores
      */
-    vk::Result wait(uint64_t waitForValue, uint64_t timeout = k_maxTimeout);
+    vk::Result wait(std::uint64_t waitForValue, std::uint64_t timeout = k_maxTimeout);
 
     const vk::Semaphore& operator*() const { return m_semaphore; }
     const vk::Semaphore* operator->() const { return &m_semaphore; }

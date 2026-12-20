@@ -30,10 +30,10 @@ PipelineLayout::PipelineLayout(
     m_descriptorSetLayouts.reserve(description.bindings.size());
     for (size_t i = 0; i < description.bindings.size(); i++) {
         // Gets flags for this descriptor set
-        uint32_t flagsCount                     = 0u;
+        std::uint32_t flagsCount                     = 0u;
         const vk::DescriptorBindingFlags* flags = nullptr;
         if (i < createInfo.descriptorBindingFlags.size()) {
-            flagsCount = static_cast<uint32_t>(
+            flagsCount = static_cast<std::uint32_t>(
                 createInfo.descriptorBindingFlags.data()[i].size()
             );
             if (flagsCount > 0) {
@@ -86,7 +86,7 @@ void PipelineLayout::reflectSource(
     const char* specData = reinterpret_cast<const char*>(specInfo.pData);
     for (const auto& constant : constants) { // For each spec constant in the SPIRV
         // Search its override entry
-        for (uint32_t i = 0; i < specInfo.mapEntryCount; i++) {
+        for (std::uint32_t i = 0; i < specInfo.mapEntryCount; i++) {
             const auto& map = specInfo.pMapEntries[i];
             if (constant.constant_id == map.constantID) {
                 // Override the constant
@@ -103,7 +103,7 @@ void PipelineLayout::reflectSource(
             vk::DescriptorType descType) {
             for (const auto& res : resources) {
                 const auto& type = compiler.get_type(res.type_id);
-                uint32_t count{};
+                std::uint32_t count{};
                 if (!type.array.empty()) {            // If it is arrayarray
                     if (type.array_size_literal[0]) { // If size is literal
                         count = type.array[0];
@@ -137,8 +137,8 @@ void PipelineLayout::reflectSource(
     // Build push constant range
     for (const auto& res : resources.push_constant_buffers) {
         const auto& type = compiler.get_type(res.base_type_id);
-        uint32_t sizeInBytes =
-            static_cast<uint32_t>(compiler.get_declared_struct_size(type));
+        std::uint32_t sizeInBytes =
+            static_cast<std::uint32_t>(compiler.get_declared_struct_size(type));
         description.ranges.emplace_back(st, 0u, sizeInBytes);
     }
 }
