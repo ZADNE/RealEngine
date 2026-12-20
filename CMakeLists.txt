@@ -107,7 +107,6 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
         target_compile_definitions(glm-glm-cpp-module
             PUBLIC
                 "GLM_FORCE_SWIZZLE"
-                "GLM_ENABLE_EXPERIMENTAL"
                 "GLM_GTC_INLINE_NAMESPACE"
                 "GLM_EXT_INLINE_NAMESPACE"
                 "GLM_GTX_INLINE_NAMESPACE"
