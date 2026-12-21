@@ -4,6 +4,7 @@
  */
 export module realengine:renderer.Allocator;
 import vk_mem_alloc;
+import std;
 
 export namespace re {
 

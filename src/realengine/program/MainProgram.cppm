@@ -16,7 +16,9 @@ import :rooms.RoomTransitionArguments;
 import :user_input.InputManager;
 import :window.Window;
 
+extern "C" {
 union SDL_Event;
+}
 
 export namespace re {
 

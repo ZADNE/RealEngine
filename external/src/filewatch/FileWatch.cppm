@@ -8,5 +8,6 @@ module;
 export module filewatch;
 
 export namespace filewatch {
+using filewatch::Event;
 using filewatch::FileWatch;
-}
+} // namespace filewatch

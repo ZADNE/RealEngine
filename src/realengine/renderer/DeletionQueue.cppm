@@ -60,7 +60,7 @@ public:
         if (allocation) {
             m_queues[std::to_underlying(m_currentTimeline)].emplace(
                 QueueRecord::Category::VmaAllocation, vk::ObjectType::eUnknown,
-                static_cast<VmaAllocation>(allocation)
+                static_cast<vma::Allocation::NativeType>(allocation)
             );
         }
     }

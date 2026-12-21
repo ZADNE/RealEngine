@@ -4,6 +4,7 @@
  */
 export module realengine:graphics.output_control.RenderPassSubpass;
 import vulkan;
+import std;
 
 export namespace re {
 

@@ -6,6 +6,7 @@ module;
 #include <vulkan/vulkan.h>
 
 module realengine:renderer.DebugMessageHandler_impl;
+import std;
 import realengine.utility;
 import :renderer.DebugMessageHandler;
 
