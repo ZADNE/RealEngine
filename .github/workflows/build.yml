@@ -60,6 +60,11 @@ jobs:
         sudo apt-get update
         sudo apt-get install libsdl3-dev libsdl3-0 libsdl3-ttf-dev libsdl3-ttf0 -y;
 
+    - name: Install Doxygen
+      uses: ssciwr/doxygen-install@v2
+      with:
+        version: "1.18.0"
+
     - name: Configure CMake
       run: >
         cmake -B ${{ env.build-dir }}
