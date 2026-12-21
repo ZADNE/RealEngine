@@ -79,7 +79,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
     # nlohmann json
     set(JSON_Install ON CACHE INTERNAL "")
     FetchContent_Declare(json
-        URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+        URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
     )
 
     # Make all imported libs implicitly install as a part of RealEngine_Development
