@@ -27,4 +27,9 @@ function(re_generate_clang_tool_config_files)
         "${CMAKE_CURRENT_SOURCE_DIR}/.clang-tidy"
         @ONLY
     )
+    configure_file(
+        "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../other_templates/.clang-tidy.in"
+        "${CMAKE_CURRENT_BINARY_DIR}/.clang-tidy"
+        @ONLY
+    )
 endfunction()
