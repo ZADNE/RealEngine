@@ -78,9 +78,10 @@ jobs:
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
         -S ${{ env.source-dir }}
 
-    - name: Compile shaders
+    - name: Build
       run: >
-        cmake --build ${{ env.build-dir }} --target RealEngine_Shaders --parallel 4
+        cmake --build ${{ env.build-dir }}
+        --parallel 4
 
     - name: Real linting check
       uses: ZADNE/RealLinting@v0.3
