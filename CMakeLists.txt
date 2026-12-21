@@ -47,8 +47,9 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
                 "${Vulkan_INCLUDE_DIR}/vulkan/vulkan_video.cppm"
         )
         set_target_properties(Vulkan-HppModule PROPERTIES
-            CXX_STANDARD 23
-            CXX_MODULE_STD ON
+            CXX_STANDARD            23
+            CXX_MODULE_STD          ON
+            EXPORT_COMPILE_COMMANDS OFF
         )
         target_include_directories(Vulkan-HppModule PUBLIC ${Vulkan_INCLUDE_DIR})
     endif()
