@@ -2,11 +2,9 @@
  *  @file
  *  @author    Dubsky Tomas
  */
-module;
-#include <nlohmann/json.hpp>
-
 module realengine:window.WindowSettings_impl;
 import std;
+import nlohmann.json;
 import :window.WindowSettings;
 
 namespace {

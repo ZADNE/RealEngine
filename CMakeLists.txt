@@ -79,6 +79,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
 
     # nlohmann json
     set(JSON_Install ON CACHE INTERNAL "")
+    set(NLOHMANN_JSON_BUILD_MODULES ON CACHE INTERNAL "")
     FetchContent_Declare(json
         GIT_REPOSITORY https://github.com/nlohmann/json.git
         GIT_TAG 8b44d8c2e39f88a6e8172dd5f2ae5e298c1f16a5
@@ -169,7 +170,7 @@ block(PROPAGATE RealEngine_sublibs)
                 SDL3::SDL3
                 glm::glm-cpp-module
                 bit7z
-                nlohmann_json::nlohmann_json
+                nlohmann_json_modules
                 ImGui
                 lodepng
             PRIVATE
@@ -253,7 +254,7 @@ block()
     install(
         TARGETS
             Vulkan-HppModule vma glm::glm-cpp-module ${bit7z_aliased_target}
-            nlohmann_json ImGui lodepng argparse filewatch
+            nlohmann_json_modules ImGui lodepng argparse filewatch
             ${RealEngine_sublibs}
             ResourcePackager ${RTICreator}
         EXPORT                  RealEngineTargets

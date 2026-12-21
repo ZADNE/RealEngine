@@ -6,9 +6,8 @@ module;
 #include <SDL3/SDL_events.h>
 #include <SDL3/SDL_thread.h>
 
-#include <nlohmann/json.hpp>
-
 export module realengine:user_input.KeyBinder;
+import nlohmann.json;
 import realengine.utility;
 import :program.MainProgram;
 import :user_input.Key;
