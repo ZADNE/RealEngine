@@ -13,7 +13,9 @@ import realengine.utility;
 import :window.WindowSettings;
 import :window.WindowSubsystems;
 
+extern "C" {
 union SDL_Event;
+}
 
 export namespace re {
 
