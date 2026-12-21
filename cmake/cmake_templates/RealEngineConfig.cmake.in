@@ -1,7 +1,7 @@
 ﻿include(CMakeFindDependencyMacro)
 
 # Vulkan
-find_dependency(Vulkan REQUIRED COMPONENTS glslc)
+find_dependency(Vulkan 1.4.363 REQUIRED COMPONENTS glslc)
 
 # SDL3
 find_dependency(SDL3 REQUIRED COMPONENTS SDL3-shared)
