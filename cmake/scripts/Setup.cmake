@@ -68,6 +68,13 @@ _re_define_target_property_and_cache_var(
     VALUE ""
 )
 _re_define_target_property_and_cache_var(
+    RE_INTERFACE_MODULE_EXPORT_IMPORTS
+    TYPE  STRING
+    HELP  "Semicolon-separated list of modules that will be exported in the generated "
+          "module interface. Used only if RE_MODULE_DIR is set."
+    VALUE ""
+)
+_re_define_target_property_and_cache_var(
     RE_SOURCES_AS_IMPL_UNITS
     TYPE  BOOL
     HELP  "Tells whether all source files are interpreted as module implementation units"

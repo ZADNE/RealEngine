@@ -15,7 +15,11 @@ function(_re_generate_module_interface target)
     get_target_property(base_dir_rel ${target} RE_BASE_DIR_REL)
     set(bin_module_base_dir "${bin_dir}/${base_dir_rel}/${module_dir}")
 
-    # Process submodule targets
+    # Add interface modules
+    get_target_property(itf_modules ${target} RE_INTERFACE_MODULE_EXPORT_IMPORTS)
+    list(APPEND exports_imports ${itf_modules})
+
+    # Add submodule targets
     get_target_property(itf_libs ${target} INTERFACE_LINK_LIBRARIES)
     foreach(itf_lib IN LISTS itf_libs)
         if(NOT TARGET ${itf_lib})
@@ -28,7 +32,6 @@ function(_re_generate_module_interface target)
         set(lib_bin_module_base_dir
             "${lib_bin_dir}/${lib_base_dir_rel}/${lib_module_dir}"
         )
-        set(bubu "${bin_dir}/${base_dir_rel}")
         cmake_path(IS_PREFIX
             bin_module_base_dir
             ${lib_bin_module_base_dir}
@@ -41,7 +44,7 @@ function(_re_generate_module_interface target)
         list(APPEND exports_imports ${lib_module_name})
     endforeach()
 
-    # Process all module partitions
+    # Add module partitions
     get_property(module_part_paths
         FILE_SET re_public_module_interfaces
         TARGET ${target}

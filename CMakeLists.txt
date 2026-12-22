@@ -157,6 +157,8 @@ block(PROPAGATE RealEngine_sublibs)
         set_target_properties(${target_name} PROPERTIES
             RE_SHADER_NAMESPACE "re::glsl"
             RE_MODULE_DIR ${module_dir}
+            RE_INTERFACE_MODULE_EXPORT_IMPORTS
+                "std;vulkan;vk_mem_alloc;glm;nlohmann.json"
         )
         target_include_directories(${target_name}
             PUBLIC
