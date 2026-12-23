@@ -161,15 +161,18 @@ public:
         KeyBinding binding, CallbackReceiver& callbackReceiver,
         Key stopKey = Key::Delete
     ) {
-        auto info = new ListeningInfo<CallbackReceiver>{
-            .binding          = binding,
-            .keyBinder        = (*this),
-            .stopKey          = stopKey,
-            .callbackReceiver = callbackReceiver
+        std::unique_ptr<ListeningInfo<CallbackReceiver>> info{
+            new ListeningInfo<CallbackReceiver>{
+                .binding          = binding,
+                .keyBinder        = (*this),
+                .stopKey          = stopKey,
+                .callbackReceiver = callbackReceiver
+            }
         };
 
         auto thread = SDL_CreateThread(
-            (listenForKey<CallbackReceiver, callback>), "keybind_listener", info
+            (listenForKey<CallbackReceiver, callback>), "keybind_listener",
+            info.release()
         );
         SDL_DetachThread(thread);
     };
@@ -197,12 +200,14 @@ private:
         SDL_Event evnt;
         Key newKey = Key::UnknownKey;
         MainProgram::pollEventsInMainThread(false);
-        ListeningInfo<CallbackReceiver>* info =
-            reinterpret_cast<ListeningInfo<CallbackReceiver>*>(ptr);
+        std::unique_ptr<ListeningInfo<CallbackReceiver>> info{
+            reinterpret_cast<ListeningInfo<CallbackReceiver>*>(ptr)
+        };
         int rval = 0;
 
         while (newKey == Key::UnknownKey) {           // Until a key is pressed
-            while (SDL_WaitEventTimeout(&evnt, 10)) { // Wait for events
+            constexpr static int k_waitTimeoutMs = 20;
+            while (SDL_WaitEventTimeout(&evnt, k_waitTimeoutMs)) { // Wait for events
                 switch (evnt.type) { // Extract the pressed key (if it is one)
                 case SDL_EVENT_KEY_DOWN: newKey = toKey(evnt.key.key); break;
                 case SDL_EVENT_MOUSE_BUTTON_DOWN:
@@ -230,7 +235,6 @@ private:
         (info->callbackReceiver.*func)(newKey);
 
         MainProgram::pollEventsInMainThread(true);
-        delete info;
         return rval;
     }
 

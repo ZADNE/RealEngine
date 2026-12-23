@@ -7,6 +7,8 @@ import std;
 
 export namespace re {
 
+// NOLINTBEGIN(*-avoid-c-arrays): String literal wrapper, C string literals used to init etc.
+
 /**
  * @brief   Allows C string literals to be used as template parameters.
  * @tparam  N Length of the string. This should be deduced.
@@ -61,5 +63,7 @@ template<std::size_t s1, std::size_t s2>
 consteval auto operator==(const char (&str)[s2], CompTimeString<s1> fs) {
     return CompTimeString<s2>(str) == fs;
 }
+
+// NOLINTEND(*-avoid-c-arrays)
 
 } // namespace re
