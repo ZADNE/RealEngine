@@ -216,7 +216,6 @@ block(PROPAGATE RTICreator)
         )
 
         add_custom_target(RealEngine_Documentation
-            ALL
             COMMAND "${DOXYGEN_EXECUTABLE}" "${doxyfile}"
             WORKING_DIRECTORY "${CMAKE_CURRENT_BINARY_DIR}"
             VERBATIM
