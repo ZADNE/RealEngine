@@ -48,32 +48,14 @@ function(_re_generate_cpp_wrapper_for_stage target shader_rel module_dir)
 endfunction()
 
 function(_re_generate_cpp_wrapper_to_expose_header target header_rel module_dir)
-    # Check if this header should be exposed
-    set(header_abs "${CMAKE_CURRENT_SOURCE_DIR}/${base_dir}/${header_rel}")
-    file(READ ${header_abs} header_content LIMIT 2047)
-    string(FIND
-        "${header_content}"
-        "#include <realshaders/CppIntegration.glsl>"
-        found_index
-    )
-    if(found_index EQUAL -1)
-        return() # This header should not be exposed
-    endif()
-
-    # Compose variables and paths
+    # Compose paths
     get_filename_component(header ${header_rel} NAME)
     get_filename_component(header_rel_dir ${header_rel} DIRECTORY)
-    set(cppm_rel "${header_rel_dir}/${header}.gen.cppm")
-    set(cppm_abs "${CMAKE_CURRENT_BINARY_DIR}/${base_dir}/${cppm_rel}")
-    _re_shader_path_to_module_partition(${header_rel} ${module_dir} module_partition)
+    set(hpp_rel "${header_rel_dir}/${header}.gen.hpp")
+    set(hpp_abs "${CMAKE_CURRENT_BINARY_DIR}/${base_dir}/${hpp_rel}")
 
     # Generate the file
-    configure_file("${template_dir}/ShaderHeader.cppm.in" ${cppm_abs} @ONLY)
-    target_sources(${target}
-        PUBLIC
-            FILE_SET re_public_module_interfaces
-            FILES ${cppm_abs}
-    )
+    configure_file("${template_dir}/ShaderHeader.hpp.in" ${hpp_abs} @ONLY)
 endfunction()
 
 function(_re_generate_shaders_wrappers target)
