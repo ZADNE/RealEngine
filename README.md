@@ -13,7 +13,7 @@
 * Handling of mouse & keyboard input
 * Simulation speed decoupled from variable frame rate
 * A system of rooms / scenes / worlds with well defined transitions
-* Supports Windows (MSVC, Clang) and Linux (GCC)
+* Supports Windows (MSVC, Clang) and Linux (Clang)
 
 ## Design goals:
 

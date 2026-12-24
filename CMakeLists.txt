@@ -193,7 +193,7 @@ block(PROPAGATE RealEngine_sublibs)
     add_subdirectory("src")
 endblock()
 
-# Miscelaneous/supplementary target
+# Miscelaneous/supplementary targets
 block(PROPAGATE RTICreator)
     # Doxygen documentation
     find_package(Doxygen)
