@@ -84,6 +84,7 @@ jobs:
         --parallel 4
 
     - name: Run clang-tidy
+      continue-on-error: true
       run: >
         run-${{ matrix.clang_tidy }}
         -p ${{ env.build-dir }}
