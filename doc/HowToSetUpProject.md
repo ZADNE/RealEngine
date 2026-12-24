@@ -53,7 +53,7 @@ But there are cases when more than the SPIR-V is needed from shaders:
 * It is convenient to have a single definition of structs used in uniform and storage buffers to ensure the same memory layout in C++ and GLSL.
 * In some cases, it might be needed to sample the same mathematical function both on CPU and GPU. Then again, it comes handy to have only one definition of such a function, instead of one written in C++ and analogical one in GLSL.
 
-To serve these use cases, wrappers for GLSL headers are generated too. Wrapper for headers are very different from wrappers of stages. They contain (`#include`) the original shader wrapped in a code that brings C++ and GLSL closer. Most notable changes:
+To serve these use cases, wrappers for GLSL headers are generated too. Wrappers for headers are very different from wrappers of stages. They are C++ headers, not modules (e.g. `drawTiles.glsl` results in `drawTiles.glsl.gen.hpp` that you can `#include` into C++). The generated header contains the original shader wrapped in a code that brings C++ and GLSL closer. Most notable changes:
 
 * GLSL keywords not relevant for C++ are removed. This includes `layout`, `coherent`, `restrict`, `readonly` and `writeonly`.
 * `buffer` and `uniform` keywords are replaced with `struct`.
@@ -65,13 +65,11 @@ To serve these use cases, wrappers for GLSL headers are generated too. Wrapper f
 * `scalar` layout should be used for interface blocks to ensure that the memory layout is the same in both languages.
 * `out` and `inout` keywords cannot be used.
 
-Include the special GLSL header `#include <realshaders/CppIntegration.glsl>` to trigger the generation of C++ wrappers
+You can also include a special GLSL header via `#include <realshaders/CppIntegration.glsl>` to:
 
-The header also:
-
-* Introduces macro `RE_GLSL_ONLY(...)` that preserves the contents only for GLSL compiler.
-* Introduces macro `RE_CPP_ONLY(...)` that preserves the contents only for C++ compiler.
-* Removes `inline` keyword from GLSL.
+* Introduce macro `RE_GLSL_ONLY(...)` that preserves the contents only for GLSL compiler.
+* Introduce macro `RE_CPP_ONLY(...)` that preserves the contents only for C++ compiler.
+* Remove `inline` keyword from GLSL.
 
 As an example, the following snippet:
 
