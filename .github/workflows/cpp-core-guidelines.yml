@@ -83,13 +83,14 @@ jobs:
         cmake --build ${{ env.build-dir }}
         --parallel 4
 
-    - name: Real linting check
-      uses: ZADNE/RealLinting@v0.3
-      with:
-        clang-tidy: ${{ matrix.clang_tidy }}
-        compile-commands-json: ${{ env.build-dir }}/compile_commands.json
-        report-file: ${{ env.report-file }}
-        print-debug-info: ${{ env.print-debug-info }}
+    - name: Run clang-tidy
+      run: >
+        run-${{ matrix.clang_tidy }}
+        -p ${{ env.build-dir }}
+        -config-file=${{ env.source-dir }}/.clang-tidy
+        -warnings-as-errors=*
+        -source-filter='^(?!.*std(?:\.compat)?\.cc$).*$'
+        -export-fixes=${{ env.report-file }}
 
     - name: Check report
       shell: bash
