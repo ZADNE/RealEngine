@@ -1,9 +1,12 @@
 name: C++ Core Guidelines
 
 on:
-  workflow_dispatch:
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+    inputs:
+      print-debug-info:
+        default: 'false'
 
 jobs:
   cpp-core-guidelines:
@@ -13,28 +16,45 @@ jobs:
       matrix:
         os: [ubuntu-26.04]
         build_type: [Debug]
+        cmake_generator: [Ninja]
+        c_compiler: [clang-22]
+        cpp_compiler: [clang++-22]
         clang_tidy: [clang-tidy-22]
 
     steps:
+    - name: Parse pull request inputs
+      if: github.event_name == 'pull_request'
+      id: parse-pull-request-inputs
+      uses: ZADNE/pull-request-inputs@v0.1
+      with:
+        repository: ${{ github.repository }}
+        ref: ${{ github.head_ref }}
+        workflow: .github/workflows/cpp-core-guidelines.yml
+
+    - name: Alias pull request inputs
+      if: ${{ github.event_name == 'pull_request' }}
+      shell: bash
+      run: |
+        echo "${{ steps.parse-pull-request-inputs.outputs.parsed }}" | jq -r 'to_entries[] | "\(.key)=\(.value)"' >> $GITHUB_ENV
+
+    - name: Alias pull request inputs
+      if: ${{ github.event_name != 'pull_request' }}
+      shell: bash
+      run: |
+        echo "${{ toJSON(inputs) }}" | jq -r 'to_entries[] | "\(.key)=\(.value)"' >> $GITHUB_ENV
+
     - name: Prepare variables
       shell: bash
       run: |
         echo "repo-name=$(basename -- "${{ github.repository }}")" >> $GITHUB_ENV
-        echo "build-dir=${{ github.workspace }}/Real/build" >> "$GITHUB_ENV"
-        echo "source-dir=${{ github.workspace }}/Real" >> "$GITHUB_ENV"
+        echo "build-dir=${{ github.workspace }}/build" >> "$GITHUB_ENV"
+        echo "source-dir=${{ github.workspace }}/source" >> "$GITHUB_ENV"
         echo "report-file=${{ github.workspace }}/clang-tidy-report.txt" >> "$GITHUB_ENV"
-
-    - name: Clone Real
-      uses: actions/checkout@v4
-      with:
-        repository: ZADNE/Real
-        ref: main
-        path: 'Real'
 
     - name: Clone RealEngine
       uses: actions/checkout@v4
       with:
-        path: 'Real/${{ env.repo-name }}'
+        path: ${{ env.source-dir }}
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
@@ -51,21 +71,27 @@ jobs:
     - name: Configure CMake
       run: >
         cmake -B ${{ env.build-dir }}
-        -DCMAKE_CXX_COMPILER=g++-14
+        -G "${{ matrix.cmake_generator }}"
+        -DCMAKE_C_COMPILER=${{ matrix.c_compiler }}
+        -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
         -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
         -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
         -S ${{ env.source-dir }}
 
-    - name: Compile shaders
+    - name: Build
       run: >
-        cmake --build ${{ env.build-dir }} --target RealEngine_visual_Shaders --parallel 4
+        cmake --build ${{ env.build-dir }}
+        --parallel 4
 
-    - name: Real linting check
-      uses: ZADNE/RealLinting@v0.2
-      with:
-        clang-tidy: ${{ matrix.clang_tidy }}
-        compile-commands-json: ${{ env.build-dir }}/compile_commands.json
-        report-file: ${{ env.report-file }}
+    - name: Run clang-tidy
+      continue-on-error: true
+      run: >
+        run-${{ matrix.clang_tidy }}
+        -p ${{ env.build-dir }}
+        -config-file=${{ env.source-dir }}/.clang-tidy
+        -warnings-as-errors=*
+        -source-filter='^(?!.*std(?:\.compat)?\.cc$).*$'
+        -export-fixes=${{ env.report-file }}
 
     - name: Check report
       shell: bash
