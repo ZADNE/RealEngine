@@ -29,6 +29,11 @@ re_add_library(lodepng STATIC)
 re_target_init_file_sets(lodepng BASE_DIR ".")
 add_subdirectory(lodepng)
 
+# nlohmann json
+re_add_library(nlohmann_json_modules STATIC)
+re_target_init_file_sets(nlohmann_json_modules BASE_DIR ".")
+add_subdirectory(nlohmann)
+
 # Vulkan Memory Allocator
 re_add_library(vma OBJECT)
 re_target_init_file_sets(vma BASE_DIR ".")

@@ -77,19 +77,11 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
         URL https://github.com/rikyoz/bit7z/archive/refs/tags/v4.0.11.zip
     )
 
-    # nlohmann json
-    set(JSON_Install ON CACHE INTERNAL "")
-    set(NLOHMANN_JSON_BUILD_MODULES ON CACHE INTERNAL "")
-    FetchContent_Declare(json
-        GIT_REPOSITORY https://github.com/nlohmann/json.git
-        GIT_TAG 8b44d8c2e39f88a6e8172dd5f2ae5e298c1f16a5
-    )
-
     # Make all imported libs implicitly install as a part of RealEngine_Development
     set(CMAKE_INSTALL_DEFAULT_COMPONENT_NAME RealEngine_Development)
 
     # Download remote libs
-    _re_FetchContent_MakeAvailable(SPIRV-Cross glm bit7z json)
+    _re_FetchContent_MakeAvailable(SPIRV-Cross glm bit7z)
 
     # GLM as C++20 module
     if(NOT TARGET glm::glm-cpp-module)
