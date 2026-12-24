@@ -93,7 +93,7 @@ PNGLoader::PNGData PNGLoader::load(const std::vector<unsigned char>& encoded) {
             &unknownData[state.info_png.unknown_chunks_size[i]];
         for (auto chunk = unknownData; chunk != unknownDataEnd;
              chunk      = lodepng_chunk_next(chunk, unknownDataEnd)) {
-            std::array<char, 5> type{}; // NOLINT(*-magic-numbers): 4 + null char
+            std::array<char, 5> type{};
             lodepng_chunk_type(type.data(), chunk);
             if (std::string{"reAl"} == type.data()) {
                 decoded.shape = decodeTextureShape(
