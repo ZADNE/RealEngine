@@ -8,11 +8,11 @@ function(re_get_engine_version out_var)
         "${engine_base_dir_abs}/realengine/utility/Version.cppm"
         version_file
     )
-    string(REGEX MATCH "constexpr int k_versionMajor = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionMajor = ([0-9]+)" _ ${version_file})
     set(version_major "${CMAKE_MATCH_1}")
-    string(REGEX MATCH "constexpr int k_versionMinor = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionMinor = ([0-9]+)" _ ${version_file})
     set(version_minor "${CMAKE_MATCH_1}")
-    string(REGEX MATCH "constexpr int k_versionPatch = ([0-9]+)" _ ${version_file})
+    string(REGEX MATCH "constexpr i32 k_versionPatch = ([0-9]+)" _ ${version_file})
     set(version_patch "${CMAKE_MATCH_1}")
 
     set(${out_var} "${version_major}.${version_minor}.${version_patch}" PARENT_SCOPE)

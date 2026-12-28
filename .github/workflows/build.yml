@@ -87,7 +87,7 @@ jobs:
     - name: Compose archive name
       shell: bash
       run: >
-        echo "archive-name=RealEngine-v$(cmake -P RealEngine/cmake/scripts/GetRealEngineVersion.cmake)-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
+        echo "archive-name=RealEngine-v$(cmake -P '${{ env.source-dir }}/cmake/scripts/GetRealEngineVersion.cmake')-${{ matrix.os }}-${{ matrix.build_type }}" >> "$GITHUB_ENV"
 
     - name: Create release
       run: >
