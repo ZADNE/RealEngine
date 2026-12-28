@@ -31,7 +31,7 @@ public:
      * @param initialSettings Can be later changed via setDisplaySettings()
      * @note Create new rooms using MainProgram::addRoom
      */
-    Room(std::size_t name, RoomDisplaySettings initialSettings = RoomDisplaySettings{});
+    Room(usize name, RoomDisplaySettings initialSettings = RoomDisplaySettings{});
 
     Room(const Room&)            = delete; ///< Noncopyable
     Room& operator=(const Room&) = delete; ///< Noncopyable
@@ -76,7 +76,7 @@ public:
      *                              Use it to interpolate between discrete
      *                              simulation steps.
      */
-    virtual void render(const CommandBuffer& cb, double interpolationFactor) = 0;
+    virtual void render(const CommandBuffer& cb, f64 interpolationFactor) = 0;
 
     /**
      * @brief Used to notify that the window's size has changed
@@ -113,7 +113,7 @@ public:
     /**
      * @brief Gets unique identifier of the room
      */
-    std::size_t name() const { return m_name; }
+    usize name() const { return m_name; }
 
     /**
      * @brief This is set by the MainProgram at startup
@@ -133,7 +133,7 @@ public:
      * @brief   Used to notify that a pipeline has been reloaded
      * @details Hot reloading works only in debug builds!
      */
-    virtual void pipelineReloadedCallback(vk::Pipeline pipeline, int identifier) {
+    virtual void pipelineReloadedCallback(vk::Pipeline pipeline, i32 identifier) {
     }
 
 protected:
@@ -143,7 +143,7 @@ protected:
     void setDisplaySettings(const RoomDisplaySettings& displaySettings);
 
 private:
-    std::size_t m_name; ///< Unique identifier of the room
+    usize m_name; ///< Unique identifier of the room
     RoomDisplaySettings m_displaySettings;
     RenderPass m_mainRenderPass;
 

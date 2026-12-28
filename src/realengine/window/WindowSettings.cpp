@@ -21,10 +21,10 @@ WindowSettings::WindowSettings() {
     nlohmann::json j;
     try {
         i >> j;
-        m_dims.x           = j["window"]["width"].get<int>();
-        m_dims.y           = j["window"]["height"].get<int>();
-        m_pos.x            = j["window"]["x"].get<int>();
-        m_pos.y            = j["window"]["y"].get<int>();
+        m_dims.x           = j["window"]["width"].get<i32>();
+        m_dims.y           = j["window"]["height"].get<i32>();
+        m_pos.x            = j["window"]["x"].get<i32>();
+        m_pos.y            = j["window"]["y"].get<i32>();
         m_flags.fullscreen = j["window"]["fullscreen"].get<bool>();
         m_flags.borderless = j["window"]["borderless"].get<bool>();
         m_flags.vSync      = j["window"]["vsync"].get<bool>();
@@ -62,10 +62,10 @@ void WindowSettings::reset() {
 void WindowSettings::save() {
     nlohmann::ordered_json j{
         {"window",
-         {{"width", static_cast<int>(m_dims.x)},
-          {"height", static_cast<int>(m_dims.y)},
-          {"x", static_cast<int>(m_pos.x)},
-          {"y", static_cast<int>(m_pos.y)},
+         {{"width", static_cast<i32>(m_dims.x)},
+          {"height", static_cast<i32>(m_dims.y)},
+          {"x", static_cast<i32>(m_pos.x)},
+          {"y", static_cast<i32>(m_pos.y)},
           {"fullscreen", static_cast<bool>(m_flags.fullscreen)},
           {"borderless", static_cast<bool>(m_flags.borderless)},
           {"vsync", static_cast<bool>(m_flags.vSync)},

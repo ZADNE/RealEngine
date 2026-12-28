@@ -11,12 +11,12 @@ namespace re {
 
 #pragma region MainProgram
 
-void RoomToEngineAccess::scheduleExit(int exitcode /* = 0*/) {
+void RoomToEngineAccess::scheduleExit(i32 exitcode /* = 0*/) {
     m_mainProgram.scheduleExit(exitcode);
 }
 
 void RoomToEngineAccess::scheduleRoomTransition(
-    std::size_t name, const RoomTransitionArguments& args
+    usize name, const RoomTransitionArguments& args
 ) {
     m_mainProgram.scheduleRoomTransition(name, args);
 }
@@ -29,15 +29,15 @@ void RoomToEngineAccess::setRelativeCursorMode(bool relative) {
 
 #pragma region InputManager
 
-int RoomToEngineAccess::isKeyDown(Key key) const {
+i32 RoomToEngineAccess::isKeyDown(Key key) const {
     return m_inputManager.isDown(key);
 }
 
-int RoomToEngineAccess::wasKeyPressed(Key key) const {
+i32 RoomToEngineAccess::wasKeyPressed(Key key) const {
     return m_inputManager.wasPressed(key);
 }
 
-int RoomToEngineAccess::wasKeyReleased(Key key) const {
+i32 RoomToEngineAccess::wasKeyReleased(Key key) const {
     return m_inputManager.wasReleased(key);
 }
 
@@ -61,7 +61,7 @@ void RoomToEngineAccess::resumeSteps() {
     m_synchronizer.resumeSteps();
 }
 
-unsigned int RoomToEngineAccess::framesPerSecond() const {
+u32 RoomToEngineAccess::framesPerSecond() const {
     return m_synchronizer.framesPerSecond();
 }
 

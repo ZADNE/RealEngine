@@ -19,7 +19,7 @@ public:
     /**
      * @warning Sprite does not hold ownership of the Texture!
      */
-    SpriteStatic(const TextureShaped& tex, float sprite, float subimage = 0.0f);
+    SpriteStatic(const TextureShaped& tex, f32 sprite, f32 subimage = 0.0f);
 
     SpriteStatic(const SpriteStatic&)            = default; ///< Copyable
     SpriteStatic& operator=(const SpriteStatic&) = default; ///< Copyable
@@ -29,7 +29,7 @@ public:
 
     virtual ~SpriteStatic() = default;
 
-    virtual float speed() const;
+    virtual f32 speed() const;
     virtual Color color() const;
     virtual glm::vec2 scale() const;
     virtual glm::vec2 subimageSprite() const;
@@ -49,18 +49,18 @@ protected:
 class SpriteAnimated: public SpriteStatic {
 public:
     SpriteAnimated(
-        const TextureShaped& tex, float sprite, float subimage = 0.0f,
-        float imageSpeed = 1.0f
+        const TextureShaped& tex, f32 sprite, f32 subimage = 0.0f,
+        f32 imageSpeed = 1.0f
     );
 
     void step() override;
 
-    void setSpeed(float newSpeed);
+    void setSpeed(f32 newSpeed);
 
-    float speed() const override;
+    f32 speed() const override;
 
 protected:
-    float m_imageSpeed; ///< Is added each step to the current image position
+    f32 m_imageSpeed; ///< Is added each step to the current image position
 };
 
 /**
@@ -69,8 +69,8 @@ protected:
 class SpriteComplex: public SpriteAnimated {
 public:
     SpriteComplex(
-        const TextureShaped& tex, float sprite, float subimage,
-        float imageSpeed, Color color, glm::vec2 scale
+        const TextureShaped& tex, f32 sprite, f32 subimage, f32 imageSpeed,
+        Color color, glm::vec2 scale
     );
 
     void setColor(Color color);

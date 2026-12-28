@@ -15,7 +15,7 @@ DataResource ResourceLoader::load<DataResource>(ResourceID id) const {
     return readBinaryFile(id.path());
 #elif RE_BUILDING_FOR_RELEASE // ^^^ RE_BUILDING_FOR_DEBUG
     // Extract from package
-    std::vector<unsigned char> rval;
+    std::vector<u8> rval;
     m_inputArchive.extractTo(rval, id);
     return rval;
 #endif                        // RE_BUILDING_FOR_RELEASE

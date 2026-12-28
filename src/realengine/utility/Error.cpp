@@ -8,7 +8,7 @@ import :Error;
 
 namespace re {
 
-void fatalError(std::string_view error, int exitCode /* = 1*/) {
+void fatalError(std::string_view error, i32 exitCode /* = 1*/) {
     std::cerr << error << std::endl;
     std::exit(exitCode);
 }

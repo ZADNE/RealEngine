@@ -18,7 +18,7 @@ struct ShaderSourceRef {
     constexpr ShaderSourceRef() {}
     constexpr ShaderSourceRef(const ShaderSource& source);
 
-    std::basic_string_view<std::uint32_t> vk13{};
+    std::basic_string_view<u32> vk13{};
     [[no_unique_address]] DebugString<> relPath{};
 };
 
@@ -28,7 +28,7 @@ struct ShaderSourceRef {
 struct ShaderSource {
     constexpr ShaderSource() {}
     constexpr ShaderSource(
-        std::initializer_list<std::uint32_t> vk13_, [[maybe_unused]] const char* relPath_
+        std::initializer_list<u32> vk13_, [[maybe_unused]] const char* relPath_
     )
         : vk13{vk13_}
         , relPath{relPath_} {}
@@ -39,7 +39,7 @@ struct ShaderSource {
     /**
      * @brief SPIR-V compiled for Vulkan 1.3 environment
      */
-    std::basic_string<std::uint32_t> vk13{};
+    std::basic_string<u32> vk13{};
 
     /**
      * @brief Full path to the GLSL source file of the shader (debug only)
@@ -56,9 +56,9 @@ constexpr ShaderSourceRef::ShaderSourceRef(const ShaderSource& source)
  * @brief POD representing source codes for all shaders within a graphics pipeline
  */
 struct PipelineGraphicsSources {
-    static constexpr std::size_t k_numStages = 5;
+    static constexpr usize k_numStages = 5;
 
-    ShaderSourceRef operator[](std::size_t type) const {
+    ShaderSourceRef operator[](usize type) const {
         switch (type) {
         case 0:  return vert;
         case 1:  return tesc;
@@ -69,7 +69,7 @@ struct PipelineGraphicsSources {
         }
     }
 
-    static vk::ShaderStageFlagBits stageFlags(std::size_t type) {
+    static vk::ShaderStageFlagBits stageFlags(usize type) {
         using enum vk::ShaderStageFlagBits;
         switch (type) {
         case 0:  return eVertex;
@@ -104,16 +104,16 @@ struct PipelineGraphicsSources {
  * @brief POD representing source codes for all shaders within a compute pipeline
  */
 struct PipelineComputeSources {
-    static constexpr std::size_t k_numStages = 1;
+    static constexpr usize k_numStages = 1;
 
-    ShaderSourceRef operator[](std::size_t type) const {
+    ShaderSourceRef operator[](usize type) const {
         switch (type) {
         case 0:  return comp;
         default: throw Exception{"Tried to access invalid shader type"};
         }
     }
 
-    static vk::ShaderStageFlagBits stageFlags(std::size_t type) {
+    static vk::ShaderStageFlagBits stageFlags(usize type) {
         using enum vk::ShaderStageFlagBits;
         switch (type) {
         case 0:  return eCompute;

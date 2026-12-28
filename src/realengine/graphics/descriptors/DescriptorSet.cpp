@@ -33,9 +33,8 @@ DescriptorSet::~DescriptorSet() {
 }
 
 void DescriptorSet::write(
-    vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
-    const Buffer& buf, vk::DeviceSize offset /* = 0ull*/,
-    vk::DeviceSize range /* = vk::WholeSize*/
+    vk::DescriptorType type, u32 binding, u32 arrayIndex, const Buffer& buf,
+    vk::DeviceSize offset /* = 0ull*/, vk::DeviceSize range /* = vk::WholeSize*/
 ) {
     auto bufferInfo = vk::DescriptorBufferInfo{buf.buffer(), offset, range};
     device().updateDescriptorSets(
@@ -47,8 +46,8 @@ void DescriptorSet::write(
 }
 
 void DescriptorSet::write(
-    vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
-    const Texture& tex, vk::ImageLayout layout
+    vk::DescriptorType type, u32 binding, u32 arrayIndex, const Texture& tex,
+    vk::ImageLayout layout
 ) {
     auto imageInfo = vk::DescriptorImageInfo{tex.sampler(), tex.imageView(), layout};
     device().updateDescriptorSets(
@@ -60,7 +59,7 @@ void DescriptorSet::write(
 }
 
 void DescriptorSet::write(
-    vk::DescriptorType type, std::uint32_t binding, std::uint32_t arrayIndex,
+    vk::DescriptorType type, u32 binding, u32 arrayIndex,
     const vk::DescriptorImageInfo& imageInfo
 ) {
     device().updateDescriptorSets(

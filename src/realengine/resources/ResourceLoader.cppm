@@ -26,7 +26,7 @@ concept IsAnyOf = (std::same_as<T, U> || ...);
 /**
  * @brief Is an alias for vector of bytes...
  */
-using DataResource = std::vector<unsigned char>;
+using DataResource = std::vector<u8>;
 
 /**
  * @brief Must be one of: re::DataResource, re::TextureShaped
@@ -55,7 +55,7 @@ public:
 
 private:
 #if RE_BUILDING_FOR_RELEASE
-    std::vector<unsigned char> m_compressedPackage = readBinaryFile(k_packageName);
+    std::vector<u8> m_compressedPackage = readBinaryFile(k_packageName);
     bit7z::Bit7zLibrary m_lib{default7ZipSharedLibLocation()};
     bit7z::BitMemExtractor m_extractor{m_lib, bit7z::BitFormat::SevenZip};
     [[no_unique_address]] struct Empty {       // A hack to set password before

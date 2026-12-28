@@ -29,8 +29,8 @@ struct DisplayInfo {
     glm::ivec4 bounds{};       ///< Bounds in pixels; XYWH
     glm::ivec4 boundsUsable{}; ///< Bounds with system-reserved parts removed; XYWH
     glm::ivec2 dims{};         ///< Dimensions
-    float refreshRate{};       ///< Refresh rate
-    std::uint32_t pixelFormat{}; ///< Pixel format @see SDL_PixelFormat enum
+    f32 refreshRate{};         ///< Refresh rate
+    u32 pixelFormat{};         ///< Pixel format @see SDL_PixelFormat enum
 };
 
 struct MainProgramInitInfo {
@@ -100,7 +100,7 @@ public:
      * @param args Arguments that the room will be entered with
      * @return The exit code that should be returned to the enviroment.
      */
-    static int run(std::size_t roomName, const RoomTransitionArguments& args);
+    static i32 run(usize roomName, const RoomTransitionArguments& args);
 
     /**
      * @brief Schedules the program to exit.
@@ -109,7 +109,7 @@ public:
      *
      * @param exitcode The exit code that should be returned from run()
      */
-    void scheduleExit(int exitcode = 0);
+    void scheduleExit(i32 exitcode = 0);
 
     /**
      * @brief Schedules transition to another ('next') room.
@@ -123,7 +123,7 @@ public:
      * - start session of next room via sessionStart(params)
      * - ensures that at least one step() happens in the next room before render()
      */
-    void scheduleRoomTransition(std::size_t name, const RoomTransitionArguments& args);
+    void scheduleRoomTransition(usize name, const RoomTransitionArguments& args);
 
     static void pollEventsInMainThread(bool poll);
 
@@ -150,10 +150,10 @@ private:
     /**
      * @brief Does the actual game loop on the singleton instance
      */
-    int doRun(std::size_t roomName, const RoomTransitionArguments& args);
+    i32 doRun(usize roomName, const RoomTransitionArguments& args);
 
     void step();
-    void render(const CommandBuffer& cb, double interpolationFactor);
+    void render(const CommandBuffer& cb, f64 interpolationFactor);
 
     void pollEvents();
     void processEvent(SDL_Event* evnt);
@@ -171,16 +171,15 @@ private:
     RoomToEngineAccess m_roomToEngineAccess;
 
     bool m_programShouldRun = false;
-    int m_programExitCode   = 0;
-    int m_stepN             = 0;
+    i32 m_programExitCode   = 0;
+    i32 m_stepN             = 0;
 
     bool m_pollEventsInMainThread = true;
 
     void doRoomTransitionIfScheduled();
 
-    static constexpr std::size_t k_noNextRoom =
-        std::numeric_limits<std::size_t>::max();
-    std::size_t m_nextRoomName = k_noNextRoom;
+    static constexpr usize k_noNextRoom = std::numeric_limits<usize>::max();
+    usize m_nextRoomName                = k_noNextRoom;
     RoomTransitionArguments m_roomTransitionArgs;
 };
 

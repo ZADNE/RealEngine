@@ -17,7 +17,7 @@ public:
     void sessionStart(const re::RoomTransitionArguments& args) override;
     void sessionEnd() override;
     void step() override;
-    void render(const re::CommandBuffer& cmdBuf, double interpolationFactor) override;
+    void render(const re::CommandBuffer& cmdBuf, f64 interpolationFactor) override;
     void windowResizedCallback(glm::ivec2 oldSize, glm::ivec2 newSize) override;
 
 private:
@@ -59,7 +59,7 @@ private:
     void drawTexture(const re::CommandBuffer& commandBuffer);
     void resetView();
 
-    float m_drawScale = 1.0f;
+    f32 m_drawScale = 1.0f;
 };
 
 } // namespace re::rtic

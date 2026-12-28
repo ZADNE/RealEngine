@@ -19,8 +19,8 @@ std::shared_ptr<DataResource> ResourceManager::data(ResourceID id) {
     return s_resourceCache.resource<DataResource>(id);
 }
 
-std::vector<unsigned char> ResourceManager::dataUnmanaged(ResourceID id) {
-    return s_resourceLoader.load<std::vector<unsigned char>>(id);
+std::vector<u8> ResourceManager::dataUnmanaged(ResourceID id) {
+    return s_resourceLoader.load<std::vector<u8>>(id);
 }
 
 } // namespace re

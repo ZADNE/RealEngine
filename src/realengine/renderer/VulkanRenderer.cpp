@@ -9,8 +9,6 @@ module;
 #include <vulkan/vulkan.h>
 
 module realengine:renderer.VulkanRenderer_impl;
-import std;
-import glm;
 import vk_mem_alloc;
 import realengine.utility;
 import :renderer.DebugMessageHandler;
@@ -27,9 +25,11 @@ using enum vk::PresentModeKHR;
 using enum vk::ImageViewType;
 using enum vk::CommandBufferLevel;
 
+namespace re {
+
 namespace {
 
-constexpr auto k_maxTimeout = std::numeric_limits<std::uint64_t>::max();
+constexpr auto k_maxTimeout = std::numeric_limits<u64>::max();
 
 void checkSuccess(vk::Result res) {
     assert(res == vk::Result::eSuccess);
@@ -40,8 +40,6 @@ void checkSuccessImGui(VkResult res) {
 }
 
 } // namespace
-
-namespace re {
 
 const void* defaultDeviceCreateInfoChain() {
     static auto s_default = vk::StructureChain{
@@ -100,7 +98,7 @@ VulkanRenderer::VulkanRenderer(
     , m_renderingFinishedSems([&]() {
         std::vector<Semaphore> sems;
         sems.reserve(m_swapchainImageViews.size());
-        for (std::size_t i = 0; i < m_swapchainImageViews.size(); ++i) {
+        for (usize i = 0; i < m_swapchainImageViews.size(); ++i) {
             std::string debugName =
                 std::format("re::VulkanRenderer::renderingFinished[{}]", i);
             sems.emplace_back(SemaphoreCreateInfo{.debugName = debugName.c_str()});
@@ -133,13 +131,13 @@ VulkanRenderer::VulkanRenderer(
         .DescriptorPool     = nullptr,
         .DescriptorPoolSize = IMGUI_IMPL_VULKAN_MINIMUM_IMAGE_SAMPLER_POOL_SIZE,
         .MinImageCount      = m_minImageCount,
-        .ImageCount = static_cast<std::uint32_t>(m_swapchainImageViews.size()),
-        .PipelineCache       = *m_pipelineCache,
-        .PipelineInfoMain    = ImGui_ImplVulkan_PipelineInfo{nullptr, 0, {}},
-        .UseDynamicRendering = false,
-        .Allocator           = nullptr,
-        .CheckVkResultFn     = &checkSuccessImGui,
-        .MinAllocationSize   = 1024 * 1024,
+        .ImageCount         = static_cast<u32>(m_swapchainImageViews.size()),
+        .PipelineCache      = *m_pipelineCache,
+        .PipelineInfoMain   = ImGui_ImplVulkan_PipelineInfo{nullptr, 0, {}},
+        .UseDynamicRendering        = false,
+        .Allocator                  = nullptr,
+        .CheckVkResultFn            = &checkSuccessImGui,
+        .MinAllocationSize          = 1024 * 1024,
         .CustomShaderVertCreateInfo = {},
         .CustomShaderFragCreateInfo = {}
     };
@@ -156,9 +154,7 @@ VulkanRenderer::~VulkanRenderer() {
     ImGui_ImplSDL3_Shutdown();
 }
 
-void VulkanRenderer::setMainRenderPass(
-    const RenderPass& rp, std::uint32_t imGuiSubpassIndex
-) {
+void VulkanRenderer::setMainRenderPass(const RenderPass& rp, u32 imGuiSubpassIndex) {
     if (m_mainRenderPass) {
         m_swapChainFramebuffers.~vector();
     }
@@ -340,7 +336,7 @@ vk::raii::Instance VulkanRenderer::createInstance() {
             "Failed to query Vulkan extensions required by SDL!"
         );
     }
-    std::size_t defaultExtensionsCount = extensions.size();
+    usize defaultExtensionsCount = extensions.size();
     extensions.reserve(defaultExtensionsCount + sdlExtensionCount);
     std::copy(
         sdlExtensions, sdlExtensions + sdlExtensionCount,
@@ -433,7 +429,7 @@ vk::PresentModeKHR VulkanRenderer::selectClosestPresentMode(bool vSync) {
 }
 
 vk::raii::Device VulkanRenderer::createDevice(const void* deviceCreateInfoChain) {
-    float deviceQueuePriority = 1.0f;
+    f32 deviceQueuePriority = 1.0f;
     std::vector<vk::DeviceQueueCreateInfo> deviceQueueCreateInfos;
     deviceQueueCreateInfos.emplace_back(
         vk::DeviceQueueCreateFlags{}, m_graphicsCompQueueFamIndex, 1, &deviceQueuePriority
@@ -469,7 +465,7 @@ vma::Allocator VulkanRenderer::createAllocator() {
     );
 }
 
-vk::raii::Queue VulkanRenderer::getQueue(std::uint32_t familyIndex) {
+vk::raii::Queue VulkanRenderer::getQueue(u32 familyIndex) {
     return vk::raii::Queue{m_device, familyIndex, 0u};
 }
 
@@ -488,11 +484,11 @@ vk::raii::SwapchainKHR VulkanRenderer::createSwapchain() {
         glm::ivec2 windowPx;
         SDL_GetWindowSizeInPixels(m_sdlWindow, &windowPx.x, &windowPx.y);
         m_swapchainExtent.width = std::clamp(
-            static_cast<std::uint32_t>(windowPx.x), caps.minImageExtent.width,
+            static_cast<u32>(windowPx.x), caps.minImageExtent.width,
             caps.maxImageExtent.width
         );
         m_swapchainExtent.height = std::clamp(
-            static_cast<std::uint32_t>(windowPx.y), caps.minImageExtent.height,
+            static_cast<u32>(windowPx.y), caps.minImageExtent.height,
             caps.maxImageExtent.height
         );
     }
@@ -513,7 +509,7 @@ vk::raii::SwapchainKHR VulkanRenderer::createSwapchain() {
         1u,
         eColorAttachment,
         sharingMode,
-        oneQueueFamily ? vk::ArrayProxyNoTemporaries<const std::uint32_t>{}
+        oneQueueFamily ? vk::ArrayProxyNoTemporaries<const u32>{}
                        : queueFamilyIndices,
         caps.currentTransform,
         eOpaque,
@@ -579,14 +575,14 @@ std::vector<vk::raii::Framebuffer> VulkanRenderer::createSwapchainFramebuffers()
     };
 
     // Additional buffer are shared among the framebuffers
-    for (std::size_t addtBuf = 0; addtBuf < m_additionalBuffers.size(); ++addtBuf) {
+    for (usize addtBuf = 0; addtBuf < m_additionalBuffers.size(); ++addtBuf) {
         views[addtBuf + 1] = m_additionalBuffers[addtBuf].imageView();
     }
 
     // Swapchain images are different
     std::vector<vk::raii::Framebuffer> framebuffers;
     framebuffers.reserve(m_swapchainImageViews.size());
-    for (std::size_t i = 0; i < m_swapchainImageViews.size(); i++) {
+    for (usize i = 0; i < m_swapchainImageViews.size(); i++) {
         views[0] = *m_swapchainImageViews[i];
         framebuffers.emplace_back(m_device, createInfo);
     }
@@ -627,7 +623,7 @@ vk::raii::DescriptorPool VulkanRenderer::createDescriptorPool() {
     vk::DescriptorPoolCreateInfo createInfo{
         {},
         // 8 is 'just enough' - deserves a better solution
-        static_cast<std::uint32_t>(m_swapchainImageViews.size()) * 8u,
+        static_cast<u32>(m_swapchainImageViews.size()) * 8u,
         poolSizes
     };
     return vk::raii::DescriptorPool{m_device, createInfo};

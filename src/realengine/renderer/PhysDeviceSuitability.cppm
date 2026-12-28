@@ -3,8 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:renderer.PhysDeviceSuitability;
-import std;
-import vulkan;
+import realengine.utility;
 
 export namespace re {
 
@@ -18,8 +17,8 @@ constexpr std::array k_deviceExtensions = {vk::KHRSwapchainExtensionName};
  */
 struct SelectedPhysDevice {
     vk::PhysicalDevice selected{};
-    std::uint32_t graphicsCompQueueFamIndex{};
-    std::uint32_t presentationQueueFamIndex{};
+    u32 graphicsCompQueueFamIndex{};
+    u32 presentationQueueFamIndex{};
 
     operator bool() const { return selected != nullptr; }
 };

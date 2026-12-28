@@ -57,7 +57,7 @@ concept ResourceAccess = std::is_same_v<BufferAccess<BufferName>, T> ||
  *          accessed from within one queue
  * @details All harards are resolved by vkCmdPipelineBarrier2.
  */
-template<typename BufferName, std::size_t k_trackedBufferCount, typename ImageName, std::size_t k_trackedImageCount>
+template<typename BufferName, usize k_trackedBufferCount, typename ImageName, usize k_trackedImageCount>
     requires std::is_enum_v<BufferName> && std::is_enum_v<ImageName>
 class ActionCommandBuffer {
 public:
@@ -80,7 +80,7 @@ public:
      */
     void track(
         ImageName name, const Texture& tex, vk::ImageLayout layout,
-        std::uint32_t layerCount = 1
+        u32 layerCount = 1
     ) {
         state(name) = ImageState{tex.image(), {}, {}, layout, layerCount};
     }
@@ -143,7 +143,7 @@ private:
         vk::PipelineStageFlags2 lastStage{};
         vk::AccessFlags2 lastAccess{};
         vk::ImageLayout layout{};
-        std::uint32_t layerCount{};
+        u32 layerCount{};
     };
     mutable std::array<ImageState, k_trackedImageCount> m_imageStates;
 

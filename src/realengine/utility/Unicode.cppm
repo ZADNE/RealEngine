@@ -8,6 +8,7 @@ module;
 
 export module realengine.utility:Unicode;
 import std;
+import :BasicTypes;
 
 export namespace re {
 
@@ -16,14 +17,14 @@ export namespace re {
 /**
  * @brief Not a character code
  */
-constexpr char32_t k_invalidCode = 0xffff;
+constexpr char32 k_invalidCode = 0xffff;
 
 /**
  * @brief Denotes a range of Unicode characters
  */
 struct UnicodeRange {
-    char32_t firstChar{}; ///< Inclusive
-    char32_t lastChar{};  ///< Inclusive
+    char32 firstChar{}; ///< Inclusive
+    char32 lastChar{};  ///< Inclusive
 };
 
 /**
@@ -41,34 +42,34 @@ constexpr std::array k_czechUnicodeRanges =
 /**
  * @brief Counts number of bytes representing the first character
  */
-constexpr int codeSize(std::u8string_view str) {
-    std::uint8_t c = str[0] & 0b1111'0000;
-    int ones       = std::countl_one(c);
-    return ones + static_cast<int>(!ones);
+constexpr i32 codeSize(std::u8string_view str) {
+    u8 c     = str[0] & 0b1111'0000;
+    i32 ones = std::countl_one(c);
+    return ones + static_cast<i32>(!ones);
 }
 
 /**
  * @brief Reads first unicode character from the string
  */
-constexpr char32_t readCode(std::u8string_view& str) {
+constexpr char32 readCode(std::u8string_view& str) {
     if (str.empty()) {
         return U'\0';
     }
 
-    const int size = codeSize(str);
+    const i32 size = codeSize(str);
     if (size > str.size()) {
         return k_invalidCode; // Not all bytes of codepoint provided
     }
     assert(size <= 4);
 
     // Extract bits from first byte
-    char8_t mask0    = (1 << (7 - (size - static_cast<int>(!(size - 1))))) - 1;
-    char32_t unicode = str[0] & mask0;
+    char8 mask0    = (1 << (7 - (size - static_cast<i32>(!(size - 1))))) - 1;
+    char32 unicode = str[0] & mask0;
     str.remove_prefix(1);
 
     // Extract bits from remaining bytes
-    constexpr char8_t k_mask = 0b0011'1111;
-    for (int i = 1; i < size; ++i) {
+    constexpr char8 k_mask = 0b0011'1111;
+    for (i32 i = 1; i < size; ++i) {
         if ((str[0] & ~k_mask) != 0b1000'0000) {
             return k_invalidCode; // High bits are not correct
         }

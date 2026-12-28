@@ -7,16 +7,19 @@ module;
 #include <SDL3/SDL_mouse.h>
 
 module realengine:user_input.Key_impl;
+import realengine.utility;
 import :user_input.Key;
+
+namespace re {
 
 namespace {
 
-constexpr std::uint64_t k_FVNOffsetBasis = 0xcbf29ce484222325;
-constexpr std::uint64_t k_FVNPrime       = 0x100000001b3;
+constexpr u64 k_FVNOffsetBasis = 0xcbf29ce484222325;
+constexpr u64 k_FVNPrime       = 0x100000001b3;
 
 // FNV-1a hash
-constexpr std::uint64_t hash(std::string_view sv) {
-    std::uint64_t hash = k_FVNOffsetBasis;
+constexpr u64 hash(std::string_view sv) {
+    u64 hash = k_FVNOffsetBasis;
     for (const char& c : sv) {
         hash ^= c;
         hash *= k_FVNPrime;
@@ -25,8 +28,6 @@ constexpr std::uint64_t hash(std::string_view sv) {
 }
 
 } // namespace
-
-namespace re {
 
 Key toKey(SDL_Keycode key) {
     switch (key) {

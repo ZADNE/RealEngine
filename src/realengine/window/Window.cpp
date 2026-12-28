@@ -87,9 +87,9 @@ Window::SDL_WindowRAII Window::createSDLWindow() const {
     if (m_flags.borderless)
         SDL_flags |= SDL_WINDOW_BORDERLESS;
 
-    auto toSDLPos = [](int pos) -> int {
+    auto toSDLPos = [](i32 pos) -> i32 {
         return pos == k_centeredWindowPosition
-                   ? static_cast<int>(SDL_WINDOWPOS_CENTERED)
+                   ? static_cast<i32>(SDL_WINDOWPOS_CENTERED)
                    : pos;
     };
 

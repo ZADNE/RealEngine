@@ -53,7 +53,7 @@ public:
      * @brief   Updates hot realod identifier
      * @details 0 is the default value if not changed
      */
-    void setHotReloadIdentifier(int identifier);
+    void setHotReloadIdentifier(i32 identifier);
 #endif // RE_BUILDING_FOR_DEBUG
 
 private:

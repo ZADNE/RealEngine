@@ -6,7 +6,7 @@ module;
 #include <SDL3/SDL_keycode.h>
 
 export module realengine:user_input.Key;
-import std;
+import realengine.utility;
 
 export namespace re {
 
@@ -145,7 +145,7 @@ enum class Key {
 };
 
 inline bool isSpecialKey(Key key) {
-    return static_cast<int>(key) >= static_cast<int>(Key::FirstSpecialKey);
+    return static_cast<i32>(key) >= static_cast<i32>(Key::FirstSpecialKey);
 }
 
 Key toKey(SDL_Keycode key);

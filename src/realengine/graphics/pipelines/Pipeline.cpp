@@ -12,7 +12,7 @@ using enum vk::ColorComponentFlagBits;
 namespace re {
 
 namespace {
-vk::ShaderStageFlagBits convert(std::size_t st) {
+vk::ShaderStageFlagBits convert(usize st) {
     switch (st) {
     case 0:  return vk::ShaderStageFlagBits::eVertex;
     case 1:  return vk::ShaderStageFlagBits::eTessellationControl;
@@ -67,7 +67,7 @@ Pipeline::~Pipeline() {
 }
 
 #if RE_BUILDING_FOR_DEBUG
-void Pipeline::setHotReloadIdentifier(int identifier) {
+void Pipeline::setHotReloadIdentifier(i32 identifier) {
     pipelineHotLoader().setPipelineIdentifier(m_pipeline, identifier);
 }
 #endif // RE_BUILDING_FOR_DEBUG
@@ -79,8 +79,8 @@ vk::Pipeline Pipeline::create(
     constexpr auto k_numStages = PipelineGraphicsSources::k_numStages;
     std::array<vk::ShaderModule, k_numStages> modules;
     std::array<vk::PipelineShaderStageCreateInfo, k_numStages> stages;
-    std::uint32_t shaderCount = 0;
-    for (std::size_t st = 0; st < k_numStages; ++st) {
+    u32 shaderCount = 0;
+    for (usize st = 0; st < k_numStages; ++st) {
         if (!srcs[st].vk13.empty()) {
             modules[shaderCount] = device().createShaderModule(
                 {{}, srcs[st].vk13.size() * 4, srcs[st].vk13.data()}
@@ -170,7 +170,7 @@ vk::Pipeline Pipeline::create(
             .value;
 
     // Destroy shader modules
-    for (std::uint32_t i = 0; i < shaderCount; i++) {
+    for (u32 i = 0; i < shaderCount; i++) {
         device().destroyShaderModule(modules[i]);
     }
 

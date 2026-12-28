@@ -14,8 +14,7 @@ using namespace std::chrono_literals;
 namespace re {
 
 Synchronizer::Synchronizer(
-    unsigned int stepsPerSecond, unsigned int framesPerSecondLimit,
-    bool beginResumed /* = false*/
+    u32 stepsPerSecond, u32 framesPerSecondLimit, bool beginResumed /* = false*/
 )
     : m_stepsPaused(!beginResumed) {
     setStepsPerSecond(stepsPerSecond);
@@ -25,12 +24,12 @@ Synchronizer::Synchronizer(
     }
 }
 
-void Synchronizer::setStepsPerSecond(unsigned int stepsPerSecond) {
+void Synchronizer::setStepsPerSecond(u32 stepsPerSecond) {
     assert(stepsPerSecond > 0);
     m_timePerStep = 1'000'000'000ns / stepsPerSecond;
 }
 
-void Synchronizer::setFramesPerSecondLimit(unsigned int framesPerSecondLimit) {
+void Synchronizer::setFramesPerSecondLimit(u32 framesPerSecondLimit) {
     m_timePerFrame = framesPerSecondLimit == k_doNotLimitFramesPerSecond
                          ? Duration::zero()
                          : 1'000'000'000ns / framesPerSecondLimit;
@@ -46,12 +45,12 @@ void Synchronizer::resumeSteps() {
     m_stepsPaused = false;
 }
 
-double Synchronizer::drawInterpolationFactor() const {
-    return static_cast<double>(m_stepTimeAccumulator.count()) /
-           static_cast<double>(m_timePerStep.count());
+f64 Synchronizer::drawInterpolationFactor() const {
+    return static_cast<f64>(m_stepTimeAccumulator.count()) /
+           static_cast<f64>(m_timePerStep.count());
 }
 
-unsigned int Synchronizer::framesPerSecond() const {
+u32 Synchronizer::framesPerSecond() const {
     return m_framesPerSecond;
 }
 

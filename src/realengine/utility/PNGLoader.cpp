@@ -9,26 +9,26 @@ module realengine.utility:PNGLoader_impl;
 import :Endianness;
 import :Error;
 import :PNGLoader;
+import :BasicTypes;
 
 namespace re {
 
 /**
  * @brief Represents serialized version of texture shape
  */
-using RealTextureInformation =
-    std::array<unsigned char, sizeof(std::uint32_t) + sizeof(glm::vec2) * 3>;
+using RealTextureInformation = std::array<u8, sizeof(u32) + sizeof(glm::vec2) * 3>;
 
-static TextureShape decodeTextureShape(const unsigned char* data, unsigned length) {
+static TextureShape decodeTextureShape(const u8* data, u32 length) {
     TextureShape shape{};
-    if (length >= sizeof(std::uint32_t)) {
-        std::uint32_t version = ntoh(*reinterpret_cast<const std::uint32_t*>(data));
-        length -= sizeof(std::uint32_t);
+    if (length >= sizeof(u32)) {
+        u32 version = ntoh(*reinterpret_cast<const u32*>(data));
+        length -= sizeof(u32);
         switch (version) {
         case 0:
             if (length == sizeof(glm::vec2) * 3) {
-                int i = 0;
-                const float* fData =
-                    reinterpret_cast<const float*>(&data[sizeof(version)]);
+                i32 i = 0;
+                const f32* fData =
+                    reinterpret_cast<const f32*>(&data[sizeof(version)]);
                 shape.subimageDims.x          = ntoh(fData[i++]);
                 shape.subimageDims.y          = ntoh(fData[i++]);
                 shape.pivot.x                 = ntoh(fData[i++]);
@@ -44,15 +44,15 @@ static TextureShape decodeTextureShape(const unsigned char* data, unsigned lengt
 
 static RealTextureInformation encodeTextureShape(const TextureShape& shape) {
     RealTextureInformation rti{};
-    *reinterpret_cast<std::uint32_t*>(rti.data()) = hton<std::uint32_t>(0);
-    float* v = reinterpret_cast<float*>(&rti[4]);
-    int i    = 0;
-    v[i++]   = hton(shape.subimageDims.x);
-    v[i++]   = hton(shape.subimageDims.y);
-    v[i++]   = hton(shape.pivot.x);
-    v[i++]   = hton(shape.pivot.y);
-    v[i++]   = hton(shape.subimagesSpritesCount.x);
-    v[i++]   = hton(shape.subimagesSpritesCount.y);
+    *reinterpret_cast<u32*>(rti.data()) = hton<u32>(0);
+    f32* v                              = reinterpret_cast<f32*>(&rti[4]);
+    i32 i                               = 0;
+    v[i++]                              = hton(shape.subimageDims.x);
+    v[i++]                              = hton(shape.subimageDims.y);
+    v[i++]                              = hton(shape.pivot.x);
+    v[i++]                              = hton(shape.pivot.y);
+    v[i++]                              = hton(shape.subimagesSpritesCount.x);
+    v[i++]                              = hton(shape.subimagesSpritesCount.y);
     return rti;
 }
 
@@ -60,34 +60,34 @@ PNGLoader::PNGData PNGLoader::load(const std::string& filePathPNG) {
     // Prepare variables
     lodepng::State state{};
     state.decoder.remember_unknown_chunks = 1;
-    std::vector<unsigned char> encoded;
+    std::vector<u8> encoded;
 
     // Decode PNG
-    if (unsigned int code = lodepng::load_file(encoded, filePathPNG)) {
+    if (u32 code = lodepng::load_file(encoded, filePathPNG)) {
         throw Exception{filePathPNG + ": " + lodepng_error_text(code)};
     }
 
     return load(encoded); // Could not load RTI but that is still ok
 }
 
-PNGLoader::PNGData PNGLoader::load(const std::vector<unsigned char>& encoded) {
+PNGLoader::PNGData PNGLoader::load(const std::vector<u8>& encoded) {
     // Prepare variables
     lodepng::State state{};
     state.decoder.remember_unknown_chunks = 1;
     PNGData decoded{};
 
     // Decode PNG
-    if (unsigned int code = lodepng::decode(
+    if (u32 code = lodepng::decode(
             decoded.texels, decoded.dims.x, decoded.dims.y, state, encoded
         )) {
         throw Exception{lodepng_error_text(code)};
     }
 
     // Load parameters
-    constexpr static std::size_t k_maxUnknownChunks =
+    constexpr static usize k_maxUnknownChunks =
         sizeof(LodePNGInfo::unknown_chunks_size) /
         sizeof(LodePNGInfo::unknown_chunks_size[0]);
-    for (std::size_t i = 0; i < k_maxUnknownChunks; i++) {
+    for (usize i = 0; i < k_maxUnknownChunks; i++) {
         const auto& unknownData = state.info_png.unknown_chunks_data[i];
         const auto& unknownDataEnd =
             &unknownData[state.info_png.unknown_chunks_size[i]];
@@ -110,12 +110,12 @@ PNGLoader::PNGData PNGLoader::load(const std::vector<unsigned char>& encoded) {
 void PNGLoader::save(const std::string& filePathPNG, const PNGData& data) {
     // Create RTI chunk
     lodepng::State state{};
-    unsigned int code{};
+    u32 code{};
     auto rti = encodeTextureShape(data.shape);
     if ((code = lodepng_chunk_create(
              &state.info_png.unknown_chunks_data[0],
              &state.info_png.unknown_chunks_size[0],
-             static_cast<unsigned int>(rti.size()), "reAl", rti.data()
+             static_cast<u32>(rti.size()), "reAl", rti.data()
          ))) {
         // Chunk creation failed
         throw Exception{filePathPNG + ": " + lodepng_error_text(code)};
@@ -124,7 +124,7 @@ void PNGLoader::save(const std::string& filePathPNG, const PNGData& data) {
     // Encode and save PNG
     state.info_png.color.colortype = LCT_RGBA;
     state.encoder.auto_convert     = 0;
-    std::vector<unsigned char> png;
+    std::vector<u8> png;
     if ((code = lodepng::encode(png, data.texels, data.dims.x, data.dims.y, state)) ||
         (code = lodepng::save_file(png, filePathPNG))) {
         // Encoding or saving failed

@@ -3,7 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:program.Synchronizer;
-import std;
+import realengine.utility;
 
 export namespace re {
 
@@ -19,7 +19,7 @@ public:
     using TimePoint = std::chrono::steady_clock::time_point; ///< Time point type alias
     using Duration = std::chrono::steady_clock::duration; ///< Time duration type alias
 
-    constexpr static unsigned int k_doNotLimitFramesPerSecond = 0u;
+    constexpr static u32 k_doNotLimitFramesPerSecond = 0u;
 
     /**
      * @brief Constructs new synchronizer.
@@ -32,10 +32,7 @@ public:
      * @param beginResumed          If true, steps will be resumed from the
      * beginning.
      */
-    Synchronizer(
-        unsigned int stepsPerSecond, unsigned int framesPerSecondLimit,
-        bool beginResumed = false
-    );
+    Synchronizer(u32 stepsPerSecond, u32 framesPerSecondLimit, bool beginResumed = false);
 
     /**
      * @brief Sets desired number of steps to happen per second.
@@ -43,7 +40,7 @@ public:
      * @param stepsPerSecond Desired number of steps to happen per second. Zero
      * is not a valid value - use pauseSteps() to stop steps.
      */
-    void setStepsPerSecond(unsigned int stepsPerSecond);
+    void setStepsPerSecond(u32 stepsPerSecond);
 
     /**
      * @brief Sets new limit for frames to be drawn per second.
@@ -51,7 +48,7 @@ public:
      * @param framesPerSecondLimit  Maximum number of frames to be drawn per
      * second, or use k_doNotLimitFramesPerSecond to not limit this
      */
-    void setFramesPerSecondLimit(unsigned int framesPerSecondLimit);
+    void setFramesPerSecondLimit(u32 framesPerSecondLimit);
 
     /**
      * @brief Temporarily pauses steps.
@@ -79,7 +76,7 @@ public:
      * happens close to the next step, linearly.
      * @return Interpolation factor of the next frame.
      */
-    double drawInterpolationFactor() const;
+    f64 drawInterpolationFactor() const;
 
     /**
      * @brief Gets number of frames drawn last second (aka FPS).
@@ -87,7 +84,7 @@ public:
      * This is the most basic metric for any real-time application.
      * @return Current frames per second
      */
-    unsigned int framesPerSecond() const;
+    u32 framesPerSecond() const;
 
     /**
      * @brief Gets maximum frame time in the last second
@@ -121,7 +118,7 @@ private:
     void resetSynchronization();
 
     /// Number of frames drawn since last resume, used when limiting frames per second
-    unsigned int m_currFrameIndex = 0;
+    u32 m_currFrameIndex = 0;
     /// Time point of the last resume - the center synchronization point
     TimePoint m_startTime;
     /// Time point of the last frame start - used to determine its period
@@ -135,10 +132,10 @@ private:
     /// Accumulator of time for next step
     Duration m_stepTimeAccumulator{Duration::zero()};
 
-    unsigned int m_framesPerSecond           = 0; ///< Count drawn last second
-    unsigned int m_framesPerSecondThisSecond = 0; ///< Count drawn this second
+    u32 m_framesPerSecond           = 0;       ///< Count drawn last second
+    u32 m_framesPerSecondThisSecond = 0;       ///< Count drawn this second
 
-    Duration m_maxFrameTime{Duration::zero()};    ///< Max last second
+    Duration m_maxFrameTime{Duration::zero()}; ///< Max last second
     Duration m_maxFrameTimeThisSecond{Duration::zero()}; ///< Max this second
 
     bool m_stepsPaused = false; ///< True if steps are paused

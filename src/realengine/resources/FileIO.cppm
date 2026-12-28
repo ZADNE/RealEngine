@@ -3,7 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:resources.FileIO;
-import std;
+import realengine.utility;
 
 export namespace re {
 
@@ -11,8 +11,8 @@ export namespace re {
  * @brief Reads a binary file into a buffer
  * @throws When file cannot be read.
  */
-std::vector<unsigned char> readBinaryFile(const std::filesystem::path& path);
-void readBinaryFile(const std::filesystem::path& path, std::vector<unsigned char>& out);
+std::vector<u8> readBinaryFile(const std::filesystem::path& path);
+void readBinaryFile(const std::filesystem::path& path, std::vector<u8>& out);
 
 /**
  * @brief Reads a text file into a string

@@ -42,12 +42,12 @@ public:
     /**
      * @copydoc MainProgram::scheduleExit
      */
-    void scheduleExit(int exitcode = 0);
+    void scheduleExit(i32 exitcode = 0);
 
     /**
      * @copydoc MainProgram::scheduleRoomTransition
      */
-    void scheduleRoomTransition(std::size_t name, const RoomTransitionArguments& args);
+    void scheduleRoomTransition(usize name, const RoomTransitionArguments& args);
 
     /**
      * @copydoc MainProgram::setRelativeCursorMode
@@ -61,17 +61,17 @@ public:
     /**
      * @copydoc InputManager::isDown
      */
-    int isKeyDown(Key key) const;
+    i32 isKeyDown(Key key) const;
 
     /**
      * @copydoc InputManager::wasPressed
      */
-    int wasKeyPressed(Key key) const;
+    i32 wasKeyPressed(Key key) const;
 
     /**
      * @copydoc InputManager::wasReleased
      */
-    int wasKeyReleased(Key key) const;
+    i32 wasKeyReleased(Key key) const;
 
     /**
      * @copydoc InputManager::cursorAbs
@@ -100,7 +100,7 @@ public:
     /**
      * @copydoc Synchronizer::framesPerSecond
      */
-    unsigned int framesPerSecond() const;
+    u32 framesPerSecond() const;
 
     /**
      * @copydoc Synchronizer::maxFrameTime

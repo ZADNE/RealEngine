@@ -3,19 +3,19 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:graphics.synchronization.DoubleBuffered;
-import std;
+import realengine.utility;
 
 export namespace re {
 
 /**
  * @brief RealEngine supports at most double buffering (triple is not supported)
  */
-constexpr int k_maxFramesInFlight = 2;
+constexpr i32 k_maxFramesInFlight = 2;
 
 template<typename T>
 concept DoubleBufferingState = requires(T) {
-    { T::writeIndex() } -> std::convertible_to<int>;
-    { T::readIndex() } -> std::convertible_to<int>;
+    { T::writeIndex() } -> std::convertible_to<i32>;
+    { T::readIndex() } -> std::convertible_to<i32>;
 };
 
 /**
@@ -67,7 +67,7 @@ public:
         }
     }
 
-    T& operator[](int i) { return m_ts[i]; }
+    T& operator[](i32 i) { return m_ts[i]; }
 
 private:
     std::array<T, 2> m_ts;
@@ -76,34 +76,34 @@ private:
 class FrameDoubleBufferingState {
 public:
     // Updated internally by RealEngine
-    static void setTotalIndex(int totalIndex) {
+    static void setTotalIndex(i32 totalIndex) {
         s_writeIndex = totalIndex % 2;
         s_readIndex  = (totalIndex + 1) % 2;
     }
 
-    static int writeIndex() { return s_writeIndex; }
-    static int readIndex() { return s_readIndex; }
+    static i32 writeIndex() { return s_writeIndex; }
+    static i32 readIndex() { return s_readIndex; }
 
 private:
-    static inline int s_writeIndex = 0;
-    static inline int s_readIndex  = 1;
+    static inline i32 s_writeIndex = 0;
+    static inline i32 s_readIndex  = 1;
 };
 static_assert(DoubleBufferingState<FrameDoubleBufferingState>);
 
 class StepDoubleBufferingState {
 public:
     // Updated internally by RealEngine
-    static void setTotalIndex(int totalIndex) {
+    static void setTotalIndex(i32 totalIndex) {
         s_writeIndex = totalIndex % 2;
         s_readIndex  = (totalIndex + 1) % 2;
     }
 
-    static int writeIndex() { return s_writeIndex; }
-    static int readIndex() { return s_readIndex; }
+    static i32 writeIndex() { return s_writeIndex; }
+    static i32 readIndex() { return s_readIndex; }
 
 private:
-    static inline int s_writeIndex = 0;
-    static inline int s_readIndex  = 1;
+    static inline i32 s_writeIndex = 0;
+    static inline i32 s_readIndex  = 1;
 };
 static_assert(DoubleBufferingState<StepDoubleBufferingState>);
 

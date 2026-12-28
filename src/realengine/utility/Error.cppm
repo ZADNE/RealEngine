@@ -4,6 +4,7 @@
  */
 export module realengine.utility:Error;
 import std;
+import :BasicTypes;
 
 export namespace re {
 
@@ -13,7 +14,7 @@ export namespace re {
  * @param exitCode Program's exit code
  * @note This function never returns.
  */
-[[noreturn]] void fatalError(std::string_view error, int exitCode = 1);
+[[noreturn]] void fatalError(std::string_view error, i32 exitCode = 1);
 
 /**
  * @brief Logs an error

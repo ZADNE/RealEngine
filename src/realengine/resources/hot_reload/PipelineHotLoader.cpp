@@ -181,7 +181,7 @@ void PipelineHotLoader::moveRegisteredPipeline(
     }
 }
 
-void PipelineHotLoader::setPipelineIdentifier(vk::Pipeline pipeline, int identifier) {
+void PipelineHotLoader::setPipelineIdentifier(vk::Pipeline pipeline, i32 identifier) {
     if (!m_impl)
         return;
     auto it = m_impl->findInRegister(pipeline);
@@ -190,14 +190,14 @@ void PipelineHotLoader::setPipelineIdentifier(vk::Pipeline pipeline, int identif
     }
 }
 
-std::size_t PipelineHotLoader::reloadChangedPipelines(
-    const std::function<void(vk::Pipeline, int)>& reloadedCallback
+usize PipelineHotLoader::reloadChangedPipelines(
+    const std::function<void(vk::Pipeline, i32)>& reloadedCallback
 ) {
     if (!m_impl)
         return 0;
     auto& binPaths = m_impl->pathsToReload.read();
     std::set<PipelineReloadInfo*> pipelinesToRecompile;
-    std::vector<unsigned char> loadedFile;
+    std::vector<u8> loadedFile;
     for (auto& [binPath, reloaded] : binPaths) { // For each modified source
         if (reloaded) {
             continue;
@@ -205,8 +205,7 @@ std::size_t PipelineHotLoader::reloadChangedPipelines(
         try {
             // Load the SPIRV
             loadedFile = readBinaryFile(m_impl->binaryDir + '/' + binPath);
-            if (loadedFile.size() == 0 ||
-                (loadedFile.size() % sizeof(std::uint32_t)) != 0) {
+            if (loadedFile.size() == 0 || (loadedFile.size() % sizeof(u32)) != 0) {
                 continue;
             }
 
@@ -223,7 +222,7 @@ std::size_t PipelineHotLoader::reloadChangedPipelines(
                     if (sourcePath && sourcePath == path) {
                         // Matching path - replace SPIRV
                         source.vk13.assign(
-                            reinterpret_cast<const std::uint32_t*>(loadedFile.data()),
+                            reinterpret_cast<const u32*>(loadedFile.data()),
                             loadedFile.size() / 4
                         );
                         pipelinesToRecompile.emplace(&info);
@@ -287,7 +286,7 @@ bool PipelineHotLoader::PipelineReloadInfo::recreatePipelineFromSources(
 }
 
 std::span<ShaderSource> PipelineHotLoader::PipelineReloadInfo::sources() {
-    std::size_t count = 0;
+    usize count = 0;
     switch (m_type) {
     case PipelineType::Graphics:
         count = PipelineGraphicsSources::k_numStages;

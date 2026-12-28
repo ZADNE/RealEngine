@@ -21,11 +21,11 @@ struct SpriteBatchCreateInfo {
     /**
      * @brief Maximum number of sprites that can be in the batch
      */
-    unsigned int maxSprites = 0u;
+    u32 maxSprites = 0u;
     /**
      * @brief Maximum number of unique textures that the sprites
      */
-    unsigned int maxTextures = 0u;
+    u32 maxTextures = 0u;
 };
 
 /**
@@ -85,22 +85,22 @@ private:
     struct alignas(16) Sprite {
         glm::vec4 pos;
         glm::vec4 uvs;
-        glm::uint tex;
+        u32 tex;
         Color col;
     };
     BufferMapped<Sprite> m_spritesBuf;
     std::vector<const Texture*> m_texToIndex;
-    unsigned int m_maxSprites;
-    unsigned int m_maxTextures;
-    unsigned int m_nextSpriteIndex       = 0;
-    unsigned int m_batchFirstSpriteIndex = 0;
-    unsigned int m_textureIndexOffset    = 0;
+    u32 m_maxSprites;
+    u32 m_maxTextures;
+    u32 m_nextSpriteIndex       = 0;
+    u32 m_batchFirstSpriteIndex = 0;
+    u32 m_textureIndexOffset    = 0;
 
-    unsigned int nextSpriteIndex();
-    unsigned int texToIndex(const Texture& tex);
+    u32 nextSpriteIndex();
+    u32 texToIndex(const Texture& tex);
 
     PipelineLayout m_pipelineLayout;
-    static PipelineLayout createPipelineLayout(unsigned int maxTextures);
+    static PipelineLayout createPipelineLayout(u32 maxTextures);
     Pipeline m_pipeline;
     static Pipeline createPipeline(
         const PipelineLayout& pipelineLayout, const SpriteBatchCreateInfo& createInfo

@@ -20,20 +20,20 @@ public:
      * @return For how many steps straight it has been down (0 = is not
      * currently down)
      */
-    int isDown(Key key) const;
+    i32 isDown(Key key) const;
 
     /**
      * @brief Checks whther the key has just been pressed (= right before this step)
      * @return  How many times it has been pressed before this step (by how many
      * steps the mouse wheel was rotated) Usually returns 0 or 1.
      */
-    int wasPressed(Key key) const;
+    i32 wasPressed(Key key) const;
 
     /**
      * @brief Checks whther the key has just been released (= right before this step)
      * @return 1 if the key has just been released, 0 otherwise
      */
-    int wasReleased(Key key) const;
+    i32 wasReleased(Key key) const;
 
     /**
      * @brief Gets absolute position of the cursor.
@@ -49,20 +49,20 @@ public:
 
     void step();
     void setCursor(glm::vec2 abs, glm::vec2 rel);
-    void press(Key key, int times = 1);
+    void press(Key key, i32 times = 1);
     void release(Key key);
 
 #pragma endregion
 
 private:
 
-    int wasDown(Key key) const;
+    i32 wasDown(Key key) const;
 
     /**
      * @brief Key (= index) => the number of steps that it has been pressed
      * continuously
      */
-    using StateMap = std::array<int, static_cast<std::size_t>(Key::NumberOfKeys)>;
+    using StateMap = std::array<i32, static_cast<usize>(Key::NumberOfKeys)>;
     mutable StateMap m_stateMap{};
     mutable StateMap m_stateMapPrev{};
 

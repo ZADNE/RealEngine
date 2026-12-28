@@ -3,8 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:graphics.output_control.RenderPassSubpass;
-import vulkan;
-import std;
+import realengine.utility;
 
 export namespace re {
 
@@ -14,7 +13,7 @@ export namespace re {
  */
 struct RenderPassSubpass {
     vk::RenderPass renderPass{};
-    std::uint32_t subpassIndex{};
+    u32 subpassIndex{};
 };
 
 } // namespace re

@@ -26,7 +26,7 @@ void MainProgram::initialize(const MainProgramInitInfo& initInfo) {
     instance(initInfo);
 }
 
-int MainProgram::run(std::size_t roomName, const RoomTransitionArguments& args) {
+i32 MainProgram::run(usize roomName, const RoomTransitionArguments& args) {
     try {
         return instance({}).doRun(roomName, args);
     } catch (const Exception& e) {
@@ -40,7 +40,7 @@ int MainProgram::run(std::size_t roomName, const RoomTransitionArguments& args) 
     } catch (...) { fatalError("Unknown exception!"); }
 }
 
-void MainProgram::scheduleExit(int exitcode /* = 0*/) {
+void MainProgram::scheduleExit(i32 exitcode /* = 0*/) {
     m_programShouldRun = false;
     m_programExitCode  = exitcode;
 }
@@ -53,7 +53,7 @@ void MainProgram::pollEventsInMainThread(bool poll) {
 
 std::vector<DisplayInfo> MainProgram::searchDisplays() const {
     std::vector<DisplayInfo> infos;
-    int numberOfDisplays{};
+    i32 numberOfDisplays{};
     SDL_DisplayID* displays = SDL_GetDisplays(&numberOfDisplays);
     infos.reserve(numberOfDisplays);
     std::span<const SDL_DisplayID> displayIDs{displays, displays + numberOfDisplays};
@@ -98,7 +98,7 @@ void MainProgram::adoptRoomDisplaySettings(const RoomDisplaySettings& s) {
     m_synchronizer.setFramesPerSecondLimit(s.framesPerSecondLimit);
 }
 
-int MainProgram::doRun(std::size_t roomName, const RoomTransitionArguments& args) {
+i32 MainProgram::doRun(usize roomName, const RoomTransitionArguments& args) {
     scheduleRoomTransition(roomName, args);
     doRoomTransitionIfScheduled();
     if (!m_roomManager.currentRoom()) {
@@ -159,7 +159,7 @@ void MainProgram::step() {
     m_roomManager.currentRoom()->step();
 }
 
-void MainProgram::render(const CommandBuffer& cb, double interpolationFactor) {
+void MainProgram::render(const CommandBuffer& cb, f64 interpolationFactor) {
     m_roomManager.currentRoom()->render(cb, interpolationFactor);
 }
 
@@ -197,11 +197,11 @@ void MainProgram::processEvent(SDL_Event* evnt) {
     case SDL_EVENT_MOUSE_WHEEL:
         m_inputManager.press(
             (evnt->wheel.y > 0.0f) ? Key::UMW : Key::DMW,
-            glm::abs(static_cast<int>(evnt->wheel.y))
+            glm::abs(static_cast<i32>(evnt->wheel.y))
         );
         m_inputManager.press(
             (evnt->wheel.x > 0.0f) ? Key::RMW : Key::LMW,
-            glm::abs(static_cast<int>(evnt->wheel.x))
+            glm::abs(static_cast<i32>(evnt->wheel.x))
         );
         break;
     case SDL_EVENT_QUIT: scheduleExit(); break;
@@ -210,7 +210,7 @@ void MainProgram::processEvent(SDL_Event* evnt) {
 
 void MainProgram::performHotReload() {
 #if RE_BUILDING_FOR_DEBUG
-    auto callback = [this](vk::Pipeline pipeline, int identifier) {
+    auto callback = [this](vk::Pipeline pipeline, i32 identifier) {
         m_roomManager.notifyRooms<&Room::pipelineReloadedCallback>(pipeline, identifier);
     };
     if (m_pipelineHotLoader.reloadChangedPipelines(callback) > 0) {
@@ -247,7 +247,7 @@ void MainProgram::doRoomTransitionIfScheduled() {
 }
 
 void MainProgram::scheduleRoomTransition(
-    std::size_t name, const RoomTransitionArguments& args
+    usize name, const RoomTransitionArguments& args
 ) {
     m_nextRoomName       = name;
     m_roomTransitionArgs = args;

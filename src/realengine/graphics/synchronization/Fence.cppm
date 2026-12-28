@@ -29,12 +29,12 @@ public:
 
     ~Fence();
 
-    static constexpr auto k_maxTimeout = std::numeric_limits<std::uint64_t>::max();
+    static constexpr auto k_maxTimeout = std::numeric_limits<u64>::max();
 
     /**
      * @brief Blocks the calling thread until the fence becomes signaled
      */
-    vk::Result wait(std::uint64_t timeout = k_maxTimeout);
+    vk::Result wait(u64 timeout = k_maxTimeout);
 
     /**
      * @brief Sets the fence unsignaled

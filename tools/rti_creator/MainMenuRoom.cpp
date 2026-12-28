@@ -67,7 +67,7 @@ void MainMenuRoom::step() {
     }
 }
 
-void MainMenuRoom::render(const re::CommandBuffer& cmdBuf, double interpolationFactor) {
+void MainMenuRoom::render(const re::CommandBuffer& cmdBuf, f64 interpolationFactor) {
     vk::ClearValue clearVal = vk::ClearColorValue{
         m_backgroundColor.r, m_backgroundColor.g, m_backgroundColor.b, 1.0f
     };

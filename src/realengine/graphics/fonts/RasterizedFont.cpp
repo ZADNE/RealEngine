@@ -21,7 +21,7 @@ using SDL_SurfaceRAII  = UniqueCPtr<SDL_Surface, SDL_DestroySurface>;
 RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     SDL_IOStreamRAII ioStream{SDL_IOFromConstMem(
         createInfo.ttfBytes.data(),
-        static_cast<int>(createInfo.ttfBytes.size_bytes())
+        static_cast<i32>(createInfo.ttfBytes.size_bytes())
     )};
     SDLProperties fontProps{};
     fontProps.setProperty(TTF_PROP_FONT_CREATE_IOSTREAM_POINTER, ioStream.get());
@@ -31,9 +31,9 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     TTF_FontRAII font{TTF_OpenFontWithProperties(fontProps)};
 
     // Count the expected number of characters
-    int glyphCount = std::accumulate(
+    i32 glyphCount = std::accumulate(
         createInfo.ranges.begin(), createInfo.ranges.end(), 0,
-        [](int c, UnicodeRange r) { return c + (r.lastChar - r.firstChar + 1); }
+        [](i32 c, UnicodeRange r) { return c + (r.lastChar - r.firstChar + 1); }
     );
 
     // Reserve space
@@ -44,54 +44,52 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
 
     // Measure and render all glyphs
     constexpr SDL_Color k_fgCol{.r = 255, .g = 255, .b = 255, .a = 255};
-    int totalWidth = 0;
-    [[maybe_unused]] int dontCare{};
+    i32 totalWidth = 0;
+    [[maybe_unused]] i32 dontCare{};
     for (const UnicodeRange& r : createInfo.ranges) {
         assert(r.firstChar <= r.lastChar);
-        for (char32_t c = r.firstChar; c <= r.lastChar; ++c) {
+        for (char32 c = r.firstChar; c <= r.lastChar; ++c) {
             const SDL_SurfaceRAII& surf =
                 surfs.emplace_back(TTF_RenderGlyph_Blended(font.get(), c, k_fgCol));
             if (surf) { // If there is a glyph for the character
                 totalWidth += surf->w;
-                int advance{};
+                i32 advance{};
                 TTF_GetGlyphMetrics(
                     font.get(), c, &dontCare, &dontCare, &dontCare, &dontCare, &advance
                 );
                 m_glyphs.emplace_back(
                     glm::vec4{}, glm::vec2{surf->w, surf->h},
-                    static_cast<float>(advance)
+                    static_cast<f32>(advance)
                 );
             } else {
                 m_glyphs.emplace_back();
             }
         }
-        m_offsets.emplace_back(r.lastChar, static_cast<int>(m_glyphs.size()) - 1);
+        m_offsets.emplace_back(r.lastChar, static_cast<i32>(m_glyphs.size()) - 1);
     }
-    int height   = TTF_GetFontHeight(font.get());
-    m_ascentPx   = static_cast<float>(TTF_GetFontAscent(font.get()));
-    m_lineSkipPx = static_cast<float>(TTF_GetFontLineSkip(font.get()));
+    i32 height   = TTF_GetFontHeight(font.get());
+    m_ascentPx   = static_cast<f32>(TTF_GetFontAscent(font.get()));
+    m_lineSkipPx = static_cast<f32>(TTF_GetFontLineSkip(font.get()));
 
     // Calculate size of the texture and prepare stage
-    const std::uint32_t minArea = totalWidth * height;
-    const std::uint32_t squareRoot =
-        static_cast<std::uint32_t>(std::sqrt(static_cast<float>(minArea)));
-    const std::uint32_t texWidth = std::bit_ceil(squareRoot);
-    const std::uint32_t texHeight =
-        roundToMultiple(ceilDiv(minArea, texWidth) + height, height);
-    const std::uint32_t area = texWidth * texHeight;
-    std::vector<unsigned char> stage;
+    const u32 minArea = totalWidth * height;
+    const u32 squareRoot = static_cast<u32>(std::sqrt(static_cast<f32>(minArea)));
+    const u32 texWidth = std::bit_ceil(squareRoot);
+    const u32 texHeight = roundToMultiple(ceilDiv(minArea, texWidth) + height, height);
+    const u32 area = texWidth * texHeight;
+    std::vector<u8> stage;
     stage.resize(area);
 
     // Lambda for copying from SDL surface to stage buffer
     auto copyGlyph = [stage = stage.data(),
                       &texWidth](const SDL_Surface* surf, glm::ivec2 botLeft) {
-        const int rowCopyBytes = surf->w;
-        const int pitchBytes   = surf->pitch;
-        const auto pixels      = reinterpret_cast<unsigned char*>(surf->pixels);
-        for (int yGlyph = 0; yGlyph < surf->h; yGlyph++) {
-            int y = yGlyph + botLeft.y;
-            for (int xGlyph = 0; xGlyph < surf->w; xGlyph++) {
-                int x = xGlyph + botLeft.x;
+        const i32 rowCopyBytes = surf->w;
+        const i32 pitchBytes   = surf->pitch;
+        const auto pixels      = reinterpret_cast<u8*>(surf->pixels);
+        for (i32 yGlyph = 0; yGlyph < surf->h; yGlyph++) {
+            i32 y = yGlyph + botLeft.y;
+            for (i32 xGlyph = 0; xGlyph < surf->w; xGlyph++) {
+                i32 x = xGlyph + botLeft.x;
                 // Extract alpha channel only
                 stage[x + y * texWidth] =
                     pixels[(xGlyph * 4 + yGlyph * pitchBytes) + 3];
@@ -102,7 +100,7 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     // Copy glyphs to the texture
     glm::vec2 texSizeInv = 1.0f / glm::vec2{texWidth, texHeight};
     glm::ivec2 botLeft   = glm::ivec2{0, 0};
-    for (int i = 0; i < glyphCount; i++) {
+    for (i32 i = 0; i < glyphCount; i++) {
         if (const SDL_Surface* surf = surfs[i].get()) {
             auto& glyph = m_glyphs[i];
             if (botLeft.x + surf->w >= texWidth) {           // If would not fit
@@ -151,10 +149,10 @@ void RasterizedFont::add(
     case HorAlign::Center:
     case HorAlign::Right:
         anchorPx.y += m_ascentPx;
-        float factor = static_cast<float>(horAlign) * 0.5f;
-        auto align   = [this, &anchorPx, factor](std::u8string_view str) {
+        f32 factor = static_cast<f32>(horAlign) * 0.5f;
+        auto align = [this, &anchorPx, factor](std::u8string_view str) {
             anchorPx.y -= m_lineSkipPx;
-            float lineWidth = measureLineWidth(str);
+            f32 lineWidth = measureLineWidth(str);
             return glm::vec2{anchorPx.x - factor * lineWidth, anchorPx.y};
         };
         addGeneric(batch, str, align, col);
@@ -162,7 +160,7 @@ void RasterizedFont::add(
     }
 }
 
-int RasterizedFont::codeToIndex(char32_t c) const {
+i32 RasterizedFont::codeToIndex(char32 c) const {
     for (const GlyphOffset& offset : m_offsets) {
         if (offset.lastChar >= c) {
             return offset.baseOffset - (offset.lastChar - c); // NOLINT(*-conversions)
@@ -172,12 +170,12 @@ int RasterizedFont::codeToIndex(char32_t c) const {
     return 0;
 }
 
-float RasterizedFont::measureLineWidth(std::u8string_view str) const {
-    auto nonEndingChar = [](char32_t c) { return (c != U'\0' && c != U'\n'); };
-    float widthPx      = 0.0f;
-    char32_t prevC     = readCode(str);
+f32 RasterizedFont::measureLineWidth(std::u8string_view str) const {
+    auto nonEndingChar = [](char32 c) { return (c != U'\0' && c != U'\n'); };
+    f32 widthPx        = 0.0f;
+    char32 prevC       = readCode(str);
     if (nonEndingChar(prevC)) { // If not 0 char line
-        char32_t c{};
+        char32 c{};
         while (nonEndingChar(c = readCode(str))) {
             widthPx += m_glyphs[codeToIndex(prevC)].advancePx;
             prevC = c;
@@ -193,7 +191,7 @@ void RasterizedFont::addGeneric(
 ) const {
     glm::vec2 cursorPx = align(str);
     while (!str.empty()) {
-        char32_t c = readCode(str);
+        char32 c = readCode(str);
         switch (c) {
         case U'\n':         cursorPx = align(str); break;
         case k_invalidCode: break;

@@ -12,25 +12,25 @@ namespace re {
 
 namespace {
 
-constexpr int cast(Key key) {
+constexpr i32 cast(Key key) {
     return static_cast<std::underlying_type_t<Key>>(key);
 }
 
 } // namespace
 
-int InputManager::isDown(Key key) const {
+i32 InputManager::isDown(Key key) const {
     return m_stateMap[cast(key)];
 }
 
-int InputManager::wasDown(Key key) const {
+i32 InputManager::wasDown(Key key) const {
     return m_stateMapPrev[cast(key)];
 }
 
-int InputManager::wasPressed(Key key) const {
+i32 InputManager::wasPressed(Key key) const {
     return (isDown(key) > wasDown(key)) ? m_stateMap[cast(key)] : 0;
 }
 
-int InputManager::wasReleased(Key key) const {
+i32 InputManager::wasReleased(Key key) const {
     return (wasDown(key) > isDown(key)) ? m_stateMapPrev[cast(key)] : 0;
 }
 
@@ -49,9 +49,9 @@ void InputManager::step() {
     release(Key::LMW);
     release(Key::RMW);
 
-    int longestHeld = 0;
-    for (int i = 0; i < cast(Key::FirstSpecialKey); ++i) {
-        int& state        = m_stateMap[i];
+    i32 longestHeld = 0;
+    for (i32 i = 0; i < cast(Key::FirstSpecialKey); ++i) {
+        i32& state        = m_stateMap[i];
         m_stateMapPrev[i] = (state > 0) ? ++state : state;
         longestHeld       = std::max(longestHeld, state);
     }
@@ -67,7 +67,7 @@ void InputManager::setCursor(glm::vec2 abs, glm::vec2 rel) {
     m_cursorRel = rel;
 }
 
-void InputManager::press(Key key, int times /* = 1*/) {
+void InputManager::press(Key key, i32 times /* = 1*/) {
     assert(!isSpecialKey(key) || key == Key::UnknownKey);
     m_stateMap[cast(key)] += times;
 }

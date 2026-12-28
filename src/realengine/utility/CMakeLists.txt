@@ -1,5 +1,6 @@
 re_target_sources(RealEngine_utility
     PUBLIC
+        BasicTypes.cppm             
         BuildType.cppm              
         CompTimeString.cppm         
         DebugString.cppm            

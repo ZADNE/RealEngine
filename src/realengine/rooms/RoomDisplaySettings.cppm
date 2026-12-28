@@ -58,8 +58,8 @@ constexpr RenderPassCreateInfo k_createInfo{
 
 } // namespace default_renderpass
 
-constexpr unsigned int k_defaultStepsPerSecond       = 50;
-constexpr unsigned int k_defaultFramesPerSecondLimit = 100;
+constexpr u32 k_defaultStepsPerSecond       = 50;
+constexpr u32 k_defaultFramesPerSecondLimit = 100;
 
 /**
  * @brief Specifies parameters that determine how the room is drawn
@@ -68,24 +68,23 @@ struct RoomDisplaySettings {
     /**
      * @brief The number of steps per second that this romm runs at
      */
-    unsigned int stepsPerSecond = k_defaultStepsPerSecond;
+    u32 stepsPerSecond = k_defaultStepsPerSecond;
     /**
      * @brief The limit of frames per second that this room will be rendered in
      */
-    unsigned int framesPerSecondLimit = k_defaultFramesPerSecondLimit;
+    u32 framesPerSecondLimit = k_defaultFramesPerSecondLimit;
     /**
      * @brief Is the create info used to construct the main renderpass of the room
      */
     const RenderPassCreateInfo* mainRenderPass = &default_renderpass::k_createInfo;
 
-    constexpr static std::uint32_t k_notUsingImGui =
-        std::numeric_limits<std::uint32_t>::max();
+    constexpr static u32 k_notUsingImGui = std::numeric_limits<u32>::max();
     /**
      * @brief Index of the subpass within main RenderPass which ImGui will be
      * rendered in or k_notUsingImGui to denote that ImGui will not be used
      * within this room
      */
-    std::uint32_t imGuiSubpassIndex = k_notUsingImGui;
+    u32 imGuiSubpassIndex = k_notUsingImGui;
 };
 
 } // namespace re

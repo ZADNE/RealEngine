@@ -5,6 +5,7 @@
 export module realengine.utility:PNGLoader;
 import std;
 import :TextureShape;
+import :BasicTypes;
 
 export namespace re {
 
@@ -17,7 +18,7 @@ public:
      * @brief Is POD structure of data that can be stored in a PNG file
      */
     struct PNGData {
-        std::vector<unsigned char> texels;
+        std::vector<u8> texels;
         glm::uvec2 dims;
         TextureShape shape;
     };
@@ -33,7 +34,7 @@ public:
      * @brief   Loads texels and parameters from encoded PNG in buffer
      * @throws  Throws the buffer cannot be decoded
      */
-    static PNGData load(const std::vector<unsigned char>& encoded);
+    static PNGData load(const std::vector<u8>& encoded);
 
     /**
      * @brief   Saves texels and parameters to PNG file

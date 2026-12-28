@@ -18,7 +18,7 @@ namespace {
 bool areExtensionsSupported(vk::PhysicalDevice physicalDevice) {
     std::bitset<k_deviceExtensions.size()> supported{};
     for (const auto& ext : physicalDevice.enumerateDeviceExtensionProperties()) {
-        for (std::size_t i = 0; i < k_deviceExtensions.size(); ++i) {
+        for (usize i = 0; i < k_deviceExtensions.size(); ++i) {
             if (std::strcmp(ext.extensionName.data(), k_deviceExtensions[i]) == 0) {
                 supported[i] = true;
             }
@@ -40,7 +40,7 @@ bool isSwapchainSupported(vk::PhysicalDevice physicalDevice, vk::SurfaceKHR surf
 
 bool findQueueFamilyIndices(
     const vk::PhysicalDevice& physicalDevice, vk::SurfaceKHR surface,
-    std::uint32_t& graphicsCompQueueFamIndex, std::uint32_t& presentationQueueFamIndex
+    u32& graphicsCompQueueFamIndex, u32& presentationQueueFamIndex
 ) {
     constexpr static vk::QueueFlags k_graphicsTransfer =
         vk::QueueFlagBits::eGraphics | vk::QueueFlagBits::eTransfer;
@@ -51,8 +51,7 @@ bool findQueueFamilyIndices(
         physicalDevice.getQueueFamilyProperties();
 
     // Iterate over all queue families
-    for (std::uint32_t i = 0;
-         i < static_cast<std::uint32_t>(queueFamProperties.size()); i++) {
+    for (u32 i = 0; i < static_cast<u32>(queueFamProperties.size()); i++) {
         if ((queueFamProperties[i].queueFlags & k_graphicsTransfer) ==
             k_graphicsTransfer) {
             graphicsCompQueueFamIndex = i;
@@ -69,7 +68,7 @@ bool findQueueFamilyIndices(
     return false;
 }
 
-std::size_t structSizeBytes(vk::StructureType type) {
+usize structSizeBytes(vk::StructureType type) {
     switch (type) {
     case vk::StructureType::ePhysicalDeviceFeatures2:
         return sizeof(vk::PhysicalDeviceFeatures2);
@@ -85,7 +84,7 @@ std::size_t structSizeBytes(vk::StructureType type) {
     }
 }
 
-std::size_t structBoolFeatureCount(vk::StructureType type) {
+usize structBoolFeatureCount(vk::StructureType type) {
     // NOLINTBEGIN(*-magic-numbers): I wish I did not have to hardcode this...
     switch (type) { // Reflection for the poor :-(
     case vk::StructureType::ePhysicalDeviceFeatures2:        return 55;
@@ -114,7 +113,7 @@ std::unique_ptr<std::byte[]> copyPhysDeviceCreateInfoChain(const void* chain) {
     assert(toInStruct(chain)->sType == vk::StructureType::ePhysicalDeviceFeatures2);
 
     // Count number of bytes required
-    std::size_t totalSizeBytes = 0;
+    usize totalSizeBytes = 0;
     for (InStruct* s = toInStruct(chain); s; s = s->pNext) {
         totalSizeBytes += structSizeBytes(s->sType);
     }
@@ -124,11 +123,11 @@ std::unique_ptr<std::byte[]> copyPhysDeviceCreateInfoChain(const void* chain) {
     auto buf = std::make_unique_for_overwrite<std::byte[]>(totalSizeBytes);
 
     // Initialize the chain
-    std::size_t offsetBytes = 0;
+    usize offsetBytes = 0;
     for (InStruct* s = toInStruct(chain); s; s = s->pNext) {
-        OutStruct* out     = toOutStruct(&buf[offsetBytes]);
-        out->sType         = s->sType;
-        std::size_t mySize = structSizeBytes(s->sType);
+        OutStruct* out = toOutStruct(&buf[offsetBytes]);
+        out->sType     = s->sType;
+        usize mySize   = structSizeBytes(s->sType);
         out->pNext = s->pNext ? toOutStruct(&buf[offsetBytes + mySize]) : nullptr;
         offsetBytes += mySize;
     }
@@ -137,11 +136,11 @@ std::unique_ptr<std::byte[]> copyPhysDeviceCreateInfoChain(const void* chain) {
 }
 // NOLINTEND(*-c-arrays)
 
-int findPreferred(
+i32 findPreferred(
     std::span<const vk::PhysicalDevice> physDevices, std::string_view preferredDevice
 ) {
     if (!preferredDevice.empty()) {
-        for (int i = 0; i < static_cast<int>(physDevices.size()); ++i) {
+        for (i32 i = 0; i < static_cast<i32>(physDevices.size()); ++i) {
             const auto& physDev = physDevices[i];
             auto props          = physDev.getProperties2().properties;
             std::string_view name{props.deviceName};
@@ -157,8 +156,8 @@ SelectedPhysDevice isSuitable(
     vk::PhysicalDevice physDevice, const PhysDeviceRequirements& req, std::byte* testChain
 ) {
     // Check basic necessities
-    std::uint32_t graphicsCompQueueFamIndex{};
-    std::uint32_t presentationQueueFamIndex{};
+    u32 graphicsCompQueueFamIndex{};
+    u32 presentationQueueFamIndex{};
     if (!areExtensionsSupported(physDevice) ||
         !isSwapchainSupported(physDevice, req.surface) ||
         !findQueueFamilyIndices(
@@ -185,13 +184,13 @@ SelectedPhysDevice isSuitable(
     InStruct* desired = toInStruct(req.deviceCreateInfoChain);
     for (InStruct* avail = toInStruct(testChain); avail;
          avail = avail->pNext, desired = desired->pNext) {
-        std::size_t sizeBytes    = structSizeBytes(avail->sType);
-        std::size_t featureCount = structBoolFeatureCount(avail->sType);
+        usize sizeBytes    = structSizeBytes(avail->sType);
+        usize featureCount = structBoolFeatureCount(avail->sType);
         const vk::Bool32* desBool = reinterpret_cast<const vk::Bool32*>(&desired[1]);
         const vk::Bool32* avaBool = reinterpret_cast<const vk::Bool32*>(&avail[1]);
 
         // All desired features must be available
-        for (std::size_t i = 0; i < featureCount; ++i) {
+        for (usize i = 0; i < featureCount; ++i) {
             if (desBool[i] > avaBool[i]) {
                 return SelectedPhysDevice{};
             }
@@ -216,7 +215,7 @@ SelectedPhysDevice selectSuitablePhysDevice(
     std::vector<vk::PhysicalDevice> physDevices = instance.enumeratePhysicalDevices();
 
     // First try preferred device
-    int prefI = findPreferred(physDevices, req.preferredDevice);
+    i32 prefI = findPreferred(physDevices, req.preferredDevice);
     if (prefI >= 0) {
         if (auto res = isSuitable(physDevices[prefI], req, testChain.get()); res) {
             return res; // Preferred device is suitable
@@ -224,7 +223,7 @@ SelectedPhysDevice selectSuitablePhysDevice(
     }
 
     // Prefererred was not suitable - try other ones
-    for (std::size_t i = 0; i < physDevices.size(); ++i) {
+    for (usize i = 0; i < physDevices.size(); ++i) {
         if (i != prefI) {
             if (auto res = isSuitable(physDevices[i], req, testChain.get()); res) {
                 return res; // Found a suitable device

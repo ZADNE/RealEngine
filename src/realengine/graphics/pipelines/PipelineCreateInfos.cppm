@@ -18,12 +18,12 @@ struct PipelineGraphicsCreateInfo {
     bool enablePrimitiveRestart    = false;
 
     // Tessellation
-    std::uint32_t patchControlPoints = 0; // Zero means that tessellation is not used
+    u32 patchControlPoints = 0; // Zero means that tessellation is not used
 
     // Rasterization
     vk::PolygonMode polygonMode = vk::PolygonMode::eFill;
     vk::CullModeFlags cullMode  = vk::CullModeFlagBits::eNone;
-    float lineWidth             = 1.0f;
+    f32 lineWidth               = 1.0f;
 
     bool enableDepth = false;
     bool enableBlend = true;

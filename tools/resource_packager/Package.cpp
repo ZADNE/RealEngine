@@ -89,7 +89,7 @@ void composePackage(
 
     // Compose C++ index
     std::string idsString;
-    for (uint32_t i = 0; i < static_cast<uint32_t>(index.size()); ++i) {
+    for (u32 i = 0; i < static_cast<u32>(index.size()); ++i) {
         idsString += std::format(k_textureIDFormatString, index[i], i);
     }
     std::string indexContents =

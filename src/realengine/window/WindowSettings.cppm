@@ -3,8 +3,7 @@
  *  @author    Dubsky Tomas
  */
 export module realengine:window.WindowSettings;
-import std;
-import glm;
+import realengine.utility;
 
 export namespace re {
 
@@ -14,8 +13,7 @@ export namespace re {
 struct WindowFlags {
     WindowFlags() {}
 
-    unsigned char invisible : 1 {}, fullscreen : 1 {}, borderless : 1 {},
-        vSync : 1 {};
+    u8 invisible : 1 {}, fullscreen : 1 {}, borderless : 1 {}, vSync : 1 {};
 };
 
 /**
@@ -29,7 +27,7 @@ public:
     /**
      * @brief Denotes that the window should be centered at the first monitor
      */
-    static constexpr int k_centeredWindowPosition = std::numeric_limits<int>::max();
+    static constexpr i32 k_centeredWindowPosition = std::numeric_limits<i32>::max();
 
     /**
      * @brief Constructs settings from file that was saved before.

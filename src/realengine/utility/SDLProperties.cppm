@@ -7,6 +7,7 @@ module;
 
 export module realengine.utility:SDLProperties;
 import std;
+import :BasicTypes;
 
 export namespace re {
 
@@ -35,7 +36,7 @@ public:
             SDL_SetBooleanProperty(m_handle, name, prop);
         } else if constexpr (std::is_integral_v<T>) {
             SDL_SetNumberProperty(m_handle, name, prop);
-        } else if constexpr (std::is_same_v<T, float>) {
+        } else if constexpr (std::is_same_v<T, f32>) {
             SDL_SetFloatProperty(m_handle, name, prop);
         } else {
             static_assert(false, "Unexpected type of property");

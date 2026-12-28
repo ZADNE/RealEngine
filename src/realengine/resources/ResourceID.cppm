@@ -23,14 +23,14 @@ public:
     /**
      * @brief The native type used as ID
      */
-    using IDType = std::uint32_t;
+    using IDType = u32;
 
-    constexpr ResourceID(std::uint32_t id, const char* path)
+    constexpr ResourceID(u32 id, const char* path)
         : m_id{id}
         , m_path{path} {}
 
     IDType id() const { return m_id; }
-    operator std::uint32_t() const { return id(); }
+    operator u32() const { return id(); }
 
     /**
      * @return Path in debug builds, an empty string otherwise.

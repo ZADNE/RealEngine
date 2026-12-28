@@ -8,13 +8,13 @@ import :graphics.batches.Sprite;
 namespace re {
 
 SpriteStatic::SpriteStatic(
-    const TextureShaped& tex, float sprite, float subimage /* = 0.0f*/
+    const TextureShaped& tex, f32 sprite, f32 subimage /* = 0.0f*/
 )
     : m_tex(&tex)
     , m_subimageSprite(subimage, sprite) {
 }
 
-float SpriteStatic::speed() const {
+f32 SpriteStatic::speed() const {
     return 1.0f;
 }
 
@@ -34,8 +34,8 @@ void SpriteStatic::step() {
 }
 
 SpriteAnimated::SpriteAnimated(
-    const TextureShaped& tex, float sprite, float subimage /* = 0.0f*/,
-    float imageSpeed /* = 1.0f*/
+    const TextureShaped& tex, f32 sprite, f32 subimage /* = 0.0f*/,
+    f32 imageSpeed /* = 1.0f*/
 )
     : SpriteStatic(tex, sprite, subimage)
     , m_imageSpeed(imageSpeed) {
@@ -50,16 +50,16 @@ void SpriteAnimated::step() {
     }
 }
 
-void SpriteAnimated::setSpeed(float newSpeed) {
+void SpriteAnimated::setSpeed(f32 newSpeed) {
     m_imageSpeed = newSpeed;
 }
 
-float SpriteAnimated::speed() const {
+f32 SpriteAnimated::speed() const {
     return m_imageSpeed;
 }
 
 SpriteComplex::SpriteComplex(
-    const TextureShaped& tex, float sprite, float subimage, float imageSpeed,
+    const TextureShaped& tex, f32 sprite, f32 subimage, f32 imageSpeed,
     Color color, glm::vec2 scale
 )
     : SpriteAnimated(tex, sprite, subimage, imageSpeed)

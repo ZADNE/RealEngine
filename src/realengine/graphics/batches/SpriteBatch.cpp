@@ -112,8 +112,8 @@ void SpriteBatch::addSubimage(
     };
 }
 
-unsigned int SpriteBatch::nextSpriteIndex() {
-    unsigned int rval = m_nextSpriteIndex++;
+u32 SpriteBatch::nextSpriteIndex() {
+    u32 rval = m_nextSpriteIndex++;
     assert(
         rval < m_maxSprites * (FrameDoubleBufferingState::writeIndex() + 1) &&
         "Used too many different sprites"
@@ -121,12 +121,12 @@ unsigned int SpriteBatch::nextSpriteIndex() {
     return rval;
 }
 
-unsigned int SpriteBatch::texToIndex(const Texture& tex) {
+u32 SpriteBatch::texToIndex(const Texture& tex) {
     if (auto it = std::find(m_texToIndex.begin(), m_texToIndex.end(), &tex);
         it != m_texToIndex.end()) {
         return m_textureIndexOffset + (it - m_texToIndex.begin());
     } else {
-        unsigned int newIndex = m_texToIndex.size() + m_textureIndexOffset;
+        u32 newIndex = m_texToIndex.size() + m_textureIndexOffset;
         assert(
             m_texToIndex.size() < m_maxTextures &&
             "Used too many different textures"
@@ -140,10 +140,10 @@ unsigned int SpriteBatch::texToIndex(const Texture& tex) {
     }
 }
 
-PipelineLayout SpriteBatch::createPipelineLayout(unsigned int maxTextures) {
+PipelineLayout SpriteBatch::createPipelineLayout(u32 maxTextures) {
     // Specialization constants
     static constexpr vk::SpecializationMapEntry specMapEntry{0u, 0u, 4ull};
-    unsigned int totalTextures = maxTextures * k_maxFramesInFlight;
+    u32 totalTextures = maxTextures * k_maxFramesInFlight;
     static constexpr vk::DescriptorBindingFlags bindingFlags = {
         eUpdateUnusedWhilePending | ePartiallyBound
     };
@@ -203,7 +203,7 @@ Pipeline SpriteBatch::createPipeline(
     vk::PipelineVertexInputStateCreateInfo vertexInput{{}, k_bindings, k_attributes};
     // Specialization constants
     static constexpr vk::SpecializationMapEntry k_specMapEntry{0u, 0u, 4ull};
-    unsigned int totalTextures = createInfo.maxTextures * k_maxFramesInFlight;
+    u32 totalTextures = createInfo.maxTextures * k_maxFramesInFlight;
     vk::SpecializationInfo specInfo{
         1u, &k_specMapEntry, sizeof(totalTextures), &totalTextures
     };

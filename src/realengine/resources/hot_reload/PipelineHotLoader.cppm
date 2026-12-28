@@ -55,7 +55,7 @@ public:
      * @details The identifier is returned in the callback when the pipeline is
      *          reloaded.
      */
-    void setPipelineIdentifier(vk::Pipeline pipeline, int identifier);
+    void setPipelineIdentifier(vk::Pipeline pipeline, i32 identifier);
 
     /**
      * @brief   Unregisters the pipeline
@@ -69,8 +69,8 @@ public:
      * @details Must be called every frame.
      * @return  The number of hot-reloaded pipelines
      */
-    std::size_t reloadChangedPipelines(
-        const std::function<void(vk::Pipeline, int)>& reloadedCallback
+    usize reloadChangedPipelines(
+        const std::function<void(vk::Pipeline, i32)>& reloadedCallback
     );
 
 private:
@@ -78,7 +78,7 @@ private:
         Graphics,
         Compute
     };
-    static constexpr std::size_t k_maxStagesPerPipeline = std::max(
+    static constexpr usize k_maxStagesPerPipeline = std::max(
         PipelineGraphicsSources::k_numStages, PipelineComputeSources::k_numStages
     );
     using PipelineSources = std::array<ShaderSource, k_maxStagesPerPipeline>;
@@ -107,8 +107,8 @@ private:
             m_pipeline = &pipeline;
         }
 
-        void setIdentifier(int indetifier) { m_identifier = indetifier; }
-        int indentifier() const { return m_identifier; }
+        void setIdentifier(i32 indetifier) { m_identifier = indetifier; }
+        i32 indentifier() const { return m_identifier; }
 
         vk::Pipeline targetPipeline() const { return *m_pipeline; }
 
@@ -123,7 +123,7 @@ private:
     private:
         vk::Pipeline* m_pipeline{};
         PipelineType m_type{};
-        int m_identifier{};
+        i32 m_identifier{};
         union {
             // It is dangerous to store the create infos as the pointers in them
             // may become dangling! It is accepted as this whole class is not

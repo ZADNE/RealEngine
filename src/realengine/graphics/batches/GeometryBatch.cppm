@@ -24,12 +24,12 @@ struct GeometryBatchCreateInfo {
     /**
      * @brief Is the maximum number of vertices that can be in the batch
      */
-    unsigned int maxVertices = 0u;
+    u32 maxVertices = 0u;
     /**
      * @brief Width of the lines, in pixels
      * (relevant only if the topology is a part of the line class)
      */
-    float lineWidthPx = 1.0f;
+    f32 lineWidthPx = 1.0f;
 };
 
 /**
@@ -70,8 +70,8 @@ public:
 
 private:
     BufferMapped<VertexPoCo> m_verticesBuf;
-    std::uint32_t m_nextVertexIndex{};
-    std::uint32_t m_maxVertices;
+    u32 m_nextVertexIndex{};
+    u32 m_maxVertices;
     PipelineLayout m_pipelineLayout;
     Pipeline m_pipeline;
 };

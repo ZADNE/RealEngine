@@ -4,6 +4,7 @@
  */
 export module realengine.utility:Version;
 import std;
+import :BasicTypes;
 
 /** @mainpage RealEngine
  *
@@ -41,14 +42,14 @@ import std;
 
 export namespace re {
 
-constexpr int k_versionMajor = 3;
-constexpr int k_versionMinor = 0;
-constexpr int k_versionPatch = 0;
+constexpr i32 k_versionMajor = 3;
+constexpr i32 k_versionMinor = 0;
+constexpr i32 k_versionPatch = 0;
 
 /**
  * @brief Is integer representation of RealEngine's version
  */
-constexpr int k_version = k_versionMajor * 1'000'000 + k_versionMinor * 1'000 +
+constexpr i32 k_version = k_versionMajor * 1'000'000 + k_versionMinor * 1'000 +
                           k_versionPatch;
 
 } // namespace re

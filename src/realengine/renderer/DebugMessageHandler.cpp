@@ -18,7 +18,7 @@ namespace re {
 namespace {
 
 const char* skipMessageHeader(const char* msg) {
-    int skips = 0;
+    i32 skips = 0;
     while (*msg != '\0') {
         bool pipe = (*msg == '|');
         msg++;
@@ -58,7 +58,7 @@ void handleValidationMessage(
 ) {
     std::string str{"##"};
     // Show nested debug labels - queue first
-    for (int i = 0; i < callbackData->queueLabelCount; i++) {
+    for (i32 i = 0; i < callbackData->queueLabelCount; i++) {
         str += callbackData->pQueueLabels[i].pLabelName;
         if (i < callbackData->queueLabelCount - 1 ||
             callbackData->cmdBufLabelCount > 0) {
@@ -66,7 +66,7 @@ void handleValidationMessage(
         }
     }
     // Then command buffer labels
-    for (int i = 0; i < callbackData->cmdBufLabelCount; i++) {
+    for (i32 i = 0; i < callbackData->cmdBufLabelCount; i++) {
         str += callbackData->pCmdBufLabels[i].pLabelName;
         if (i < callbackData->cmdBufLabelCount - 1) {
             str += "<-";
