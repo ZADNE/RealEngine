@@ -40,8 +40,7 @@ public:
      * @brief Constructs settings from given parameters
      */
     WindowSettings(
-        glm::ivec2 dims, glm::ivec2 pos, WindowFlags flags,
-        std::string_view preferredDevice
+        ivec2 dims, ivec2 pos, WindowFlags flags, std::string_view preferredDevice
     );
 
     /**
@@ -69,8 +68,8 @@ protected:
     void reset();
 
     // NOLINTBEGIN(*-non-private-member-variables-in-classes): Intentional
-    glm::ivec2 m_dims{};           ///< Dimensions of the window
-    glm::ivec2 m_pos{};            ///< Global position of the window
+    ivec2 m_dims{};                ///< Dimensions of the window
+    ivec2 m_pos{};                 ///< Global position of the window
     WindowFlags m_flags;           ///< Flags of the window
     std::string m_preferredDevice; ///< The actual device may be different
     // NOLINTEND(*-non-private-member-variables-in-classes)

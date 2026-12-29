@@ -34,16 +34,16 @@ i32 InputManager::wasReleased(Key key) const {
     return (wasDown(key) > isDown(key)) ? m_stateMapPrev[cast(key)] : 0;
 }
 
-glm::vec2 InputManager::cursorAbs() const {
+vec2 InputManager::cursorAbs() const {
     return m_cursorAbs;
 }
 
-glm::vec2 InputManager::cursorRel() const {
+vec2 InputManager::cursorRel() const {
     return m_cursorRel;
 }
 
 void InputManager::step() {
-    m_cursorRel = glm::vec2(0.0f, 0.0f);
+    m_cursorRel = vec2(0.0f, 0.0f);
     release(Key::UMW);
     release(Key::DMW);
     release(Key::LMW);
@@ -62,7 +62,7 @@ void InputManager::step() {
     m_stateMap[cast(Key::NoKey)]      = longestHeld == 0;
 }
 
-void InputManager::setCursor(glm::vec2 abs, glm::vec2 rel) {
+void InputManager::setCursor(vec2 abs, vec2 rel) {
     m_cursorAbs = abs;
     m_cursorRel = rel;
 }

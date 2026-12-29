@@ -16,7 +16,7 @@ namespace re {
 /**
  * @brief Represents serialized version of texture shape
  */
-using RealTextureInformation = std::array<u8, sizeof(u32) + sizeof(glm::vec2) * 3>;
+using RealTextureInformation = std::array<u8, sizeof(u32) + sizeof(vec2) * 3>;
 
 static TextureShape decodeTextureShape(const u8* data, u32 length) {
     TextureShape shape{};
@@ -25,7 +25,7 @@ static TextureShape decodeTextureShape(const u8* data, u32 length) {
         length -= sizeof(u32);
         switch (version) {
         case 0:
-            if (length == sizeof(glm::vec2) * 3) {
+            if (length == sizeof(vec2) * 3) {
                 i32 i = 0;
                 const f32* fData =
                     reinterpret_cast<const f32*>(&data[sizeof(version)]);

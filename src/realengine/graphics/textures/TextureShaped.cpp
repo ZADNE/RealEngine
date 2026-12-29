@@ -11,10 +11,10 @@ TextureShaped::TextureShaped(const PNGLoader::PNGData& pngData)
     : Texture(TextureCreateInfo{.extent = {pngData.dims, 1u}, .texels = pngData.texels})
     , m_shape(
           TextureShape{
-              .subimageDims = pngData.shape.subimageDims == glm::vec2{0.0f, 0.0f}
-                                  ? glm::vec2{pngData.dims}
+              .subimageDims = pngData.shape.subimageDims == vec2{0.0f, 0.0f}
+                                  ? vec2{pngData.dims}
                                   : pngData.shape.subimageDims,
-              .pivot                 = pngData.shape.pivot,
+              .pivot        = pngData.shape.pivot,
               .subimagesSpritesCount = pngData.shape.subimagesSpritesCount
           }
       )

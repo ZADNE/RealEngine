@@ -25,12 +25,12 @@ export namespace re {
 class Room;
 
 struct DisplayInfo {
-    std::string name;          ///< UTF-8 encoded 'name'
-    glm::ivec4 bounds{};       ///< Bounds in pixels; XYWH
-    glm::ivec4 boundsUsable{}; ///< Bounds with system-reserved parts removed; XYWH
-    glm::ivec2 dims{};         ///< Dimensions
-    f32 refreshRate{};         ///< Refresh rate
-    u32 pixelFormat{};         ///< Pixel format @see SDL_PixelFormat enum
+    std::string name;     ///< UTF-8 encoded 'name'
+    ivec4 bounds{};       ///< Bounds in pixels; XYWH
+    ivec4 boundsUsable{}; ///< Bounds with system-reserved parts removed; XYWH
+    ivec2 dims{};         ///< Dimensions
+    f32 refreshRate{};    ///< Refresh rate
+    u32 pixelFormat{};    ///< Pixel format @see SDL_PixelFormat enum
 };
 
 struct MainProgramInitInfo {

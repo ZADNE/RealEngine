@@ -92,12 +92,12 @@ public:
      * @param newDims New dimensions of the window
      * @param save Changed settings are saved to file if true.
      */
-    void setDims(glm::ivec2 newDims, bool save);
+    void setDims(ivec2 newDims, bool save);
 
     /**
      * @brief Gets current dimensions of the window
      */
-    glm::ivec2 dims() const { return m_dims; }
+    ivec2 dims() const { return m_dims; }
 
     /**
      * @brief Used only by MainProgram

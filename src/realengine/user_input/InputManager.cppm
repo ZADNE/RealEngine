@@ -38,17 +38,17 @@ public:
     /**
      * @brief Gets absolute position of the cursor.
      */
-    glm::vec2 cursorAbs() const;
+    vec2 cursorAbs() const;
 
     /**
      * @brief Gets position of the cursor relative to previous step.
      */
-    glm::vec2 cursorRel() const;
+    vec2 cursorRel() const;
 
 #pragma region AccessForMainProgram
 
     void step();
-    void setCursor(glm::vec2 abs, glm::vec2 rel);
+    void setCursor(vec2 abs, vec2 rel);
     void press(Key key, i32 times = 1);
     void release(Key key);
 
@@ -66,8 +66,8 @@ private:
     mutable StateMap m_stateMap{};
     mutable StateMap m_stateMapPrev{};
 
-    glm::vec2 m_cursorAbs{};
-    glm::vec2 m_cursorRel{};
+    vec2 m_cursorAbs{};
+    vec2 m_cursorRel{};
 };
 
 } // namespace re

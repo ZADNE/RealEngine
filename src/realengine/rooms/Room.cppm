@@ -81,7 +81,7 @@ public:
     /**
      * @brief Used to notify that the window's size has changed
      */
-    virtual void windowResizedCallback(glm::ivec2 oldSize, glm::ivec2 newSize) {}
+    virtual void windowResizedCallback(ivec2 oldSize, ivec2 newSize) {}
 
     /**
      * @brief Used to notify that the window's title has changed

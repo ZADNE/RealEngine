@@ -58,8 +58,8 @@ void SpriteBatch::drawBatch(const CommandBuffer& cb, const glm::mat4& mvpMat) {
 }
 
 void SpriteBatch::add(
-    const Texture& tex, const glm::vec4& posSizeRect,
-    const glm::vec4& uvsSizeRect, Color col /* = k_white*/
+    const Texture& tex, const vec4& posSizeRect, const vec4& uvsSizeRect,
+    Color col /* = k_white*/
 ) {
     m_spritesBuf[nextSpriteIndex()] = Sprite{
         .pos = posSizeRect, .uvs = uvsSizeRect, .tex = texToIndex(tex), .col = col
@@ -67,14 +67,14 @@ void SpriteBatch::add(
 }
 
 void SpriteBatch::addSprite(
-    const SpriteStatic& sprite, glm::vec2 pos, Color col /* = k_white*/
+    const SpriteStatic& sprite, vec2 pos, Color col /* = k_white*/
 ) {
     const auto& tex                 = sprite.texture();
     m_spritesBuf[nextSpriteIndex()] = Sprite{
-        .pos = glm::vec4(pos - tex.pivot(), tex.subimageDims()),
-        .uvs = glm::vec4(
+        .pos = vec4(pos - tex.pivot(), tex.subimageDims()),
+        .uvs = vec4(
             glm::floor(sprite.subimageSprite()) / tex.subimagesSpritesCount(),
-            glm::vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
+            vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
         ),
         .tex = texToIndex(tex),
         .col = col
@@ -82,16 +82,16 @@ void SpriteBatch::addSprite(
 }
 
 void SpriteBatch::addSprite(
-    const SpriteComplex& sprite, glm::vec2 pos, Color col /* = k_white*/
+    const SpriteComplex& sprite, vec2 pos, Color col /* = k_white*/
 ) {
     const auto& tex                 = sprite.texture();
     m_spritesBuf[nextSpriteIndex()] = Sprite{
-        .pos = glm::vec4(
+        .pos = vec4(
             pos - tex.pivot() * sprite.scale(), tex.subimageDims() * sprite.scale()
         ),
-        .uvs = glm::vec4(
+        .uvs = vec4(
             glm::floor(sprite.subimageSprite()) / tex.subimagesSpritesCount(),
-            glm::vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
+            vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
         ),
         .tex = texToIndex(tex),
         .col = col
@@ -99,13 +99,13 @@ void SpriteBatch::addSprite(
 }
 
 void SpriteBatch::addSubimage(
-    const TextureShaped& tex, glm::vec2 pos, glm::vec2 subimgSpr, Color col /* = k_white*/
+    const TextureShaped& tex, vec2 pos, vec2 subimgSpr, Color col /* = k_white*/
 ) {
     m_spritesBuf[nextSpriteIndex()] = Sprite{
-        .pos = glm::vec4(pos - tex.pivot(), tex.subimageDims()),
-        .uvs = glm::vec4(
+        .pos = vec4(pos - tex.pivot(), tex.subimageDims()),
+        .uvs = vec4(
             glm::floor(subimgSpr) / tex.subimagesSpritesCount(),
-            glm::vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
+            vec2(1.0f, 1.0f) / tex.subimagesSpritesCount()
         ),
         .tex = texToIndex(tex),
         .col = col

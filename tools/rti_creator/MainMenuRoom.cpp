@@ -48,9 +48,7 @@ void MainMenuRoom::step() {
         // Handle input
         auto cursorPos = engine().cursorAbs();
         if (engine().isKeyDown(re::Key::MMB) && m_texture) {
-            m_texView.shiftPosition(
-                (glm::vec2{m_cursorPosPrev - cursorPos} / m_drawScale)
-            );
+            m_texView.shiftPosition((vec2{m_cursorPosPrev - cursorPos} / m_drawScale));
         }
         if (engine().wasKeyPressed(re::Key::UMW)) {
             m_texView.zoom({1.5f, 1.5f});
@@ -110,7 +108,7 @@ void MainMenuRoom::render(const re::CommandBuffer& cmdBuf, f64 interpolationFact
     engine().mainRenderPassEnd();
 }
 
-void MainMenuRoom::windowResizedCallback(glm::ivec2 oldSize, glm::ivec2 newSize) {
+void MainMenuRoom::windowResizedCallback(ivec2 oldSize, ivec2 newSize) {
     m_texView.resizeView(newSize);
 }
 
@@ -126,7 +124,7 @@ void MainMenuRoom::parametersGUI() {
     }
     SameLine();
     if (Button("Match")) {
-        m_subimageDims = static_cast<glm::vec2>(m_texture->trueDims()) /
+        m_subimageDims = static_cast<vec2>(m_texture->trueDims()) /
                          m_texture->subimagesSpritesCount();
         m_texture->setSubimageDims(m_subimageDims);
     }
@@ -191,14 +189,14 @@ void MainMenuRoom::load(const std::string& loc) {
 }
 
 void MainMenuRoom::drawTexture(const re::CommandBuffer& cmdBuf) {
-    glm::vec2 windowDims = glm::vec2(engine().windowDims());
+    vec2 windowDims = vec2(engine().windowDims());
     auto texDims = m_texture->subimagesSpritesCount() * m_texture->subimageDims();
     auto botLeft = -texDims * 0.5f;
 
-    glm::vec4 posSizeRect = {
+    vec4 posSizeRect = {
         -texDims * (m_overlap + 0.5f), texDims * (1.0f + 2.0f * m_overlap)
     };
-    glm::vec4 uvRect = {-m_overlap, 1.0f + m_overlap * 2.0f};
+    vec4 uvRect = {-m_overlap, 1.0f + m_overlap * 2.0f};
 
     m_sb.clearAndBeginFirstBatch();
     m_sb.add(*m_texture, posSizeRect, uvRect);
@@ -206,39 +204,36 @@ void MainMenuRoom::drawTexture(const re::CommandBuffer& cmdBuf) {
 
     m_gb.begin();
     std::vector<re::VertexPoCo> vertices;
-    glm::vec2 subimageSprite = m_texture->subimagesSpritesCount();
+    vec2 subimageSprite = m_texture->subimagesSpritesCount();
     vertices.reserve((size_t)(subimageSprite.x * subimageSprite.y) * 4u);
     re::Color color{0, 255u, 0u, 255u};
     auto subimageDims = m_texture->subimageDims();
     // Subimages
     for (float x = 1.0f; x < subimageSprite.x; ++x) {
-        glm::vec2 coord = botLeft + glm::vec2(x, 0.0f) * subimageDims;
+        vec2 coord = botLeft + vec2(x, 0.0f) * subimageDims;
         vertices.emplace_back(coord, color);
-        vertices.emplace_back(coord + glm::vec2(0.0f, texDims.y), color);
+        vertices.emplace_back(coord + vec2(0.0f, texDims.y), color);
     }
     for (float y = 1.0f; y < subimageSprite.y; ++y) {
-        glm::vec2 coord = botLeft + glm::vec2(0.0f, y) * subimageDims;
+        vec2 coord = botLeft + vec2(0.0f, y) * subimageDims;
         vertices.emplace_back(coord, color);
-        vertices.emplace_back(coord + glm::vec2(texDims.x, 0.0f), color);
+        vertices.emplace_back(coord + vec2(texDims.x, 0.0f), color);
     }
     if (vertices.size() > 0u) {
         m_gb.addVertices(vertices);
         vertices.clear();
     }
     // Pivots
-    color                 = {0u, 0u, 255u, 255u};
-    glm::vec2 pivotOffset = m_texture->pivot();
+    color             = {0u, 0u, 255u, 255u};
+    vec2 pivotOffset  = m_texture->pivot();
     float pivotRadius     = glm::min(subimageDims.x, subimageDims.y) * 0.45f;
     for (float x = 0.0f; x < m_texture->subimagesSpritesCount().x; ++x) {
         for (float y = 0.0f; y < m_texture->subimagesSpritesCount().y; ++y) {
-            glm::vec2 pivotPos = botLeft + glm::vec2(x, y) * subimageDims +
-                                 pivotOffset;
-            vertices.emplace_back(pivotPos + glm::vec2(pivotRadius, pivotRadius), color);
-            vertices.emplace_back(
-                pivotPos + glm::vec2(-pivotRadius, -pivotRadius), color
-            );
-            vertices.emplace_back(pivotPos + glm::vec2(pivotRadius, -pivotRadius), color);
-            vertices.emplace_back(pivotPos + glm::vec2(-pivotRadius, pivotRadius), color);
+            vec2 pivotPos = botLeft + vec2(x, y) * subimageDims + pivotOffset;
+            vertices.emplace_back(pivotPos + vec2(pivotRadius, pivotRadius), color);
+            vertices.emplace_back(pivotPos + vec2(-pivotRadius, -pivotRadius), color);
+            vertices.emplace_back(pivotPos + vec2(pivotRadius, -pivotRadius), color);
+            vertices.emplace_back(pivotPos + vec2(-pivotRadius, pivotRadius), color);
         }
     }
 
@@ -247,12 +242,12 @@ void MainMenuRoom::drawTexture(const re::CommandBuffer& cmdBuf) {
     // Whole image
     color = {255u, 0u, 0u, 255u};
     vertices.emplace_back(botLeft, color);
-    vertices.emplace_back(botLeft + glm::vec2(texDims.x, 0.0f), color);
-    vertices.emplace_back(botLeft + glm::vec2(texDims.x, 0.0f), color);
-    vertices.emplace_back(botLeft + glm::vec2(texDims.x, texDims.y), color);
-    vertices.emplace_back(botLeft + glm::vec2(texDims.x, texDims.y), color);
-    vertices.emplace_back(botLeft + glm::vec2(0.0f, texDims.y), color);
-    vertices.emplace_back(botLeft + glm::vec2(0.0f, texDims.y), color);
+    vertices.emplace_back(botLeft + vec2(texDims.x, 0.0f), color);
+    vertices.emplace_back(botLeft + vec2(texDims.x, 0.0f), color);
+    vertices.emplace_back(botLeft + vec2(texDims.x, texDims.y), color);
+    vertices.emplace_back(botLeft + vec2(texDims.x, texDims.y), color);
+    vertices.emplace_back(botLeft + vec2(0.0f, texDims.y), color);
+    vertices.emplace_back(botLeft + vec2(0.0f, texDims.y), color);
     vertices.emplace_back(botLeft, color);
     m_gb.addVertices(vertices);
 
@@ -262,7 +257,7 @@ void MainMenuRoom::drawTexture(const re::CommandBuffer& cmdBuf) {
 
 void MainMenuRoom::resetView() {
     m_texView.setScale({1.0f, 1.0f});
-    m_texView.setPosition(glm::vec2{0.0f, 0.0f});
+    m_texView.setPosition(vec2{0.0f, 0.0f});
     m_drawScale = 1.0f;
 }
 

@@ -41,11 +41,11 @@ i32 RoomToEngineAccess::wasKeyReleased(Key key) const {
     return m_inputManager.wasReleased(key);
 }
 
-glm::vec2 RoomToEngineAccess::cursorAbs() const {
+vec2 RoomToEngineAccess::cursorAbs() const {
     return m_inputManager.cursorAbs();
 }
 
-glm::vec2 RoomToEngineAccess::cursorRel() const {
+vec2 RoomToEngineAccess::cursorRel() const {
     return m_inputManager.cursorRel();
 }
 
@@ -129,13 +129,13 @@ const std::string& RoomToEngineAccess::windowTitle() const {
     return m_window.title();
 }
 
-void RoomToEngineAccess::setWindowDims(glm::ivec2 newDims, bool save) {
-    glm::ivec2 oldDims = m_window.dims();
+void RoomToEngineAccess::setWindowDims(ivec2 newDims, bool save) {
+    ivec2 oldDims = m_window.dims();
     m_window.setDims(newDims, save);
     m_roomManager.notifyRooms<&Room::windowResizedCallback>(oldDims, newDims);
 }
 
-glm::ivec2 RoomToEngineAccess::windowDims() const {
+ivec2 RoomToEngineAccess::windowDims() const {
     return m_window.dims();
 }
 

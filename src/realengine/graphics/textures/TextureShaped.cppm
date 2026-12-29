@@ -43,18 +43,16 @@ public:
 
     ~TextureShaped() = default;
 
-    glm::vec2 subimageDims() const { return m_shape.subimageDims; }
-    glm::vec2 pivot() const { return m_shape.pivot; }
-    glm::vec2 subimagesSpritesCount() const {
-        return m_shape.subimagesSpritesCount;
-    }
-    glm::uvec2 trueDims() const { return m_trueDims; }
+    vec2 subimageDims() const { return m_shape.subimageDims; }
+    vec2 pivot() const { return m_shape.pivot; }
+    vec2 subimagesSpritesCount() const { return m_shape.subimagesSpritesCount; }
+    uvec2 trueDims() const { return m_trueDims; }
 
-    void setSubimageDims(glm::vec2 subimageDims) {
+    void setSubimageDims(vec2 subimageDims) {
         m_shape.subimageDims = subimageDims;
     }
-    void setPivot(glm::vec2 pivot) { m_shape.pivot = pivot; }
-    void setSubimagesSpritesCount(glm::vec2 subimagesSpritesCount) {
+    void setPivot(vec2 pivot) { m_shape.pivot = pivot; }
+    void setSubimagesSpritesCount(vec2 subimagesSpritesCount) {
         m_shape.subimagesSpritesCount = subimagesSpritesCount;
     }
 
@@ -62,7 +60,7 @@ private:
 
     TextureShape m_shape{};
 
-    glm::uvec2 m_trueDims{};
+    uvec2 m_trueDims{};
 };
 
 } // namespace re

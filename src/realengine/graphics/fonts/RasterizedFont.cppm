@@ -42,7 +42,7 @@ public:
      *        in a range when the Font was constructed
      */
     void add(
-        SpriteBatch& batch, std::u8string_view str, glm::vec2 anchorPx,
+        SpriteBatch& batch, std::u8string_view str, vec2 anchorPx,
         Color col = SpriteBatch::k_white
     ) const;
 
@@ -50,7 +50,7 @@ public:
      * @brief Adds text str to batch at anchorPx, aligned according to horAlign
      */
     void add(
-        SpriteBatch& batch, std::u8string_view str, glm::vec2 anchorPx,
+        SpriteBatch& batch, std::u8string_view str, vec2 anchorPx,
         HorAlign horAlign, Color col = SpriteBatch::k_white
     ) const;
 
@@ -78,8 +78,8 @@ private:
     std::vector<GlyphOffset> m_offsets;
 
     struct Glyph {
-        glm::vec4 uvSizeRect;
-        glm::vec2 sizePx;
+        vec4 uvSizeRect;
+        vec2 sizePx;
         f32 advancePx;
     };
     std::vector<Glyph> m_glyphs;

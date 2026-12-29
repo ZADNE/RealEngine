@@ -64,16 +64,16 @@ public:
     constexpr static Color k_white{255, 255, 255, 255};
 
     void add(
-        const Texture& tex, const glm::vec4& posSizeRect,
-        const glm::vec4& uvsSizeRect, Color col = k_white
+        const Texture& tex, const vec4& posSizeRect, const vec4& uvsSizeRect,
+        Color col = k_white
     );
 
-    void addSprite(const SpriteStatic& sprite, glm::vec2 pos, Color col = k_white);
+    void addSprite(const SpriteStatic& sprite, vec2 pos, Color col = k_white);
 
-    void addSprite(const SpriteComplex& sprite, glm::vec2 pos, Color col = k_white);
+    void addSprite(const SpriteComplex& sprite, vec2 pos, Color col = k_white);
 
     void addSubimage(
-        const TextureShaped& tex, glm::vec2 pos, glm::vec2 subimgSpr, Color col = k_white
+        const TextureShaped& tex, vec2 pos, vec2 subimgSpr, Color col = k_white
     );
 
     const Pipeline& pipeline() const { return m_pipeline; }
@@ -83,8 +83,8 @@ private:
     using enum vk::MemoryPropertyFlagBits;
 
     struct alignas(16) Sprite {
-        glm::vec4 pos;
-        glm::vec4 uvs;
+        vec4 pos;
+        vec4 uvs;
         u32 tex;
         Color col;
     };

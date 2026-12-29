@@ -176,14 +176,14 @@ void MainProgram::processEvent(SDL_Event* evnt) {
         }
         break;
     case SDL_EVENT_MOUSE_MOTION: {
-        glm::vec2 windowDims = glm::vec2{m_window.dims()};
+        vec2 windowDims = vec2{m_window.dims()};
         // Y coords are inverted to get standard math coordinates
         // Coords also have to be clamped to window dims
         // because SDL reports coords outside of the window when a key is held
         m_inputManager.setCursor(
             glm::clamp(
                 {evnt->motion.x, windowDims.y - evnt->motion.y - 1.0f},
-                glm::vec2{0.0f}, windowDims - 1.0f
+                vec2{0.0f}, windowDims - 1.0f
             ),
             {evnt->motion.xrel, -evnt->motion.yrel}
         );

@@ -4,6 +4,7 @@
  */
 export module realengine.utility:TextureShape;
 import glm;
+import :BasicTypes;
 
 export namespace re {
 
@@ -25,7 +26,7 @@ struct TextureShape {
      * @brief   Dimensions of subimages
      * @details All subimages have the same dimensions
      */
-    glm::vec2 subimageDims = glm::vec2{0.0f, 0.0f};
+    vec2 subimageDims = vec2{0.0f, 0.0f};
 
     /**
      * @brief   Pivot of the texture
@@ -33,7 +34,7 @@ struct TextureShape {
      *          Pivot is the center point of the subimage for transformations
      * (such as rotation or scale)
      */
-    glm::vec2 pivot = glm::vec2{0.0f, 0.0f};
+    vec2 pivot = vec2{0.0f, 0.0f};
 
     /**
      * @brief   Count of subimages and sprites
@@ -43,7 +44,7 @@ struct TextureShape {
      * are placed under each other. In other words: x = number of subimages in
      * sprite, y = number of sprites
      */
-    glm::vec2 subimagesSpritesCount = glm::vec2{1.0f, 1.0f};
+    vec2 subimagesSpritesCount = vec2{1.0f, 1.0f};
 };
 
 } // namespace re

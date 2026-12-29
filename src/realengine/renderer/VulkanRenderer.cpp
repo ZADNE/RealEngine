@@ -226,7 +226,7 @@ void VulkanRenderer::mainRenderPassBegin(std::span<const vk::ClearValue> clearVa
     );
 
     // Set default viewport & scissor
-    glm::vec2 extent{m_swapchainExtent.width, m_swapchainExtent.height};
+    vec2 extent{m_swapchainExtent.width, m_swapchainExtent.height};
     cb->setViewport(
         0u,
         vk::Viewport{
@@ -481,7 +481,7 @@ vk::raii::SwapchainKHR VulkanRenderer::createSwapchain() {
     if (caps.currentExtent != vk::Extent2D{0xFFFFFFFF, 0xFFFFFFFF}) {
         m_swapchainExtent = caps.currentExtent;
     } else {
-        glm::ivec2 windowPx;
+        ivec2 windowPx;
         SDL_GetWindowSizeInPixels(m_sdlWindow, &windowPx.x, &windowPx.y);
         m_swapchainExtent.width = std::clamp(
             static_cast<u32>(windowPx.x), caps.minImageExtent.width,
@@ -550,8 +550,7 @@ std::vector<Texture> VulkanRenderer::createAdditionalBuffers() {
             TextureCreateInfo{
                 .allocFlags = vma::AllocationCreateFlagBits::eDedicatedMemory,
                 .format     = descr.format,
-                .extent =
-                    glm::uvec3{m_swapchainExtent.width, m_swapchainExtent.height, 1},
+                .extent = uvec3{m_swapchainExtent.width, m_swapchainExtent.height, 1},
                 .usage         = descr.usage,
                 .initialLayout = vk::ImageLayout::eUndefined,
                 .aspects       = descr.aspects,

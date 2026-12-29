@@ -87,7 +87,7 @@ public:
      * @brief Begins a labeled debug region in the command buffer
      * @note  Does nothing in release build
      */
-    void beginDebugRegion(const char* label, glm::vec4 color = {}) const {
+    void beginDebugRegion(const char* label, vec4 color = {}) const {
 #if RE_BUILDING_FOR_DEBUG
         m_cb.beginDebugUtilsLabelEXT(
             vk::DebugUtilsLabelEXT{label, {color.r, color.g, color.b, color.a}},
@@ -110,7 +110,7 @@ public:
      * @brief Inserts a single debug label in the command buffer
      * @note  Does nothing in release build
      */
-    void insertDebugLabel(const char* label, glm::vec4 color = {}) const {
+    void insertDebugLabel(const char* label, vec4 color = {}) const {
 #if RE_BUILDING_FOR_DEBUG
         m_cb.insertDebugUtilsLabelEXT(
             vk::DebugUtilsLabelEXT{label, {color.r, color.g, color.b, color.a}},
@@ -125,7 +125,7 @@ public:
      */
     class [[nodiscard]] DebugRegion {
     public:
-        DebugRegion(const CommandBuffer& cb, const char* label, glm::vec4 color = {})
+        DebugRegion(const CommandBuffer& cb, const char* label, vec4 color = {})
             : m_cb(cb) {
             m_cb.beginDebugRegion(label, color);
         }
@@ -142,7 +142,7 @@ public:
         const CommandBuffer& m_cb;
     };
 
-    DebugRegion createDebugRegion(const char* label, glm::vec4 color = {}) const {
+    DebugRegion createDebugRegion(const char* label, vec4 color = {}) const {
         return DebugRegion{*this, label, color};
     }
 

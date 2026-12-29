@@ -19,7 +19,7 @@ public:
      */
     struct PNGData {
         std::vector<u8> texels;
-        glm::uvec2 dims;
+        uvec2 dims;
         TextureShape shape;
     };
 

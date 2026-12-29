@@ -3,18 +3,18 @@
  *  @author    Dubsky Tomas
  */
 module realengine:window.WindowSettings_impl;
-import std;
+import realengine.utility;
 import nlohmann.json;
 import :window.WindowSettings;
+
+namespace re {
 
 namespace {
 
 const std::string k_settingFilename = "settings.json";
-constexpr glm::vec2 k_defaultWindowSize{1280.0f, 1000.0f};
+constexpr vec2 k_defaultWindowSize{1280.0f, 1000.0f};
 
 } // namespace
-
-namespace re {
 
 WindowSettings::WindowSettings() {
     std::ifstream i(k_settingFilename);
@@ -44,7 +44,7 @@ WindowSettings::WindowSettings() {
 }
 
 WindowSettings::WindowSettings(
-    glm::ivec2 dims, glm::ivec2 pos, WindowFlags flags, std::string_view preferredDevice
+    ivec2 dims, ivec2 pos, WindowFlags flags, std::string_view preferredDevice
 )
     : m_dims{dims}
     , m_pos{pos}
@@ -54,7 +54,7 @@ WindowSettings::WindowSettings(
 
 void WindowSettings::reset() {
     m_dims  = k_defaultWindowSize;
-    m_pos   = glm::ivec2{k_centeredWindowPosition};
+    m_pos   = ivec2{k_centeredWindowPosition};
     m_flags = WindowFlags{};
     m_preferredDevice.clear();
 }

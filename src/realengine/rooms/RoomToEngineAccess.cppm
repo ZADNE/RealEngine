@@ -76,12 +76,12 @@ public:
     /**
      * @copydoc InputManager::cursorAbs
      */
-    glm::vec2 cursorAbs() const;
+    vec2 cursorAbs() const;
 
     /**
      * @copydoc InputManager::cursorRel
      */
-    glm::vec2 cursorRel() const;
+    vec2 cursorRel() const;
 
 #pragma endregion
 
@@ -169,12 +169,12 @@ public:
     /**
      * @copydoc Window::setDims
      */
-    void setWindowDims(glm::ivec2 newDims, bool save);
+    void setWindowDims(ivec2 newDims, bool save);
 
     /**
      * @copydoc Window::dims
      */
-    glm::ivec2 windowDims() const;
+    ivec2 windowDims() const;
 
     /**
      * @copydoc WindowSettings::save

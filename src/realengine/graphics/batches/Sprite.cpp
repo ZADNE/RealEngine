@@ -22,11 +22,11 @@ Color SpriteStatic::color() const {
     return Color{255u, 255u, 255u, 255u};
 }
 
-glm::vec2 SpriteStatic::scale() const {
-    return glm::vec2(1.0f, 1.0f);
+vec2 SpriteStatic::scale() const {
+    return vec2(1.0f, 1.0f);
 }
 
-glm::vec2 SpriteStatic::subimageSprite() const {
+vec2 SpriteStatic::subimageSprite() const {
     return m_subimageSprite;
 }
 
@@ -60,7 +60,7 @@ f32 SpriteAnimated::speed() const {
 
 SpriteComplex::SpriteComplex(
     const TextureShaped& tex, f32 sprite, f32 subimage, f32 imageSpeed,
-    Color color, glm::vec2 scale
+    Color color, vec2 scale
 )
     : SpriteAnimated(tex, sprite, subimage, imageSpeed)
     , m_color(color)
@@ -71,7 +71,7 @@ void SpriteComplex::setColor(Color color) {
     m_color = color;
 }
 
-void SpriteComplex::setScale(glm::vec2 scale) {
+void SpriteComplex::setScale(vec2 scale) {
     m_scale = scale;
 }
 
@@ -79,7 +79,7 @@ Color SpriteComplex::color() const {
     return m_color;
 }
 
-glm::vec2 SpriteComplex::scale() const {
+vec2 SpriteComplex::scale() const {
     return m_scale;
 }
 

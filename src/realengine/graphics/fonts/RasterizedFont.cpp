@@ -58,8 +58,7 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
                     font.get(), c, &dontCare, &dontCare, &dontCare, &dontCare, &advance
                 );
                 m_glyphs.emplace_back(
-                    glm::vec4{}, glm::vec2{surf->w, surf->h},
-                    static_cast<f32>(advance)
+                    vec4{}, vec2{surf->w, surf->h}, static_cast<f32>(advance)
                 );
             } else {
                 m_glyphs.emplace_back();
@@ -82,7 +81,7 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
 
     // Lambda for copying from SDL surface to stage buffer
     auto copyGlyph = [stage = stage.data(),
-                      &texWidth](const SDL_Surface* surf, glm::ivec2 botLeft) {
+                      &texWidth](const SDL_Surface* surf, ivec2 botLeft) {
         const i32 rowCopyBytes = surf->w;
         const i32 pitchBytes   = surf->pitch;
         const auto pixels      = reinterpret_cast<u8*>(surf->pixels);
@@ -98,18 +97,18 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     };
 
     // Copy glyphs to the texture
-    glm::vec2 texSizeInv = 1.0f / glm::vec2{texWidth, texHeight};
-    glm::ivec2 botLeft   = glm::ivec2{0, 0};
+    vec2 texSizeInv = 1.0f / vec2{texWidth, texHeight};
+    ivec2 botLeft   = ivec2{0, 0};
     for (i32 i = 0; i < glyphCount; i++) {
         if (const SDL_Surface* surf = surfs[i].get()) {
             auto& glyph = m_glyphs[i];
-            if (botLeft.x + surf->w >= texWidth) {           // If would not fit
-                botLeft = glm::ivec2{0, botLeft.y + height}; // Jump to next row
+            if (botLeft.x + surf->w >= texWidth) {      // If would not fit
+                botLeft = ivec2{0, botLeft.y + height}; // Jump to next row
                 assert(botLeft.y <= texHeight);
             }
             copyGlyph(surf, botLeft);
-            glyph.uvSizeRect = glm::vec4{
-                glm::vec2{botLeft.x, texHeight - botLeft.y - height - 1} * texSizeInv,
+            glyph.uvSizeRect = vec4{
+                vec2{botLeft.x, texHeight - botLeft.y - height - 1} * texSizeInv,
                 glyph.sizePx * texSizeInv
             };
             botLeft.x += surf->w;
@@ -120,7 +119,7 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
     using enum vk::ComponentSwizzle;
     m_glyphTex = Texture{TextureCreateInfo{
         .format           = vk::Format::eR8Unorm,
-        .extent           = glm::uvec3{texWidth, texHeight, 1},
+        .extent           = uvec3{texWidth, texHeight, 1},
         .componentMapping = {eOne, eOne, eOne, eR},
         .magFilter        = vk::Filter::eLinear,
         .minFilter        = vk::Filter::eLinear,
@@ -129,7 +128,7 @@ RasterizedFont::RasterizedFont(const RasterizedFontCreateInfo& createInfo) {
 }
 
 void RasterizedFont::add(
-    SpriteBatch& batch, std::u8string_view str, glm::vec2 anchorPx,
+    SpriteBatch& batch, std::u8string_view str, vec2 anchorPx,
     Color col /* = SpriteBatch::k_white*/
 ) const {
     anchorPx.y += m_ascentPx;
@@ -141,7 +140,7 @@ void RasterizedFont::add(
 }
 
 void RasterizedFont::add(
-    SpriteBatch& batch, std::u8string_view str, glm::vec2 anchorPx,
+    SpriteBatch& batch, std::u8string_view str, vec2 anchorPx,
     HorAlign horAlign, Color col /* = SpriteBatch::k_white*/
 ) const {
     switch (horAlign) {
@@ -153,7 +152,7 @@ void RasterizedFont::add(
         auto align = [this, &anchorPx, factor](std::u8string_view str) {
             anchorPx.y -= m_lineSkipPx;
             f32 lineWidth = measureLineWidth(str);
-            return glm::vec2{anchorPx.x - factor * lineWidth, anchorPx.y};
+            return vec2{anchorPx.x - factor * lineWidth, anchorPx.y};
         };
         addGeneric(batch, str, align, col);
         break;
@@ -189,7 +188,7 @@ template<std::invocable<std::u8string_view> AlignFunc>
 void RasterizedFont::addGeneric(
     SpriteBatch& batch, std::u8string_view str, const AlignFunc& align, Color col
 ) const {
-    glm::vec2 cursorPx = align(str);
+    vec2 cursorPx = align(str);
     while (!str.empty()) {
         char32 c = readCode(str);
         switch (c) {
@@ -197,9 +196,7 @@ void RasterizedFont::addGeneric(
         case k_invalidCode: break;
         default:
             const Glyph& glyph = m_glyphs[codeToIndex(c)];
-            batch.add(
-                m_glyphTex, glm::vec4{cursorPx, glyph.sizePx}, glyph.uvSizeRect, col
-            );
+            batch.add(m_glyphTex, vec4{cursorPx, glyph.sizePx}, glyph.uvSizeRect, col);
             cursorPx.x += glyph.advancePx;
             break;
         }

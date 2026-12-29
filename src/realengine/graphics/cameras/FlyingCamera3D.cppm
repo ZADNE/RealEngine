@@ -4,6 +4,7 @@
  */
 export module realengine:graphics.cameras.FlyingCamera3D;
 import glm;
+import realengine.utility;
 
 export namespace re {
 
@@ -12,19 +13,19 @@ export namespace re {
  */
 class FlyingCamera3D {
 public:
-    FlyingCamera3D(glm::vec3 pos, glm::vec3 yawPitchRoll);
+    FlyingCamera3D(vec3 pos, vec3 yawPitchRoll);
 
-    FlyingCamera3D(glm::vec3 pos, glm::quat dirquat);
+    FlyingCamera3D(vec3 pos, glm::quat dirquat);
 
     /**
      * @brief Adds given angles (in radians) to the current ones
      */
-    void rotate(glm::vec3 yawPitchRoll);
+    void rotate(vec3 yawPitchRoll);
 
     /**
      * @brief Moves based on current rotation
      */
-    void move(glm::vec3 rightUpBack);
+    void move(vec3 rightUpBack);
 
     /**
      * @brief Gets view matrix of the camera
@@ -36,14 +37,12 @@ public:
      * rotated and moved
      * @details This does not change the state camera.
      */
-    glm::mat4 calculateRelativeViewMat(
-        glm::vec3 yawPitchRoll, glm::vec3 rightUpBack
-    ) const;
+    glm::mat4 calculateRelativeViewMat(vec3 yawPitchRoll, vec3 rightUpBack) const;
 
     /**
      * @brief Gets position of the camera
      */
-    glm::vec3 pos() const { return m_pos; }
+    vec3 pos() const { return m_pos; }
 
     /**
      * @brief Gets quaternion representation of the camera's direction
@@ -51,10 +50,10 @@ public:
     glm::quat dir() const { return m_dirQuat; }
 
 private:
-    glm::mat4 calculateViewMat(glm::quat dirQuat, glm::vec3 pos) const;
+    glm::mat4 calculateViewMat(glm::quat dirQuat, vec3 pos) const;
 
     glm::mat4 m_viewMat;
-    glm::vec3 m_pos;
+    vec3 m_pos;
     glm::quat m_dirQuat{};
 };
 

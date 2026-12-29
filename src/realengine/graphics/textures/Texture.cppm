@@ -21,7 +21,7 @@ struct TextureCreateInfo {
     vk::ImageCreateFlags flags = {};
     vk::ImageType type         = vk::ImageType::e2D;
     vk::Format format          = vk::Format::eR8G8B8A8Unorm;
-    glm::uvec3 extent{};
+    uvec3 extent{};
     u32 mipLevels                 = 1u; ///< Number of mip levels
     u32 layers                    = 1u; ///< Number of array layers
     vk::ImageUsageFlags usage     = vk::ImageUsageFlagBits::eSampled;

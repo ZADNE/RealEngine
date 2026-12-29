@@ -31,15 +31,15 @@ public:
 
     virtual f32 speed() const;
     virtual Color color() const;
-    virtual glm::vec2 scale() const;
-    virtual glm::vec2 subimageSprite() const;
+    virtual vec2 scale() const;
+    virtual vec2 subimageSprite() const;
 
     virtual void step();
 
     const TextureShaped& texture() const { return *m_tex; };
 
 protected:
-    glm::vec2 m_subimageSprite; ///< X = subimage of the sprite, Y = sprite of the texture
+    vec2 m_subimageSprite; ///< X = subimage of the sprite, Y = sprite of the texture
     const TextureShaped* m_tex;
 };
 
@@ -70,17 +70,17 @@ class SpriteComplex: public SpriteAnimated {
 public:
     SpriteComplex(
         const TextureShaped& tex, f32 sprite, f32 subimage, f32 imageSpeed,
-        Color color, glm::vec2 scale
+        Color color, vec2 scale
     );
 
     void setColor(Color color);
-    void setScale(glm::vec2 scale);
+    void setScale(vec2 scale);
 
     Color color() const override;
-    glm::vec2 scale() const override;
+    vec2 scale() const override;
 
 protected:
-    glm::vec2 m_scale;
+    vec2 m_scale;
     Color m_color;
 };
 

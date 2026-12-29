@@ -69,7 +69,7 @@ void Window::setTitle(const std::string& title) {
     SDL_SetWindowTitle(sdlWindow(), title.c_str());
 }
 
-void Window::setDims(glm::ivec2 newDims, bool save) {
+void Window::setDims(ivec2 newDims, bool save) {
     SDL_SetWindowSize(sdlWindow(), newDims.x, newDims.y);
     SDL_SetWindowPosition(sdlWindow(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
     SDL_GetWindowSize(sdlWindow(), &m_dims.x, &m_dims.y);
