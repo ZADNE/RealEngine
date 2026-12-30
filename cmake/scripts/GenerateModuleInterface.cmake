@@ -73,7 +73,7 @@ function(_re_generate_module_interface target)
     _re_dir_to_module_name(${module_dir} module_name)
     get_target_property(target_bin_dir ${target} BINARY_DIR)
     get_target_property(base_dir_rel ${target} RE_BASE_DIR_REL)
-    set(interface_module "${target_bin_dir}/${base_dir_rel}/${target}.cppm")
+    set(interface_module "${target_bin_dir}/${base_dir_rel}/${module_dir}/${target}.cppm")
     _re_generate_configured_file(
         "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../cpp_templates/ModuleInterface.cppm.in"
         ${interface_module}
