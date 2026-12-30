@@ -29,7 +29,7 @@ jobs:
       run: |
         echo "repo-name=$(basename -- "${{ github.repository }}")" >> $GITHUB_ENV
         echo "build-dir=${{ github.workspace }}/build" >> "$GITHUB_ENV"
-        echo "source-dir=${{ github.workspace }}" >> "$GITHUB_ENV"
+        echo "source-dir=${{ github.workspace }}/source" >> "$GITHUB_ENV"
         echo "install-dir=${{ github.workspace }}/install" >> "$GITHUB_ENV"
 
     - name: Set up Visual Studio environment variables (Windows)
@@ -37,6 +37,8 @@ jobs:
 
     - name: Clone RealEngine
       uses: actions/checkout@v4
+      with:
+        path: ${{ env.source-dir }}
 
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
