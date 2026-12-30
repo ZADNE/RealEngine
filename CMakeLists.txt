@@ -51,7 +51,10 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
             CXX_MODULE_STD          ON
             EXPORT_COMPILE_COMMANDS OFF
         )
-        target_include_directories(Vulkan-HppModule PUBLIC ${Vulkan_INCLUDE_DIR})
+        target_link_libraries(Vulkan-HppModule
+            PUBLIC
+                Vulkan::Headers
+        )
     endif()
 
     # SDL3
@@ -88,6 +91,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
         get_target_property(glm_include_dirs glm::glm-header-only INTERFACE_INCLUDE_DIRECTORIES)
         list(GET glm_include_dirs 0 glm_include_dir)
         add_library(glm-glm-cpp-module OBJECT)
+        add_library(glm::glm-cpp-module ALIAS glm-glm-cpp-module)
         target_sources(glm-glm-cpp-module PUBLIC
             FILE_SET CXX_MODULES
             BASE_DIRS ${glm_include_dir}
@@ -98,7 +102,10 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
             PROPERTIES
                 CXX_STANDARD                23
         )
-        target_include_directories(glm-glm-cpp-module PUBLIC ${glm_include_dir})
+        target_link_libraries(glm-glm-cpp-module
+            PUBLIC
+                glm::glm-header-only
+        )
         target_compile_definitions(glm-glm-cpp-module
             PUBLIC
                 "GLM_FORCE_SWIZZLE"
@@ -106,7 +113,6 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
                 "GLM_EXT_INLINE_NAMESPACE"
                 "GLM_GTX_INLINE_NAMESPACE"
         )
-        add_library(glm::glm-cpp-module ALIAS glm-glm-cpp-module)
     endif()
 
     # Create imported targets for dlls
@@ -246,8 +252,9 @@ block()
     # The main install command
     install(
         TARGETS
-            Vulkan-HppModule vma glm::glm-cpp-module ${bit7z_aliased_target}
-            nlohmann_json_modules ImGui lodepng argparse filewatch
+            Vulkan::HppModule vma glm::glm-header-only glm::glm-cpp-module
+            ${bit7z_aliased_target} nlohmann_json_modules ImGui lodepng
+            argparse filewatch
             ${RealEngine_sublibs}
             ResourcePackager ${RTICreator}
         EXPORT                  RealEngineTargets

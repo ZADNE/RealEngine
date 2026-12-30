@@ -15,7 +15,7 @@ add_subdirectory(filewatch)
 
 # Dear ImGui
 re_add_library(ImGui STATIC)
-re_target_init_file_sets(ImGui BASE_DIR ".")
+re_target_init_file_sets(ImGui BASE_DIR "." NO_MODULE_SETS)
 target_link_libraries(ImGui
     PRIVATE
         Vulkan::Vulkan
@@ -26,7 +26,7 @@ add_subdirectory(imgui)
 
 # lodepng
 re_add_library(lodepng STATIC)
-re_target_init_file_sets(lodepng BASE_DIR ".")
+re_target_init_file_sets(lodepng BASE_DIR "." NO_MODULE_SETS)
 add_subdirectory(lodepng)
 
 # nlohmann json

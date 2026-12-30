@@ -5,11 +5,15 @@
 #     re_target_init_file_sets(
 #        <target>
 #        BASE_DIR <directory_name>
+#        [ NO_MODULE_SETS ]
 #     )
 # BASE_DIR <directory_name>
 #     Header includes will be relative to this directory.
+# NO_MODULE_SETS
+#    Use when the target does not use C++20 modules and
+#    thus does not need the module file sets.
 function(re_target_init_file_sets target)
-    set(option_keywords "")
+    set(option_keywords NO_MODULE_SETS)
     set(one_value_keywords BASE_DIR)
     cmake_parse_arguments(ARG "${option_keywords}" "${one_value_keywords}" "" ${ARGN})
 
@@ -24,7 +28,8 @@ function(re_target_init_file_sets target)
 
     # Module file sets
     get_target_property(target_type ${target} TYPE)
-    if(NOT (${target_type} STREQUAL "INTERFACE_LIBRARY"))
+    if(NOT (${target_type} STREQUAL "INTERFACE_LIBRARY")
+       AND NOT ${ARG_NO_MODULE_SETS})
         target_sources(${target}
             PUBLIC
                 FILE_SET re_public_module_interfaces
