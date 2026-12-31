@@ -59,7 +59,7 @@ jobs:
     - name: Set up Vulkan SDK
       uses: jakoch/install-vulkan-sdk-action@v1
       with:
-        vulkan_version: 1.4.363.0
+        vulkan_version: 1.4.370.0
         cache: true
 
     - name: Set up SDL3 (Linux)

@@ -34,8 +34,8 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
     find_package(Git REQUIRED)
 
     # Vulkan 1.4 SDK
-    find_package(Vulkan 1.4.363 REQUIRED COMPONENTS glslc)
-    # Vulkan as C++ module
+    find_package(Vulkan 1.4.370 REQUIRED COMPONENTS glslc)
+    # Vulkan as C++ module (if not exposed by the package)
     if(NOT TARGET Vulkan::HppModule)
         add_library(Vulkan-HppModule OBJECT)
         add_library(Vulkan::HppModule ALIAS Vulkan-HppModule)
@@ -64,7 +64,7 @@ block(PROPAGATE bit7z_aliased_target runtime_bundled_artifacts)
 
     # SPIRV-Cross
     FetchContent_Declare(SPIRV-Cross
-        URL https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.363.0.tar.gz
+        URL https://github.com/KhronosGroup/SPIRV-Cross/archive/refs/tags/vulkan-sdk-1.4.370.0.tar.gz
     )
 
     # OpenGL Mathematics (GLM)
