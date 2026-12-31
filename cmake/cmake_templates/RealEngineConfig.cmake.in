@@ -38,9 +38,13 @@ set(CACHE{RE_BUILDING_ENGINE_FROM_SOURCE}
 )
 
 # RealEngine targets
-include("${CMAKE_CURRENT_LIST_DIR}/RealEngineTargets.cmake")
-add_library(Vulkan::HppModule ALIAS Vulkan-HppModule)
-add_library(glm::glm-cpp-module ALIAS glm-glm-cpp-module)
+block(SCOPE_FOR VARIABLES)
+    set(CMAKE_EXPORT_COMPILE_COMMANDS OFF)
+    set(CMAKE_CXX_CLANG_TIDY "")
+    include("${CMAKE_CURRENT_LIST_DIR}/RealEngineTargets.cmake")
+    add_library(Vulkan::HppModule ALIAS Vulkan-HppModule)
+    add_library(glm::glm-cpp-module ALIAS glm-glm-cpp-module)
+endblock()
 
 # CMake functions needed by projects using RealEngine (e.g. re_add_executable)
 include("${CMAKE_CURRENT_LIST_DIR}/scripts/RealEngine.cmake")
