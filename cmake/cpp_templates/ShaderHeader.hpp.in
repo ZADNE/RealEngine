@@ -1,0 +1,13 @@
+/**
+ *  @author    Automatically generated file by RealEngine
+ */
+#pragma once
+#include <glm/glm.hpp>
+
+@cpp_namespace_start@
+#include <realshaders/details/GlslIntegrationBegin.hpp>
+
+#include <@header_rel@>
+
+#include <realshaders/details/GlslIntegrationEnd.hpp>
+@cpp_namespace_end@

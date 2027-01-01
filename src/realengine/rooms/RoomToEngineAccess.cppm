@@ -1,0 +1,234 @@
+/**
+ *  @file
+ *  @author    Dubsky Tomas
+ */
+export module realengine:rooms.RoomToEngineAccess;
+import :program.Synchronizer;
+import :renderer.VulkanRenderer;
+import :rooms.RoomManager;
+import :user_input.InputManager;
+import :window.Window;
+
+export namespace re {
+
+class MainProgram;
+
+/**
+ * @brief Is a proxy-like object to many RealEngine systems
+ * @details This can be used to read/modify many parameters and
+ * variables of the RealEngine
+ * @see Room::engine()
+ */
+class RoomToEngineAccess {
+public:
+    /**
+     * @brief This object is created by the MainProgram and accessed via
+     * Room::engine()
+     */
+    RoomToEngineAccess(
+        MainProgram& mainProgram, InputManager& inputManager,
+        Synchronizer& synchronizer, Window& window, VulkanRenderer& renderer,
+        RoomManager& roomManager
+    )
+        : m_mainProgram{mainProgram}
+        , m_inputManager{inputManager}
+        , m_synchronizer{synchronizer}
+        , m_window{window}
+        , m_renderer{renderer}
+        , m_roomManager{roomManager} {}
+
+#pragma region MainProgram
+
+    /**
+     * @copydoc MainProgram::scheduleExit
+     */
+    void scheduleExit(i32 exitcode = 0);
+
+    /**
+     * @copydoc MainProgram::scheduleRoomTransition
+     */
+    void scheduleRoomTransition(usize name, const RoomTransitionArguments& args);
+
+    /**
+     * @copydoc MainProgram::setRelativeCursorMode
+     */
+    void setRelativeCursorMode(bool relative);
+
+#pragma endregion
+
+#pragma region InputManager
+
+    /**
+     * @copydoc InputManager::isDown
+     */
+    i32 isKeyDown(Key key) const;
+
+    /**
+     * @copydoc InputManager::wasPressed
+     */
+    i32 wasKeyPressed(Key key) const;
+
+    /**
+     * @copydoc InputManager::wasReleased
+     */
+    i32 wasKeyReleased(Key key) const;
+
+    /**
+     * @copydoc InputManager::cursorAbs
+     */
+    vec2 cursorAbs() const;
+
+    /**
+     * @copydoc InputManager::cursorRel
+     */
+    vec2 cursorRel() const;
+
+#pragma endregion
+
+#pragma region Synchronizer
+
+    /**
+     * @copydoc Synchronizer::pauseSteps
+     */
+    void pauseSteps();
+
+    /**
+     * @copydoc Synchronizer::resumeSteps
+     */
+    void resumeSteps();
+
+    /**
+     * @copydoc Synchronizer::framesPerSecond
+     */
+    u32 framesPerSecond() const;
+
+    /**
+     * @copydoc Synchronizer::maxFrameTime
+     */
+    Synchronizer::Duration maxFrameTime() const;
+
+#pragma endregion
+
+#pragma region Window
+
+    /**
+     * @copydoc Window::flags
+     */
+    WindowFlags windowFlags() const;
+
+    /**
+     * @copydoc Window::setFullscreen
+     */
+    void setWindowFullscreen(bool fullscreen, bool save);
+
+    /**
+     * @copydoc Window::isFullscreen
+     */
+    bool isWindowFullscreen() const;
+
+    /**
+     * @copydoc Window::setBorderless
+     */
+    void setWindowBorderless(bool borderless, bool save);
+
+    /**
+     * @copydoc Window::isBorderless
+     */
+    bool isWindowBorderless() const;
+
+    /**
+     * @copydoc Window::setVSync
+     */
+    void setWindowVSync(bool vSync, bool save);
+
+    /**
+     * @copydoc Window::isVSynced
+     */
+    bool isWindowVSynced() const;
+
+    /**
+     * @copydoc Window::preferredDevice
+     */
+    std::string_view preferredDevice() const;
+
+    /**
+     * @copydoc Window::setPreferredDevice
+     */
+    void setPreferredDevice(std::string_view preferredDevice, bool save);
+
+    /**
+     * @copydoc Window::setTitle
+     */
+    void setWindowTitle(const std::string& title);
+
+    /**
+     * @copydoc Window::title
+     */
+    const std::string& windowTitle() const;
+
+    /**
+     * @copydoc Window::setDims
+     */
+    void setWindowDims(ivec2 newDims, bool save);
+
+    /**
+     * @copydoc Window::dims
+     */
+    ivec2 windowDims() const;
+
+    /**
+     * @copydoc WindowSettings::save
+     */
+    void saveWindowSettings();
+
+#pragma endregion
+
+#pragma region Main RenderPass
+
+    /**
+     * @copydoc VulkanRenderer::availableDevices
+     */
+    std::vector<std::string> availableDevices() const;
+
+    /**
+     * @copydoc VulkanRenderer::usedDevice
+     */
+    std::string usedDevice() const;
+
+    constexpr static vk::ClearValue k_defaultClearColor =
+        vk::ClearColorValue{1.0f, 1.0f, 1.0f, 1.0f};
+
+    /**
+     * @copydoc VulkanRenderer::mainRenderPassBegin()
+     */
+    void mainRenderPassBegin(
+        std::span<const vk::ClearValue> clearValues = {&k_defaultClearColor, 1}
+    );
+
+    /**
+     * @copydoc VulkanRenderer::mainRenderPassNextSubpass()
+     */
+    void mainRenderPassNextSubpass();
+
+    /**
+     * @copydoc VulkanRenderer::mainRenderPassDrawImGui()
+     */
+    void mainRenderPassDrawImGui();
+
+    /**
+     * @copydoc VulkanRenderer::mainRenderPassEnd()
+     */
+    void mainRenderPassEnd();
+
+#pragma endregion
+
+private:
+    MainProgram& m_mainProgram;
+    InputManager& m_inputManager;
+    Synchronizer& m_synchronizer;
+    Window& m_window;
+    VulkanRenderer& m_renderer;
+    RoomManager& m_roomManager;
+};
+
+} // namespace re

@@ -1,0 +1,6 @@
+/**
+ *  @author    Automatically generated file by RealEngine
+ */
+export module @module_name@@module_partition@;
+
+$<LIST:JOIN,$<LIST:TRANSFORM,@exports_imports@,APPLY,export import $<_0>\;>,@newline@>

@@ -1,0 +1,9 @@
+﻿re_target_sources(RealEngine
+    PRIVATE
+        Geometry.frag               
+        Geometry.vert               
+        Sprite.frag                 
+        Sprite.tesc                 
+        Sprite.tese                 
+        Sprite.vert                 
+)

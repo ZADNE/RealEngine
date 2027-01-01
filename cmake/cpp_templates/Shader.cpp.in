@@ -1,0 +1,38 @@
+/**
+ *  @author    Automatically generated file by RealEngine
+ */
+module @module_name@@module_partition@_impl;
+import @module_partition@;
+
+#if defined(__clang__)
+#    pragma clang diagnostic push
+#    pragma clang diagnostic ignored "-Winclude-angled-in-module-purview"
+#elif defined(_MSC_VER)
+#    pragma warning(push)
+#    pragma warning(disable : 5244)
+#endif
+
+@cpp_namespace_start@
+#if 0
+// Navigation section - use #includes to jump to files:
+// Source file:
+   #include <@shader_rel@>
+// Dependency file:
+   #include <@shader_rel@.@shader_dep_ext@>
+// Disassembly file:
+   #include <@shader_rel@.@shader_txt_ext@>
+#endif // 0 (navigation section)
+
+const re::ShaderSource @shader_identifier@{
+    // SPIR-V used for normal build
+    #include <@shader_rel@.@shader_c_ext@>
+    , // Relative path to shader used for hot reload (debug only)
+    "@debug_shader_rel@"
+};
+@cpp_namespace_end@
+
+#if defined(__clang__)
+#    pragma clang diagnostic pop
+#elif defined(_MSC_VER)
+#    pragma warning(pop)
+#endif
